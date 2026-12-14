@@ -1,0 +1,26 @@
+# Lõi (đủ để chạy test + pipeline với LLM qua endpoint OpenAI-compatible)
+numpy>=1.24
+pyyaml>=6.0
+tqdm>=4.66
+openai>=1.30
+pytest>=8.0
+
+# Tải ViMQA (và các bộ khác nếu muốn) từ Hugging Face
+datasets>=2.19
+
+# Chấm điểm bge-m3 (IterCOMP, Single-pass) — cần GPU cho nhanh
+FlagEmbedding>=1.2.10
+
+# Baseline LLMLingua-2 / LongLLMLingua
+llmlingua>=0.2.2
+
+# Phân tích + đếm token bằng tokenizer của reader
+transformers>=4.43
+pandas>=2.0
+matplotlib>=3.8
+
+# Tuỳ chọn: tách câu tiếng Việt tốt hơn regex
+# underthesea>=6.8
+
+# Chỉ cài trên máy có GPU để tự host model (Kaggle/Colab):
+# vllm

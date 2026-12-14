@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Bí mật — KHÔNG commit API key
+.env
+*.key
+
+# Dữ liệu gốc (lớn, tải lại được theo data/README.md); data/processed/ thì commit
+data/raw/*
+!data/raw/.gitkeep
+
+# Cache LLM và kết quả chạy thử
+outputs/.cache/
+outputs/tiny/
+outputs/tiny_vi/
+*.sqlite
+
+# Báo cáo build ra
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg

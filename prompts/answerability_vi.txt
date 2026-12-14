@@ -1,0 +1,13 @@
+Bạn đang kiểm tra xem các bằng chứng dưới đây đã đủ để trả lời một câu hỏi nhiều bước hay chưa.
+
+Câu hỏi: {question}
+
+Bằng chứng:
+{evidence}
+
+Hướng dẫn:
+- Nếu bằng chứng đã đủ, ghi câu trả lời ngắn vào "answer" và để trống "follow_up_question".
+- Nếu chưa đủ, ghi "answer" là "unanswerable", mô tả thông tin còn thiếu trong "missing_information", và viết MỘT câu hỏi phụ để tìm thông tin còn thiếu đó.
+
+Chỉ trả về JSON, không giải thích thêm:
+{"answer": "...", "missing_information": "...", "follow_up_question": "..."}

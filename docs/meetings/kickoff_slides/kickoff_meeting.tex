@@ -1,0 +1,1011 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Slide họp nhóm khởi động (Kick-off) & phân công công việc — Đề tài LM10 (DACK-NLP)
+% Biên dịch khuyến nghị: xelatex kickoff_meeting.tex (chạy 2 lần để cập nhật số trang & thanh tiến độ)
+\documentclass[aspectratio=169, 9pt]{beamer}
+
+% ============================================================================
+% 1. ENGINE, ENCODING & TIẾNG VIỆT
+% ============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \usepackage[vietnamese]{babel}
+  \IfFontExistsTF{Segoe UI}{%
+    \setsansfont{Segoe UI}[
+      BoldFont = Segoe UI Bold,
+      ItalicFont = Segoe UI Italic,
+      BoldItalicFont = Segoe UI Bold Italic
+    ]
+    \setmainfont{Segoe UI}
+  }{%
+    \IfFontExistsTF{TeX Gyre Heros}{%
+      \setsansfont{TeX Gyre Heros}
+      \setmainfont{TeX Gyre Heros}
+    }{}
+  }
+  \IfFontExistsTF{Consolas}{%
+    \setmonofont{Consolas}[Scale=0.88]
+  }{%
+    \setmonofont{Latin Modern Mono}[Scale=0.88]
+  }
+\fi
+
+% ============================================================================
+% 2. PACKAGES
+% ============================================================================
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+
+% ============================================================================
+% 3. THEME & COLOR PALETTE
+% ============================================================================
+% Nạp tách inner/outer/color của Metropolis để tránh tự tìm Fira Sans (tối ưu tiếng Việt)
+\useinnertheme{metropolis}
+\useoutertheme[progressbar=frametitle, numbering=fraction]{metropolis}
+\usecolortheme[block=fill]{metropolis}
+
+\definecolor{primary}{HTML}{162B4D}     % Deep Oxford Navy
+\definecolor{accent}{HTML}{0E7C7B}      % Academic Teal
+\definecolor{warm}{HTML}{D97706}        % Milestone Amber
+\definecolor{alertred}{HTML}{B91C1C}    % Hard Constraint Red
+\definecolor{softbg}{HTML}{F3F6FA}      % Soft Slate Surface
+\definecolor{bordergray}{HTML}{D5DFEC}  % Clean Border
+\definecolor{ink}{HTML}{1F2937}         % Main Body Text
+\definecolor{muted}{HTML}{5A6778}       % Muted Annotation Text
+\definecolor{rowalt}{HTML}{F8FAFC}      % Table Zebra Row
+
+% Màu cố định cho 4 thành viên (nhất quán toàn bài)
+\definecolor{tv1col}{HTML}{1D4ED8}      % TV1 - Royal Blue
+\definecolor{tv1bg}{HTML}{EFF6FF}
+\definecolor{tv2col}{HTML}{0F766E}      % TV2 - Deep Teal
+\definecolor{tv2bg}{HTML}{F0FDFA}
+\definecolor{tv3col}{HTML}{C2410C}      % TV3 - Burnt Orange
+\definecolor{tv3bg}{HTML}{FFF7ED}
+\definecolor{tv4col}{HTML}{6D28D9}      % TV4 - Deep Violet
+\definecolor{tv4bg}{HTML}{F5F3FF}
+
+% Áp dụng bảng màu cho Beamer / Metropolis
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{alerted text}{fg=warm}
+\setbeamercolor{example text}{fg=accent}
+\setbeamercolor{frametitle}{bg=primary, fg=white}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{subtitle}{fg=accent}
+\setbeamercolor{progress bar}{fg=accent, bg=bordergray}
+\setbeamercolor{title separator}{fg=accent}
+\setbeamercolor{footline}{fg=muted}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=primary}
+\setbeamercolor{enumerate item}{fg=primary}
+
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\scriptsize}
+
+\makeatletter
+\setlength{\metropolis@progressinheadfoot@linewidth}{2.0pt}
+\makeatother
+
+% Margin rộng rãi, thoáng mắt cho tỷ lệ 16:9
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+
+% Footer gọn gàng
+\setbeamertemplate{frame footer}{\scriptsize LM10 -- Prompt Compression cho Multi-hop QA \enspace|\enspace Họp khởi động 14/12/2026}
+
+% ============================================================================
+% 4. CUSTOM COMPONENTS & HELPERS (dùng tcbox để an toàn cả bên trong TikZ!)
+% ============================================================================
+\newtcbox{\badgebox}[2][white]{
+  on line, colback=#2, colframe=#2, coltext=#1,
+  boxrule=0pt, arc=2pt, boxsep=0pt,
+  left=3.5pt, right=3.5pt, top=1.2pt, bottom=1.2pt,
+  fontupper=\fontsize{6.8}{7.5}\selectfont\bfseries
+}
+\newtcbox{\outlinebox}[3]{
+  on line, colback=#2, colframe=#1, coltext=#3,
+  boxrule=0.55pt, arc=2pt, boxsep=0pt,
+  left=3.5pt, right=3.5pt, top=1pt, bottom=1pt,
+  fontupper=\fontsize{6.8}{7.5}\selectfont\bfseries
+}
+
+% Badge thành viên TV1–TV4
+\newcommand{\tvone}{\badgebox{tv1col}{TV1}}
+\newcommand{\tvtwo}{\badgebox{tv2col}{TV2}}
+\newcommand{\tvthree}{\badgebox{tv3col}{TV3}}
+\newcommand{\tvfour}{\badgebox{tv4col}{TV4}}
+
+% Badge RACI
+\newcommand{\raciR}{\badgebox{primary}{R}}
+\newcommand{\raciA}{\badgebox{warm}{A}}
+\newcommand{\raciRA}{\badgebox{primary}{R/A}}
+\newcommand{\raciRev}{\outlinebox{accent}{accent!14}{accent!85!black}{Rev}}
+\newcommand{\raciC}{\outlinebox{bordergray}{softbg}{muted}{C}}
+\newcommand{\raciI}{\textcolor{muted}{\scriptsize I}}
+
+% Tag nhỏ
+\newcommand{\pill}[2][accent]{\outlinebox{#1!55}{#1!12}{#1!85!black}{#2}}
+
+% Code inline gọn đẹp
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\codesm}[1]{\texttt{\scriptsize #1}}
+
+% Kiểu khối cho sơ đồ kiến trúc (định nghĩa ở preamble để tránh lỗi #1 trong frame)
+\tikzset{
+  archbox/.style={
+    draw=#1!75, fill=#1!8, rounded corners=3.5pt, line width=0.8pt,
+    align=center, font=\scriptsize, inner sep=4.5pt, minimum height=1.25cm
+  },
+  archarr/.style={-{Stealth[length=5pt]}, thick, primary!80}
+}
+
+% Thẻ nội dung tinh gọn
+\newtcolorbox{cleanbox}[2][]{
+  enhanced,
+  colback=softbg,
+  colframe=bordergray,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=5pt, right=5pt, top=4pt, bottom=4pt,
+  toptitle=2.8pt, bottomtitle=2.8pt,
+  colbacktitle=primary,
+  coltitle=white,
+  fonttitle=\footnotesize\bfseries,
+  before upper=\RaggedRight,
+  title={#2},
+  #1
+}
+
+\newtcolorbox{calloutbox}[2][accent]{
+  enhanced,
+  colback=#1!7,
+  colframe=#1!65,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2.5pt,
+  left=6pt, right=5pt, top=3.5pt, bottom=3.5pt,
+  fontupper=\scriptsize,
+  title={},
+  before upper={\RaggedRight\textcolor{#1!85!black}{\textbf{#2}}~}
+}
+
+\newtcolorbox{rolecard}[4][]{
+  enhanced,
+  colback=#3,
+  colframe=#2!55,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=5pt, right=5pt, top=3.5pt, bottom=3.5pt,
+  toptitle=2.6pt, bottomtitle=2.6pt,
+  colbacktitle=#2,
+  coltitle=white,
+  fonttitle=\scriptsize\bfseries,
+  before upper=\RaggedRight,
+  title={#4},
+  #1
+}
+
+% Căn chỉnh bảng đẹp hơn
+\renewcommand{\arraystretch}{1.14}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+% ============================================================================
+% 5. METADATA
+% ============================================================================
+\title{Họp Nhóm Khởi Động \& Phân Công Công Việc}
+\subtitle{Đề tài LM10: Prompt Compression cho Multi-hop Question Answering}
+\author{Nhóm thực hiện: TV1 - TV2 - TV3 - TV4 (Người ghi: TV1)}
+\institute{Đồ án cuối kỳ Xử lý Ngôn ngữ Tự nhiên (NLP) - DACK-NLP}
+\date{20h00 Thứ Hai, ngày 14/12/2026 (Thời lượng: 30 phút)}
+
+% ============================================================================
+\begin{document}
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% SLIDE 1: TRANG BÌA (CUSTOM CLEAN EXECUTIVE TITLE)
+% ----------------------------------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[primary] (current page.north west) rectangle ([xshift=0.55cm]current page.south west);
+  \fill[accent] ([xshift=0.55cm]current page.north west) rectangle ([xshift=0.68cm]current page.south west);
+  \fill[softbg] ([xshift=-4.6cm, yshift=0cm]current page.south east) -- (current page.south east) -- ([yshift=4.2cm]current page.south east) -- cycle;
+  \fill[accent!14] ([xshift=-2.3cm, yshift=0cm]current page.south east) -- (current page.south east) -- ([yshift=2.1cm]current page.south east) -- cycle;
+\end{tikzpicture}
+
+\vspace*{0.5cm}
+\hspace*{0.55cm}\begin{minipage}{0.89\textwidth}
+  {\pill[accent]{\faRocket\enspace KICK-OFF MEETING \enspace|\enspace ĐỒ ÁN CUỐI KỲ NLP}}
+  \vspace{0.35cm}
+
+  {\fontsize{23}{28}\selectfont\bfseries\color{primary}
+    Họp Nhóm Khởi Động \&\\[2pt]
+    Phân Công Công Việc
+  }
+  \vspace{0.25cm}
+
+  {\large\color{accent}\bfseries
+    LM10 -- Prompt Compression cho Multi-hop Question Answering
+  }
+  \vspace{0.12cm}
+
+  {\small\color{muted}
+    Tái cài đặt \textbf{IterCOMP} (Yun \& Kim, ACL 2026) $\cdot$ Mở rộng tiếng Việt (\textbf{ViMQA}) $\cdot$ Đề xuất \textbf{IterCOMP+}
+  }
+
+  \vspace{0.42cm}
+  \textcolor{accent}{\rule{0.93\textwidth}{1.5pt}}
+  \vspace{0.42cm}
+
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \footnotesize
+      \textbf{\color{primary}\faCalendarCheck\enspace Thời gian:} 20h00 Thứ Hai, 14/12/2026 (30 phút)\\[6pt]
+      \textbf{\color{primary}\faUsers\enspace Thành phần:} \tvone\ \tvtwo\ \tvthree\ \tvfour\ {\scriptsize\color{muted}(Thư ký: TV1)}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \footnotesize
+      \textbf{\color{primary}\faFlagCheckered\enspace Mốc nộp dự kiến:} T4 30/12/2026 {\scriptsize\color{muted}(Hạn: 31/12)}\\[6pt]
+      \textbf{\color{primary}\faCodeBranch\enspace Kho mã nguồn:} Khung pipeline sẵn (\textbf{29/29 test PASS})
+    \end{column}
+  \end{columns}
+\end{minipage}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 2: CHƯƠNG TRÌNH BUỔI HỌP (30 PHÚT)
+% ----------------------------------------------------------------------------
+\begin{frame}{Chương Trình Buổi Họp Khởi Động (30 Phút)}
+\vspace{-2pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.63\textwidth}
+    \begin{tikzpicture}[
+      stepnode/.style={
+        draw=bordergray, fill=softbg, rounded corners=3pt,
+        text width=7.65cm, minimum height=0.72cm, inner xsep=6pt, inner ysep=2.5pt,
+        anchor=west, font=\scriptsize, align=left
+      },
+      timenode/.style={
+        fill=primary, text=white, rounded corners=2.5pt,
+        minimum width=0.98cm, minimum height=0.48cm,
+        font=\scriptsize\bfseries, align=center
+      }
+    ]
+      \node[timenode] (t1) at (0,0) {00--05'};
+      \node[stepnode] (s1) at (0.62,0) {\textbf{1. Rà soát đề tài \& kế hoạch} -- Đọc mục 1--5: đề tài LM10, GRPI, vai trò, RACI và phân rã công việc 3 sprint.};
+
+      \node[timenode, fill=tv1col] (t2) at (0,-0.88) {05--10'};
+      \node[stepnode] (s2) at (0.62,-0.88) {\textbf{2. Chốt nhân sự \& vai trò} -- Gắn tên thật vào 4 vai \tvone--\tvfour, xác nhận cặp review chéo.};
+
+      \node[timenode, fill=accent] (t3) at (0,-1.76) {10--15'};
+      \node[stepnode] (s3) at (0.62,-1.76) {\textbf{3. Khởi tạo không gian làm việc} -- Tạo repo GitHub từ \codesm{DACK-NLP}, nhóm Zalo, bảng GitHub Projects (S1--S3).};
+
+      \node[timenode, fill=tv3col] (t4) at (0,-2.64) {15--20'};
+      \node[stepnode] (s4) at (0.62,-2.64) {\textbf{4. Kiểm kê quota GPU \& LLM} -- \tvthree\ báo quota Kaggle/Colab từng bạn; chốt sơ bộ vLLM hay API.};
+
+      \node[timenode, fill=tv2col] (t5) at (0,-3.52) {20--25'};
+      \node[stepnode] (s5) at (0.62,-3.52) {\textbf{5. Xác nhận dữ liệu tiếng Việt} -- ViMQA công khai trên Hugging Face (\codesm{nguyenlab/vimqa}); \tvtwo\ tải bằng \codesm{--hf}.};
+
+      \node[timenode, fill=warm] (t6) at (0,-4.40) {25--30'};
+      \node[stepnode] (s6) at (0.62,-4.40) {\textbf{6. Hỏi đáp \& chốt việc 48h đầu} -- Thống nhất 6 đầu việc ưu tiên 14--15/12 và lịch kiểm tra tiến độ.};
+    \end{tikzpicture}
+  \end{column}
+
+  \begin{column}{0.345\textwidth}
+    \begin{cleanbox}[colbacktitle=accent]{\faCheckDouble\enspace Đầu ra bắt buộc sau họp}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{4.5pt}
+        \item[\textcolor{accent}{\faCheckSquare}] Danh sách tên thật ứng với \textbf{TV1--TV4}.
+        \item[\textcolor{accent}{\faCheckSquare}] Repo GitHub + nhóm Zalo + thẻ việc \textbf{S1.x--S3.x}.
+        \item[\textcolor{accent}{\faCheckSquare}] Bảng tổng hợp quota GPU và phương án gọi LLM.
+        \item[\textcolor{accent}{\faCheckSquare}] Cam kết 5 mốc tối nay (\textbf{20h T2 14/12}) \& 4 mốc ngày mai (\textbf{20h T3 15/12}).
+      \end{itemize}
+    \end{cleanbox}
+
+    \vspace{5pt}
+    \begin{calloutbox}[warm]{\faInfoCircle\enspace Nguyên tắc họp:}
+      Đi thẳng vào quyết định \& tháo gỡ vướng mắc; chi tiết kỹ thuật đã có sẵn trong \codesm{README.md} và \codesm{docs/decisions.md}.
+    \end{calloutbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 3: TỔNG QUAN ĐỀ TÀI & SẢN PHẨM CUỐI KỲ
+% ----------------------------------------------------------------------------
+\begin{frame}{Tổng Quan Đề Tài LM10 \& Mục Tiêu Đồ Án}
+\vspace{-3pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[equal height group=s3]{\faBullseye\enspace Bài toán \& Điểm khởi đầu}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item \textbf{Bối cảnh:} Multi-hop QA đòi hỏi nối thông tin qua 2--4 bước giữa 10--20 đoạn văn nhiễu $\Rightarrow$ prompt dài, tốn chi phí, dễ loãng bằng chứng.
+        \item \textbf{Tài liệu gốc:} \textbf{IterCOMP} (Yun \& Kim, ACL 2026) -- nén prompt \emph{lặp}, \emph{không cần huấn luyện}:
+          \begin{enumerate}\setlength{\itemsep}{1.5pt}
+            \item Chấm điểm kép từng câu bằng \codesm{bge-m3}: $S = \lambda S_{\text{sem}} + (1-\lambda) S_{\text{lex}}$, lọc câu vượt phân vị $k$.
+            \item LLM phán đoán \emph{đã đủ trả lời chưa}; nếu chưa, sinh \textbf{1 câu hỏi phụ} cho vòng sau (tối đa 5 vòng).
+          \end{enumerate}
+        \item \textbf{Phạm vi:} Nén trên bộ đoạn có sẵn của dataset (không dùng retriever ngoài, giống Table 8 bài báo).
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[colbacktitle=accent, equal height group=s3]{\faLayerGroup\enspace 4 Trụ cột thực hiện của nhóm}
+      \scriptsize
+      \begin{enumerate}\setlength{\itemsep}{3.5pt}
+        \item \textbf{Tái cài đặt \& Đối sánh:} IterCOMP vs 5 baseline (\codesm{raw}, \codesm{oracle}, \codesm{single\_pass}, \codesm{llmlingua2}, \codesm{longllmlingua}) trên \textbf{MuSiQue}, \textbf{2Wiki}, \textbf{HotpotQA}.
+        \item \textbf{Đề xuất cải tiến IterCOMP+:}
+          (a) Mở rộng câu lân cận $\pm 1$ cùng tài liệu;
+          (b) Nối câu hỏi gốc + câu hỏi phụ (\codesm{query\_mode=concat}) chống trôi ngữ cảnh.
+        \item \textbf{Mở rộng tiếng Việt (+điểm cộng):} Thử nghiệm trên \textbf{ViMQA} (300 mẫu) với \codesm{Qwen2.5-7B-Instruct} và prompt tiếng Việt.
+        \item \textbf{Phân tích sâu:} Ablation trên MuSiQue, phân tách theo số hop, phân tích lỗi thủ công theo taxonomy \textbf{E1--E7}.
+      \end{enumerate}
+    \end{cleanbox}
+  \end{column}
+\end{columns}
+
+\vspace{5pt}
+\begin{calloutbox}[primary]{\faClipboardCheck\enspace Yêu cầu nộp môn học (\codesm{LM-code\_requirements.pdf}):}
+  \textbf{(1) Seminar:} $\le 20$ slide (gồm bìa \& TLTK, chưa bắt buộc số liệu cuối) \enspace$\bullet$\enspace
+  \textbf{(2) Báo cáo:} \textbf{ACL Short Paper} tiếng Anh, \textbf{$\le 4$ trang} phần chính (PDF, không sửa format) \enspace$\bullet$\enspace
+  \textbf{(3) Mã nguồn:} Repo + dữ liệu + \codesm{notebooks/demo.ipynb} chạy lại trên Colab (nén lên Google Drive).
+\end{calloutbox}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 4: KIẾN TRÚC HỆ THỐNG & PIPELINE ĐÃ DỰNG SẴN
+% ----------------------------------------------------------------------------
+\begin{frame}{Kiến Trúc Hệ Thống \& Trạng Thái Kho Mã Nguồn}
+\vspace{-2pt}
+\begin{center}
+\begin{tikzpicture}[node distance=0.4cm and 0.62cm]
+  % Node 1: Data
+  \node[archbox=tv2col, text width=2.25cm] (data) {
+    \textbf{\color{tv2col}1. Dữ liệu \& Schema}\\
+    HotpotQA / 2Wiki\\
+    MuSiQue / ViMQA\\[3pt]
+    \tvtwo~\codesm{loaders.py}
+  };
+
+  % Node 2: Compressor
+  \node[archbox=tv1col, text width=4.0cm, minimum height=2.1cm, right=0.55cm of data] (comp) {
+    \textbf{\color{tv1col}2. Bộ Nén (\codesm{compressors/})}\\[3pt]
+    \textbf{IterCOMP / IterCOMP+}~\tvone\\
+    {\tiny\codesm{bge-m3} Dual Score $\rightleftarrows$ LLM Judge ($\le 5$ vòng)}\\[2pt]
+    \textcolor{bordergray}{\rule{3.55cm}{0.5pt}}\\[2pt]
+    \textbf{Baselines}~\tvthree: Raw, Oracle,\\
+    Single-pass, LLMLingua-2, LongLLM
+  };
+
+  % Node 3: Shared Reader
+  \node[archbox=tv3col, text width=2.45cm, right=0.82cm of comp] (reader) {
+    \textbf{\color{tv3col}3. Reader Dùng Chung}\\
+    Llama-3.1-8B / Qwen2.5\\
+    {\tiny + SQLite Cache (\codesm{llm.py})}\\[3pt]
+    \tvthree~\codesm{reader.py}
+  };
+
+  % Node 4: Eval & Analysis
+  \node[archbox=tv4col, text width=2.45cm, right=0.82cm of reader] (eval) {
+    \textbf{\color{tv4col}4. Đánh Giá \& Lỗi}\\
+    EM, F1, Ratio, EvRecall\\
+    AnsInCtx, Error E1--E7\\[3pt]
+    \tvfour~\codesm{evaluate.py}
+  };
+
+  % Mũi tên chính
+  \draw[archarr] (data) -- (comp);
+  \draw[archarr] (comp) -- node[above, font=\tiny\color{muted}, align=center]{ngữ cảnh\\[-2pt]nén} (reader);
+  \draw[archarr] (reader) -- node[above, font=\tiny\color{muted}, align=center]{\codesm{preds}\\[-2pt]\codesm{.jsonl}} (eval);
+
+  % Thanh Pipeline + Config căn giữa theo toàn bộ 4 khối
+  \coordinate (midx) at ($(data.west)!0.5!(eval.east)$);
+  \node[draw=primary!60, fill=softbg, rounded corners=3pt,
+        text width=13.7cm, align=center, font=\scriptsize, inner sep=4.5pt, anchor=north]
+        (pipe) at ($(midx |- comp.south) + (0, -0.45cm)$) {
+    \textbf{\color{primary}\faCogs\enspace Điều phối chung \tvone:}
+    \codesm{configs/default.yaml} + \codesm{src/lm10/pipeline.py} (\codesm{Runner}) + \codesm{scripts/run\_pipeline.py}\\
+    $\rightarrow$ Ghi \codesm{outputs/<dataset>/<tag>/} (\codesm{predictions.jsonl}, \codesm{summary.json}, \codesm{config.json}) -- \textbf{Tự động resume khi ngắt phiên!}
+  };
+
+  \draw[dashed, primary!55, thick] (pipe.north -| data.south) -- (data.south);
+  \draw[dashed, primary!55, thick] (pipe.north -| comp.south) -- (comp.south);
+  \draw[dashed, primary!55, thick] (pipe.north -| reader.south) -- (reader.south);
+  \draw[dashed, primary!55, thick] (pipe.north -| eval.south) -- (eval.south);
+\end{tikzpicture}
+\end{center}
+
+\vspace{3pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{calloutbox}[tv2col]{\faCheckCircle\enspace Đã kiểm chứng sẵn trên repo:}
+      \textbf{29/29 unit \& smoke test PASS} (\codesm{pytest -q}, $\sim$2 giây, không cần GPU), gồm luồng đầy đủ tiếng Anh \& tiếng Việt với \codesm{MockLLM} + \codesm{TfidfScorer}.
+    \end{calloutbox}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{calloutbox}[tv1col]{\faUserShield\enspace Tích hợp sẵn tiện ích vận hành:}
+      \textbf{Cache SQLite} theo SHA-256 prompt (tránh gọi trùng lặp), \textbf{auto-resume} theo \codesm{id} mẫu, ghi đè cấu hình nhanh bằng cờ \codesm{--set}.
+    \end{calloutbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 5: BỘ DỮ LIỆU & THIẾT LẬP THỰC NGHIỆM CHUNG
+% ----------------------------------------------------------------------------
+\begin{frame}{Bộ Dữ Liệu \& Thiết Lập Thực Nghiệm Chung}
+\vspace{-3pt}
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} L{2.25cm} L{3.3cm} C{1.15cm} C{1.15cm} C{1.05cm} Y @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Dataset}} &
+\textcolor{white}{\textbf{Nguồn tải (\codesm{data/raw/})}} &
+\textcolor{white}{\textbf{Dev gốc}} &
+\textcolor{white}{\textbf{Chọn}} &
+\textcolor{white}{\textbf{Đoạn/Q}} &
+\textcolor{white}{\textbf{Đặc điểm \& Ghi chú}} \\
+\midrule
+\textbf{HotpotQA} {\tiny (EN)} & \codesm{hotpotqa.github.io} (distractor) & 7.405 & \textbf{500} & 10 & 2-hop; có \codesm{supporting\_facts} mức câu \\
+\rowcolor{rowalt}
+\textbf{2WikiMultiHop} {\tiny (EN)} & GitHub \codesm{Alab-NII/2wikimultihop} & 12.576 & \textbf{500} & 10 & 2 \& 4-hop; phân vị $k=85$ (theo bài báo) \\
+\textbf{MuSiQue} {\tiny (EN)} & GitHub \codesm{StonyBrookNLP/musique} & 2.417 & \textbf{500} & 20 & 2--4 hop (answerable); mức đoạn; tập chính cho Ablation \\
+\rowcolor{tv2bg}
+\textbf{ViMQA} {\tiny (VI)} & HF \codesm{nguyenlab/vimqa} (\codesm{--hf}) & 1.003 & \textbf{300} & 10 & Công khai (CC BY-NC-SA 4.0); đáp án có/không: \textit{đúng/không} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{5pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[colbacktitle=tv2col, equal height group=s5]{\faGlobeAsia\enspace Điểm lưu ý dữ liệu (Phụ trách: TV2)}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{2.5pt}
+        \item Lấy mẫu cố định với \textbf{seed 42}; commit \codesm{data/processed/*\_dev500.jsonl} + \codesm{.ids.txt} dùng chung; \textbf{không commit} \codesm{data/raw/}.
+        \item \textbf{ViMQA không cần gửi đơn:} tải thẳng bằng \codesm{prepare\_data.py --hf nguyenlab/vimqa --hf-split validation}.
+        \item \textbf{Phương án B (dự phòng):} \codesm{ura-hcmut/ViHERMES} hoặc dịch máy 300 mẫu HotpotQA (ghi rõ hạn chế).
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[colbacktitle=primary, equal height group=s5]{\faSlidersH\enspace Cấu hình mặc định \& Số đối chiếu bài báo}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{2.5pt}
+        \item \textbf{Reader \& Judge (D2):} \codesm{Llama-3.1-8B-Instruct} (EN), \codesm{Qwen2.5-7B-Instruct} (VI); \codesm{temperature=0.0}.
+        \item \textbf{Scorer:} \codesm{BAAI/bge-m3} ($\lambda=0.6$; $k=90$ MuSiQue/HotpotQA, $k=85$ 2Wiki; $\text{max\_iter}=5$).
+        \item \textbf{Đối chiếu bài báo (F1 / Ratio -- IterCOMP vs Raw):}\\
+          MuSiQue: \textbf{27.36 / 0.14} (Raw 19.92) $\cdot$
+          2Wiki: \textbf{39.69 / 0.37} (Raw 36.75) $\cdot$
+          HotpotQA: \textbf{51.78 / 0.19} (Raw 43.63).
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 6: PHÂN VAI 4 THÀNH VIÊN (TV1 – TV4)
+% ----------------------------------------------------------------------------
+\begin{frame}{Phân Vai 4 Thành Viên (Chốt Tên Thật Trong Buổi Họp)}
+\vspace{-4pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{rolecard}[equal height group=r1, top=2.5pt, bottom=2.5pt]{tv1col}{tv1bg}{\faUserTie\enspace TV1 -- Tech Lead \& Core Method \hfill [Tên: \underline{\hspace{1.2cm}}]}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item \textbf{Code:} \codesm{configs/default.yaml}, \codesm{compressors/\{base,scorer,itercomp\}}, \codesm{pipeline.py}, \codesm{utils.py}, \codesm{run\_pipeline.py}, \codesm{prompts/answerability\_*}.
+        \item \textbf{Quản trị:} Repo GitHub, Projects, \codesm{docs/decisions.md}, biên tập báo cáo.
+        \item \textbf{Thí nghiệm:} Chạy \textbf{IterCOMP} \& \textbf{IterCOMP+} trên 3 bộ EN.
+        \item \textbf{Review chéo:} \tvone\ $\leftrightarrow$\ \tvthree
+      \end{itemize}
+    \end{rolecard}
+
+    \vspace{3.5pt}
+    \begin{rolecard}[equal height group=r2, top=2.5pt, bottom=2.5pt]{tv3col}{tv3bg}{\faServer\enspace TV3 -- Hạ tầng LLM, Baselines \& Demo \hfill [Tên: \underline{\hspace{1.2cm}}]}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \textbf{Code:} \codesm{llm.py}, \codesm{reader.py}, \codesm{baselines.py}, \codesm{llmlingua\_wrappers.py}, \codesm{prompts/reader\_*}, \codesm{smoke\_llm.py}, \codesm{notebooks/}.
+        \item \textbf{Hạ tầng:} Dựng vLLM/Ollama/API, điều phối GPU, \codesm{demo.ipynb} \& Drive.
+        \item \textbf{Thí nghiệm:} 5 baseline (\codesm{raw}, \codesm{oracle}, \codesm{single\_pass}, \codesm{llmlingua2/long}).
+        \item \textbf{Review chéo:} \tvthree\ $\leftrightarrow$\ \tvone
+      \end{itemize}
+    \end{rolecard}
+  \end{column}
+
+  \begin{column}{0.49\textwidth}
+    \begin{rolecard}[equal height group=r1, top=2.5pt, bottom=2.5pt]{tv2col}{tv2bg}{\faDatabase\enspace TV2 -- Dữ liệu, Tiếng Việt \& Overleaf \hfill [Tên: \underline{\hspace{1.2cm}}]}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \textbf{Code:} \codesm{data/\{schema,loaders\}.py}, \codesm{scripts/\{prepare\_data,data\_stats\}}, \codesm{data/}, \codesm{prompts/*\_vi.txt}, \codesm{report/README.md}.
+        \item \textbf{Dữ liệu \& Overleaf:} Chuẩn hoá 4 bộ (seed 42), \codesm{data\_stats.md}, dự án Overleaf ACL \& \codesm{references.bib}.
+        \item \textbf{Thí nghiệm:} Chạy \& phân tích mở rộng tiếng Việt (\textbf{ViMQA}).
+        \item \textbf{Review chéo:} \tvtwo\ $\leftrightarrow$\ \tvfour
+      \end{itemize}
+    \end{rolecard}
+
+    \vspace{3.5pt}
+    \begin{rolecard}[equal height group=r2, top=2.5pt, bottom=2.5pt]{tv4col}{tv4bg}{\faChartBar\enspace TV4 -- Đánh giá, Ablation, Test \& Lỗi \hfill [Tên: \underline{\hspace{1.2cm}}]}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \textbf{Code:} \codesm{metrics.py}, \codesm{scripts/\{evaluate,error\_analysis\}.py}, \codesm{tests/} (29 test).
+        \item \textbf{Chất lượng:} Kiểm thử EM, F1, Ratio, EvRecall, AnsInCtx; tổng hợp bảng (\codesm{--by-hops}).
+        \item \textbf{Thí nghiệm:} \textbf{Ablation} (MuSiQue) + lỗi \textbf{E1--E7} (50 mẫu, 20 đồng thuận).
+        \item \textbf{Review chéo:} \tvfour\ $\leftrightarrow$\ \tvtwo
+      \end{itemize}
+    \end{rolecard}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 7: BẢN ĐỒ SỞ HỮU CODEBASE & MA TRẬN TRÁCH NHIỆM (RACI)
+% ----------------------------------------------------------------------------
+\begin{frame}{Bản Đồ Sở Hữu Kho Mã Nguồn \& Ma Trận Trách Nhiệm}
+\vspace{-3pt}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{} L{4.15cm} Y C{0.95cm} C{0.95cm} C{0.95cm} C{0.95cm} @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Hạng mục công việc}} &
+\textcolor{white}{\textbf{Thư mục / Tệp chính trong repo}} &
+\textcolor{white}{\textbf{TV1}} &
+\textcolor{white}{\textbf{TV2}} &
+\textcolor{white}{\textbf{TV3}} &
+\textcolor{white}{\textbf{TV4}} \\
+\midrule
+1. Quản trị repo, config, tích hợp & \codesm{configs/}, \codesm{pipeline.py}, \codesm{docs/} & \raciRA & \raciC & \raciRev & \raciC \\
+\rowcolor{rowalt}
+2. Chuẩn hoá 4 bộ dữ liệu \& thống kê & \codesm{data/}, \codesm{loaders.py}, \codesm{prepare\_data.py} & \raciC & \raciRA & \raciI & \raciRev \\
+3. Hạ tầng LLM, Reader \& 5 Baseline & \codesm{llm.py}, \codesm{reader.py}, \codesm{baselines.py}, \codesm{llmlingua*} & \raciRev & \raciC & \raciRA & \raciI \\
+\rowcolor{rowalt}
+4. Core IterCOMP \& Đề xuất IterCOMP+ & \codesm{itercomp.py}, \codesm{scorer.py}, \codesm{answerability\_*} & \raciRA & \raciC & \raciRev & \raciC \\
+5. Mở rộng tiếng Việt (ViMQA) & \codesm{prompts/*\_vi.txt}, \codesm{vimqa\_dev300.jsonl} & \raciC & \raciRA & \raciC & \raciRev \\
+\rowcolor{rowalt}
+6. Metrics, Tests, Ablation \& Lỗi E1--E7 & \codesm{metrics.py}, \codesm{tests/}, \codesm{evaluate.py}, \codesm{error\_*} & \raciC & \raciRev & \raciI & \raciRA \\
+7. Báo cáo ACL (Overleaf) \& Seminar & \codesm{report/README.md}, Overleaf, \codesm{outputs/RESULTS.md} & \raciA & \raciR & \raciR & \raciR \\
+\rowcolor{rowalt}
+8. Notebook Demo \& Nộp Google Drive & \codesm{notebooks/demo.ipynb}, gói nộp cuối kỳ & \raciA & \raciC & \raciR & \raciC \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{6pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.60\textwidth}
+    \begin{calloutbox}[primary]{\faKey\enspace Quy ước ký hiệu:}
+      \raciRA\ Trực tiếp chịu trách nhiệm \& chốt \enspace$\cdot$\enspace
+      \raciR\ Thực thi chính \enspace$\cdot$\enspace
+      \raciA\ Duyệt \& biên tập cuối \enspace$\cdot$\enspace
+      \raciRev\ Review PR chéo bắt buộc \enspace$\cdot$\enspace
+      \raciC\ Phối hợp \enspace$\cdot$\enspace
+      \raciI\ Theo dõi.
+    \end{calloutbox}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    \begin{calloutbox}[alertred]{\faExclamationTriangle\enspace Quy tắc tệp dùng chung:}
+      Ai sửa \codesm{src/lm10/utils.py} hoặc \codesm{schema.py} phải báo cả nhóm trước vì mọi module đều phụ thuộc!
+    \end{calloutbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 8: KẾ HOẠCH THÍ NGHIỆM & PHÂN CÔNG CHẠY THỰC NGHIỆM
+% ----------------------------------------------------------------------------
+\begin{frame}{Kế Hoạch Thực Nghiệm \& Phân Công Chạy Thí Nghiệm}
+\vspace{-4pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[colbacktitle=tv1col, equal height group=e1, top=3pt, bottom=3pt]{\faTable\enspace 1. Bảng chính tiếng Anh (n = 500 / bộ)}
+      \scriptsize
+      Trên \textbf{MuSiQue}, \textbf{2WikiMultiHopQA}, \textbf{HotpotQA}:
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \tvone\ chạy: \codesm{itercomp} (theo bài báo), \codesm{itercomp\_plus} (đề xuất).
+        \item \tvthree\ chạy: \codesm{raw}, \codesm{oracle}, \codesm{single\_pass}, \codesm{llmlingua2}, \codesm{longllmlingua}.
+        \item \textbf{Công bằng:} Chỉnh \codesm{rate} của LLMLingua khớp \textit{Ratio} IterCOMP (\codesm{--no-reader --limit 50}); cùng Reader \& bộ mẫu.
+      \end{itemize}
+    \end{cleanbox}
+
+    \vspace{3.5pt}
+    \begin{cleanbox}[colbacktitle=tv2col, equal height group=e2, top=3pt, bottom=3pt]{\faLanguage\enspace 2. Mở rộng tiếng Việt (ViMQA, n = 300)}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \tvtwo\ chủ trì chạy (hạ tầng từ \tvthree) với \codesm{Qwen2.5-7B-Instruct} + \codesm{bge-m3} (đa ngữ) + prompt \codesm{\_vi.txt}.
+        \item So sánh \codesm{raw}, \codesm{oracle} (\codesm{gold\_only}), \codesm{single\_pass}, \codesm{llmlingua2}, \codesm{itercomp}, \codesm{itercomp\_plus}.
+        \item Chuẩn hoá Unicode NFC \& quy tắc đáp án \textit{đúng / không}.
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.49\textwidth}
+    \begin{cleanbox}[colbacktitle=tv4col, equal height group=e1, top=3pt, bottom=3pt]{\faFlask\enspace 3. Ablation Study trên MuSiQue (Phụ trách: TV4)}
+      \scriptsize
+      Đánh giá từng thành phần qua cờ \codesm{--set} \& \codesm{--tag}:
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item \codesm{lam=1.0} (\codesm{sem\_only}) vs \codesm{lam=0.0} (\codesm{lex\_only})
+        \item \codesm{percentile=80} (\codesm{itercomp\_k80}) -- nhạy cảm ngưỡng $k$
+        \item \codesm{max\_iter=2} (\codesm{itercomp\_iter2}) -- chi phí vs F1
+        \item \codesm{itercomp\_no\_judge} -- bỏ dừng sớm theo phán đoán
+        \item \codesm{single\_pass} -- bỏ tinh chỉnh lặp (\textit{w/o iterative})
+      \end{itemize}
+    \end{cleanbox}
+
+    \vspace{3.5pt}
+    \begin{cleanbox}[colbacktitle=primary, equal height group=e2, top=3pt, bottom=3pt]{\faSearchPlus\enspace 4. Độ đo \& Phân tích lỗi E1--E7 (\tvfour)}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \textbf{Định lượng:} \codesm{evaluate.py --by-hops} $\Rightarrow$ EM, F1, Ratio, tokens, EvRecall, AnsInCtx, LLM calls, số vòng, độ trễ.
+        \item \textbf{Định tính:} \codesm{error\_analysis.py --n 50} $\Rightarrow$ gán nhãn 50 mẫu sai (2 người chấm chung \textbf{20 mẫu đầu} tính đồng thuận):
+          {\tiny \textbf{E1} Thiếu bằng chứng $\cdot$ \textbf{E2} Dừng sớm $\cdot$ \textbf{E3} Câu hỏi phụ trôi/lặp $\cdot$ \textbf{E4} Hết số vòng $\cdot$ \textbf{E5} Reader sai dù đủ tin $\cdot$ \textbf{E6} Lệch định dạng $\cdot$ \textbf{E7} Nhãn sai/mơ hồ.}
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 9: HẠ TẦNG GPU, LLM SERVING & TIẾT KIỆM QUOTA (TV3)
+% ----------------------------------------------------------------------------
+\begin{frame}{Hạ Tầng GPU, Chiến Lược LLM \& Tiết Kiệm Quota (\tvthree\ Trình Bày)}
+\vspace{-4pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.323\textwidth}
+    \begin{cleanbox}[colbacktitle=accent, equal height group=s9, top=3pt, bottom=3pt]{\faCloud\enspace A. vLLM trên Kaggle/Colab}
+      \scriptsize
+      \pill[accent]{Khuyến nghị}\\[2pt]
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Host \codesm{Llama-3.1-8B-Instruct} (giống bài báo) hoặc \codesm{Qwen2.5-7B-Instruct} (không gated, tốt tiếng Việt).
+        \item Kaggle 2$\times$T4: \codesm{--dtype half}, \codesm{--tensor-parallel-size 2}, \codesm{--gpu-memory-utilization 0.8} (chừa VRAM \codesm{bge-m3}).
+        \item Thiếu VRAM: dùng bản \textbf{AWQ/GPTQ}.
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.323\textwidth}
+    \begin{cleanbox}[colbacktitle=primary, equal height group=s9, top=3pt, bottom=3pt]{\faLaptopCode\enspace B. Ollama (Máy có GPU)}
+      \scriptsize
+      \pill[primary]{Tiện debug / chạy lẻ}\\[2pt]
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Phù hợp thành viên có máy cá nhân GPU rời.
+        \item Chạy nhanh: \codesm{ollama pull qwen2.5:7b-instruct} rồi \codesm{smoke\_llm.py} trỏ về \codesm{localhost:11434/v1}.
+        \item Dùng chung \codesm{OpenAICompatClient} -- không phải sửa code.
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.323\textwidth}
+    \begin{cleanbox}[colbacktitle=warm, equal height group=s9, top=3pt, bottom=3pt]{\faKey\enspace C. API OpenAI-compatible}
+      \scriptsize
+      \pill[warm]{Dự phòng khi thiếu GPU}\\[2pt]
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Đổi \codesm{llm.base\_url}, \codesm{llm.model} và export \codesm{OPENAI\_API\_KEY}.
+        \item \textbf{Báo \tvone\ trước} để chốt ngân sách chung.
+        \item \textbf{Tuyệt đối không commit} API key hay \codesm{.env} lên GitHub.
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+\end{columns}
+
+\vspace{3.5pt}
+\begin{cleanbox}[colbacktitle=tv3col, top=3pt, bottom=3pt]{\faPiggyBank\enspace 4 Quy tắc tiết kiệm GPU \& Quota (bắt buộc cho cả nhóm)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1.5pt}
+      \item[\textcolor{tv3col}{\textbf{1.}}] Luôn test \codesm{--limit 50} (JSON judge \& tỉ lệ nén) trước khi chạy đủ 500 mẫu.
+      \item[\textcolor{tv3col}{\textbf{2.}}] Lưu \codesm{outputs/.cache/llm\_cache.sqlite} lên Drive / Kaggle Dataset sau mỗi phiên.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1.5pt}
+      \item[\textcolor{tv3col}{\textbf{3.}}] Phiên bị ngắt? Chạy lại \textbf{đúng lệnh cũ} -- \codesm{Runner} tự bỏ qua \codesm{id} đã có trong \codesm{predictions.jsonl}.
+      \item[\textcolor{tv3col}{\textbf{4.}}] \textbf{Chốt ngay trong họp:} Tổng giờ GPU Kaggle/Colab của 4 bạn để chia tải 3 bộ EN + Ablation + ViMQA.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{cleanbox}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 10: LỘ TRÌNH 3 SPRINT (14/12 – 31/12/2026)
+% ----------------------------------------------------------------------------
+\begin{frame}{Lộ Trình Triển Khai 3 Sprint (14/12 -- 31/12/2026)}
+\vspace{-2pt}
+\begin{center}
+\begin{tikzpicture}[x=0.78cm, y=0.65cm]
+  % Khối nền 3 Sprint
+  \fill[tv1bg] (0, 0.25) rectangle (6.8, 5.55);
+  \fill[tv2bg] (6.9, 0.25) rectangle (13.6, 5.55);
+  \fill[tv3bg] (13.7, 0.25) rectangle (17.6, 5.55);
+
+  % Trục thời gian 18 ngày (14/12 -> 31/12): chú ý bọc {14/12} tránh / tách biến
+  \draw[bordergray, thick] (0, 0) -- (18, 0);
+  \foreach \x/\lbl in {0/{14/12}, 2/{16/12}, 4/{18/12}, 6/{20/12}, 8/{22/12}, 10/{24/12}, 12/{26/12}, 14/{28/12}, 16/{30/12}, 17/{31/12}} {
+    \draw[muted] (\x, 0.12) -- (\x, -0.12);
+    \node[below, font=\tiny\color{muted}] at (\x, -0.15) {\lbl};
+  }
+
+  % Đường mốc cứng vẽ TRƯỚC các thanh công việc để không đè chữ
+  \draw[alertred, very thick, dashed] (12.5, 0.05) -- (12.5, 4.8);
+  \draw[warm, very thick, dashed] (16.1, 0.05) -- (16.1, 4.8);
+
+  % Nhãn Sprint trên cùng
+  \node[fill=tv1col, text=white, rounded corners=2pt, font=\scriptsize\bfseries, minimum width=5.1cm, inner ysep=2.5pt]
+    at (3.4, 5.2) {SPRINT 1 (14--20/12): Nền tảng \& MuSiQue};
+  \node[fill=tv2col, text=white, rounded corners=2pt, font=\scriptsize\bfseries, minimum width=5.0cm, inner ysep=2.5pt]
+    at (10.25, 5.2) {SPRINT 2 (21--27/12): Bảng chính, VI \& Lỗi};
+  \node[fill=tv3col, text=white, rounded corners=2pt, font=\scriptsize\bfseries, minimum width=2.9cm, inner ysep=2.5pt]
+    at (15.65, 5.2) {SPRINT 3 (28--31)};
+
+  % Thanh công việc Sprint 1
+  \node[fill=tv2col!85, text=white, rounded corners=2pt, anchor=west, minimum width=2.2cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (0.1, 4.15) {TV2: Chuẩn hoá 4 bộ};
+  \node[fill=tv3col!85, text=white, rounded corners=2pt, anchor=west, minimum width=2.2cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (0.1, 3.35) {TV3: Smoke test LLM};
+  \node[fill=tv1col!85, text=white, rounded corners=2pt, anchor=west, minimum width=3.9cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (1.5, 2.55) {TV1+TV3: Chạy nền MuSiQue};
+
+  % Thanh công việc Sprint 2
+  \node[fill=tv1col!90, text=white, rounded corners=2pt, anchor=west, minimum width=4.2cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (7.0, 4.15) {TV1+TV3: Bảng chính 3 bộ EN};
+  \node[fill=tv2col!90, text=white, rounded corners=2pt, anchor=west, minimum width=4.2cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (7.0, 3.35) {TV2: Thí nghiệm tiếng Việt (ViMQA)};
+  \node[fill=tv4col!90, text=white, rounded corners=2pt, anchor=west, minimum width=4.2cm, minimum height=0.44cm, font=\tiny\bfseries]
+    at (7.0, 2.55) {TV4: Ablation + Phân tích lỗi E1--E7};
+
+  % Thanh viết báo cáo & Sprint 3
+  \node[fill=primary!80, text=white, rounded corners=2pt, anchor=west, minimum width=2.3cm, minimum height=0.42cm, font=\tiny\bfseries]
+    at (4.0, 1.55) {Nháp Data/RW/Prob};
+  \node[fill=primary!85, text=white, rounded corners=2pt, anchor=west, minimum width=2.95cm, minimum height=0.42cm, font=\tiny\bfseries]
+    at (8.6, 1.55) {Nháp Intro/Method/Base};
+  \node[fill=primary, text=white, rounded corners=2pt, anchor=west, minimum width=2.1cm, minimum height=0.42cm, font=\tiny\bfseries]
+    at (13.75, 3.35) {Results + Abs};
+  \node[fill=accent, text=white, rounded corners=2pt, anchor=west, minimum width=1.95cm, minimum height=0.42cm, font=\tiny\bfseries]
+    at (14.55, 2.35) {Đọc chéo + PDF};
+  \node[fill=tv3col, text=white, rounded corners=2pt, anchor=west, minimum width=2.1cm, minimum height=0.42cm, font=\tiny\bfseries]
+    at (13.75, 1.35) {Demo + Drive};
+
+  % Nhãn mốc cứng nổi lên trên
+  \node[fill=alertred, text=white, rounded corners=2pt, font=\tiny\bfseries, inner xsep=3.5pt, inner ysep=1.5pt]
+    at (12.5, 0.72) {CHỐT SỐ 20h T7 26/12};
+  \node[fill=warm, text=white, rounded corners=2pt, font=\tiny\bfseries, inner xsep=3.5pt, inner ysep=1.5pt]
+    at (16.1, 0.72) {NỘP T4 30/12};
+\end{tikzpicture}
+\end{center}
+
+\vspace{1pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.323\textwidth}
+    \begin{calloutbox}[tv1col]{Mốc cuối S1 (20h CN 20/12):}
+      Xong dữ liệu, LLM ổn định, chạy nền MuSiQue + nháp xong Data, Related Work, Problem Desc.
+    \end{calloutbox}
+  \end{column}
+  \begin{column}{0.323\textwidth}
+    \begin{calloutbox}[alertred]{Mốc cứng S2 (20h T7 26/12):}
+      \textbf{Đóng băng toàn bộ số liệu} (Bảng chính, Ablation, ViMQA, E1--E7). Nháp Intro/Method xong 23--24/12.
+    \end{calloutbox}
+  \end{column}
+  \begin{column}{0.323\textwidth}
+    \begin{calloutbox}[warm]{Mốc S3 (28--30/12):}
+      28/12 xong Results \& Abstract; 12h 29/12 đọc chéo; 20h 29/12 chốt PDF; \textbf{nộp sớm 30/12} (hạn 31/12).
+    \end{calloutbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 11: PHÂN CÔNG ĐẦU VIỆC 2 NGÀY ĐẦU (14–15/12)
+% ----------------------------------------------------------------------------
+\begin{frame}{Đầu Việc Ưu Tiên 48 Giờ Đầu (Sprint 1: 14 -- 15/12)}
+\vspace{-3pt}
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} C{0.85cm} C{0.9cm} Y L{3.15cm} @{}}
+\toprule
+\rowcolor{primary}
+\textcolor{white}{\textbf{Mã}} &
+\textcolor{white}{\textbf{Ai}} &
+\textcolor{white}{\textbf{Nội dung công việc \& Tiêu chí hoàn thành}} &
+\textcolor{white}{\textbf{Hạn chốt}} \\
+\midrule
+\textbf{S1.1} & \tvone & Đẩy mã nguồn lên GitHub + tạo GitHub Projects (Iteration S1--S3, thẻ S1.x--S3.x) + mời thành viên & \textcolor{alertred}{\textbf{20h T2 14/12}} \\
+\rowcolor{rowalt}
+\textbf{S1.7} & \tvtwo & Tải ViMQA từ Hugging Face (\codesm{--hf nguyenlab/vimqa}), chạy thử loader \& kiểm tra định dạng & \textcolor{alertred}{\textbf{20h T2 14/12}} \\
+\textbf{S1.8} & \tvtwo & Chuẩn hoá HotpotQA về schema chung, gửi 3 mẫu kiểm tra (mốc) $\rightarrow$ hoàn tất đủ 3 bộ EN (seed 42) & \makecell[l]{\textbf{Mốc:} 20h T2 14/12\\\textbf{Xong:} 20h T3 15/12} \\
+\rowcolor{rowalt}
+\textbf{S1.13} & \tvthree & Gọi thành công LLM 1 câu (mốc) $\rightarrow$ chạy đạt toàn bộ \codesm{scripts/smoke\_llm.py} (cả JSON judge) & \makecell[l]{\textbf{Mốc:} 20h T2 14/12\\\textbf{Xong:} 20h T3 15/12} \\
+\textbf{S1.18} & \tvfour & Đọc toàn bộ codebase + chạy pass 29 test (mốc) $\rightarrow$ rà soát công thức độ đo trong \codesm{metrics.py} & \makecell[l]{\textbf{Mốc:} 20h T2 14/12\\\textbf{Xong:} 20h T3 15/12} \\
+\rowcolor{rowalt}
+\textbf{S1.2} & \tvone & Gửi nháp \codesm{configs/default.yaml} (chốt model, $\lambda$, $k$, tokenizer) để cả nhóm thống nhất & \textbf{20h T3 15/12} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{6pt}
+\begin{tcolorbox}[
+  enhanced, colback=primary!95, colframe=primary, coltext=white,
+  arc=3pt, left=8pt, right=8pt, top=4.5pt, bottom=4.5pt, fontupper=\scriptsize\ttfamily
+]
+\textcolor{accent!45}{\textbf{\# Bắt đầu nhanh ngay sau buổi họp (mọi thành viên chạy được trên CPU, < 1 phút):}}\\
+pip install -r requirements.txt \quad\textcolor{bordergray!65}{\# hoặc tối thiểu: pip install numpy pyyaml tqdm openai pytest}\\
+pytest -q \quad\textcolor{bordergray!65}{\# kỳ vọng: 29 passed}\\
+python scripts/run\_pipeline.py --method itercomp --dataset tiny --set llm.type=mock --set scorer.type=tfidf
+\end{tcolorbox}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 12: PHÂN CÔNG VIẾT BÁO CÁO ACL SHORT PAPER (<= 4 TRANG)
+% ----------------------------------------------------------------------------
+\begin{frame}{Phân Công Báo Cáo ACL Short Paper \& Seminar}
+\vspace{-3pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.64\textwidth}
+    {\scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\linewidth}{@{} L{2.75cm} Y C{1.35cm} C{1.15cm} @{}}
+    \toprule
+    \rowcolor{primary}
+    \textcolor{white}{\textbf{Mục trong báo cáo}} &
+    \textcolor{white}{\textbf{Người viết}} &
+    \textcolor{white}{\textbf{Độ dài}} &
+    \textcolor{white}{\textbf{Hạn nháp}} \\
+    \midrule
+    Abstract \& 1. Intro & \tvone & $\sim$150 từ + 0.75c & 23--28/12 \\
+    \rowcolor{rowalt}
+    2. Problem Description & \tvfour\ {\tiny (hình ví dụ: \tvtwo)} & 0.50 cột & \textbf{20/12} \\
+    3. Related Work & \tvthree & 0.75 cột & \textbf{20/12} \\
+    \rowcolor{rowalt}
+    4. Method & \tvone & 1.25 cột & 23--24/12 \\
+    5. Experimental Setup & \tvtwo\ data $\cdot$ \tvthree\ models $\cdot$ \tvfour\ metrics & 1.00 cột & 20--24/12 \\
+    \rowcolor{rowalt}
+    6. Results \& Analysis & \tvfour\ {\tiny (tiếng Việt: \tvtwo)} & \textbf{2.50 cột} & \textbf{28/12} \\
+    7. Conclusion \& 8. Prop. & \tvone & 0.75 cột & 28/12 \\
+    \rowcolor{rowalt}
+    9. Data, Code \& Demo & \tvthree\ {\tiny (link Google Drive)} & 0.25 cột & 29/12 \\
+    References \& Appendix & \tvtwo\ bib/data $\cdot$ \tvone\ prompt $\cdot$ \tvfour\ lỗi & Không tính & 29/12 \\
+    \bottomrule
+    \end{tabularx}
+    }
+  \end{column}
+
+  \begin{column}{0.34\textwidth}
+    \begin{cleanbox}[colbacktitle=tv2col]{\faFilePdf\enspace Quy chuẩn bắt buộc}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item \textbf{Overleaf:} \tvtwo\enspace$\cdot$\enspace\textbf{Biên tập:} \tvone
+        \item Template \textbf{ACL Short Paper} (\codesm{acl-style-files}, chế độ \codesm{final}), viết bằng \textbf{tiếng Anh}.
+        \item \textbf{Tối đa 4 trang} nội dung chính; \textcolor{alertred}{\textbf{không}} tự ý sửa font, cỡ chữ, lề hay giãn dòng.
+        \item Trọng tâm là \textbf{thực nghiệm \& phân tích} (mục 6 chiếm 2.5 cột).
+        \item Mọi hình/bảng mượn hoặc chỉnh sửa đều phải \textbf{ghi rõ nguồn}.
+      \end{itemize}
+    \end{cleanbox}
+
+    \vspace{4pt}
+    \begin{calloutbox}[accent]{\faChalkboardTeacher\enspace Seminar:}
+      Tối đa \textbf{20 slide} (gồm bìa \& TLTK), bám sát 9 mục trong \codesm{LM-code\_requirements.pdf}.
+    \end{calloutbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 13: QUY ƯỚC LÀM VIỆC & 9 QUYẾT ĐỊNH KỸ THUẬT (D1–D9)
+% ----------------------------------------------------------------------------
+\begin{frame}{Quy Ước Làm Việc \& 9 Quyết Định Kỹ Thuật Đã Chốt (D1--D9)}
+\vspace{-3pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.45\textwidth}
+    \begin{cleanbox}[colbacktitle=primary, equal height group=s13]{\faCodeBranch\enspace Quy ước Git, Thực nghiệm \& Bảo mật}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{3.5pt}
+        \item \textbf{Luồng Git:} Tạo nhánh \codesm{feat/<tên-việc>}, mở Pull Request có \textbf{1 reviewer chéo} (\tvone$\leftrightarrow$\tvthree, \tvtwo$\leftrightarrow$\tvfour); \textcolor{alertred}{\textbf{cấm push thẳng \codesm{main}}}.
+        \item \textbf{Tính tái lập:} Mọi phương pháp chạy trên cùng \codesm{data/processed/*\_dev500.jsonl} (seed 42) và cùng Reader.
+        \item \textbf{Ghi nhật ký:}
+          \begin{itemize}\setlength{\itemsep}{1.5pt}
+            \item Khác bài báo / đổi cấu hình $\rightarrow$ ghi \codesm{docs/decisions.md}.
+            \item Chạy xong đủ 500 (hoặc 300) mẫu $\rightarrow$ thêm 1 dòng vào \codesm{outputs/RESULTS.md}.
+          \end{itemize}
+        \item \textbf{Vệ sinh repo:} Không commit \codesm{.env}, API key, \codesm{data/raw/}, cache \codesm{*.sqlite}.
+      \end{itemize}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.53\textwidth}
+    \begin{cleanbox}[colbacktitle=accent, equal height group=s13]{\faBookOpen\enspace Nhật ký quyết định D1--D9 (\codesm{docs/decisions.md})}
+      \scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabularx}{\linewidth}{@{} l Y @{}}
+        \textbf{D1} & Lấy ngẫu nhiên \textbf{500 mẫu / bộ EN} (seed 42) do giới hạn GPU. \\
+        \textbf{D2} & Reader+Judge: \codesm{Llama-3.1-8B-Instruct} (EN), \codesm{Qwen2.5-7B-Instruct} (VI) \textit{(chốt ở S1.2)}. \\
+        \textbf{D3} & Dùng sẵn 10--20 đoạn của dataset, không dùng retriever ngoài. \\
+        \textbf{D4} & Chuẩn hoá \textbf{min-max} $S_{\text{sem}}$ \& $S_{\text{lex}}$ trong từng mẫu trước khi cộng theo $\lambda$. \\
+        \textbf{D5} & Chấm câu dạng \codesm{"Tiêu đề: câu"} để câu chứa đại từ vẫn khớp thực thể. \\
+        \textbf{D6} & Lọc câu $> \text{phân vị } k$; nếu rỗng thì lấy $\ge$ tránh vòng lặp trống. \\
+        \textbf{D7} & Dừng sớm thêm khi lặp câu hỏi phụ hoặc JSON hỏng (ghi \codesm{stop\_reason}). \\
+        \textbf{D8} & Dùng chung Reader + prompt; đáp án Judge chỉ lưu để phân tích. \\
+        \textbf{D9} & Tính \textit{Ratio} trên cùng \codesm{render\_context}; bảng cuối dùng HF tokenizer của Reader. \\
+      \end{tabularx}
+    \end{cleanbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% SLIDE 14: CHỐT QUYẾT ĐỊNH TRONG BUỔI HỌP & HỎI ĐÁP
+% ----------------------------------------------------------------------------
+\begin{frame}{Chốt Quyết Định Ngay Trong Buổi Họp \& Bắt Đầu Sprint 1}
+\vspace{-2pt}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.52\textwidth}
+    \begin{cleanbox}[colbacktitle=primary]{\faTasks\enspace 4 Điểm cần điền biên bản ngay (20h25--20h30)}
+      \footnotesize
+      \begin{enumerate}\setlength{\itemsep}{5.5pt}
+        \item \textbf{Chốt tên thật ứng với 4 vai:}\\
+          {\scriptsize \tvone\ \underline{\hspace{2.15cm}} \enspace\tvtwo\ \underline{\hspace{2.15cm}}\\[3pt]
+          \tvthree\ \underline{\hspace{2.15cm}} \enspace\tvfour\ \underline{\hspace{2.15cm}}}
+        \item \textbf{Chốt phương án GPU / LLM (\tvthree):}\\
+          {\scriptsize Tổng giờ GPU Kaggle/Colab của 4 bạn? Chốt dùng \textbf{vLLM} (\codesm{Llama-3.1-8B} / \codesm{Qwen2.5-7B}) hay \textbf{API}?}
+        \item \textbf{Chốt nhịp đồng bộ nhóm:}\\
+          {\scriptsize Nhóm Zalo + GitHub Projects (S1--S3) + lịch họp soát tiến độ cuối S1 (\textbf{20h CN 20/12}) \& chốt số S2 (\textbf{20h T7 26/12}).}
+        \item \textbf{Xác nhận mốc 20h tối nay (T2 14/12):}\\
+          {\scriptsize \codesm{S1.1} (\tvone), \codesm{S1.7} \& mốc \codesm{S1.8} (\tvtwo), mốc \codesm{S1.13} (\tvthree), mốc \codesm{S1.18} (\tvfour).}
+      \end{enumerate}
+    \end{cleanbox}
+  \end{column}
+
+  \begin{column}{0.45\textwidth}
+    \begin{cleanbox}[colbacktitle=accent]{\faQuestionCircle\enspace Hỏi đáp \& Gỡ vướng nhanh}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{4.5pt}
+        \item Có ai chưa cài được môi trường Python / chưa chạy thử \codesm{pytest -q}?
+        \item Tài khoản Hugging Face nào đã xin quyền \codesm{Llama-3.1-8B-Instruct} (gated model)?
+        \item Có điều chỉnh nào về phân công phần viết báo cáo hay lịch bận môn khác trong 2 tuần tới?
+      \end{itemize}
+    \end{cleanbox}
+
+    \vspace{7pt}
+    \begin{tcolorbox}[
+      enhanced, colback=primary, colframe=accent, boxrule=1.2pt,
+      arc=4pt, left=10pt, right=10pt, top=9pt, bottom=9pt, halign=center
+    ]
+      {\large\bfseries\color{white}\faHandsHelping\enspace Sẵn sàng khởi động Sprint 1!}\\[4pt]
+      {\scriptsize\color{accent!35} Biên bản lưu tại \codesm{docs/meetings/2026-12-14-kickoff.md}}
+    \end{tcolorbox}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+\end{document}

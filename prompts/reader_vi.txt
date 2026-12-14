@@ -1,0 +1,7 @@
+Trả lời câu hỏi dựa trên các tài liệu được cung cấp. Chỉ đưa ra câu trả lời ngắn gọn, không viết thêm bất kỳ từ nào khác. Nếu là câu hỏi dạng "... phải không?", chỉ trả lời "đúng" hoặc "không".
+
+Tài liệu:
+{context}
+
+Câu hỏi: {question}
+Câu trả lời:

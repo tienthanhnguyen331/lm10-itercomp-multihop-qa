@@ -1,0 +1,78 @@
+# Cấu hình mặc định — owner: TV1. Đổi giá trị cho 1 lần chạy bằng --set, ví dụ:
+#   python scripts/run_pipeline.py --method itercomp --dataset musique --set methods.itercomp.lam=1.0 --tag ablation_sem_only
+seed: 42
+
+data:
+  musique: data/processed/musique_dev500.jsonl
+  2wiki: data/processed/2wiki_dev500.jsonl
+  hotpotqa: data/processed/hotpotqa_dev500.jsonl
+  vimqa: data/processed/vimqa_dev300.jsonl
+  tiny: tests/fixtures/tiny.jsonl          # 3 mẫu tự tạo để chạy thử
+
+# Reader (và judge nếu judge_llm: null). Endpoint OpenAI-compatible: vLLM / Ollama / API.
+llm:
+  type: openai                              # openai | mock
+  base_url: http://localhost:8000/v1        # vllm serve ... (xem notebooks/README.md)
+  model: meta-llama/Llama-3.1-8B-Instruct   # tiếng Việt: Qwen/Qwen2.5-7B-Instruct
+  api_key_env: OPENAI_API_KEY               # vLLM không cần key thật
+  temperature: 0.0
+  max_tokens: 64
+  cache_path: outputs/.cache/llm_cache.sqlite
+
+judge_llm: null       # null = dùng chung llm; hoặc khai báo khối riêng giống `llm`
+reader_max_tokens: 32
+
+# Tokenizer để tính Ratio. null = đếm xấp xỉ bằng regex (đủ để debug).
+# Bảng cuối: đặt bằng tokenizer của reader, ví dụ Qwen/Qwen2.5-7B-Instruct (không cần đăng nhập HF).
+tokenizer: null
+
+scorer:
+  type: bge-m3        # bge-m3 (GPU, như bài báo) | tfidf (CPU, chỉ để debug)
+  model: BAAI/bge-m3
+  use_fp16: true
+
+prompts:
+  reader_en: prompts/reader_en.txt
+  reader_vi: prompts/reader_vi.txt
+  judge_en: prompts/answerability_en.txt
+  judge_vi: prompts/answerability_vi.txt
+
+# percentile: auto -> lấy theo dataset ở đây (bài báo: 90 cho MuSiQue/HotpotQA, 85 cho 2Wiki), mặc định 90
+percentile_by_dataset:
+  2wiki: 85
+
+methods:
+  raw: {}
+  oracle: {}
+  single_pass:          # = ablation "w/o iterative refinement"
+    lam: 0.6
+    percentile: auto
+  itercomp:             # cấu hình bài báo
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: true
+    expand_neighbors: 0
+    query_mode: followup
+    score_with_title: true
+  itercomp_plus:        # đề xuất của nhóm
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: true
+    expand_neighbors: 1      # (a) giữ thêm câu lân cận ±1
+    query_mode: concat       # (b) truy vấn = câu hỏi gốc + câu hỏi phụ
+    score_with_title: true
+  itercomp_no_judge:    # ablation "w/o answerability judgment"
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: false
+  llmlingua2:
+    model_name: microsoft/llmlingua-2-xlm-roberta-large-meetingbank
+    rate: 0.2                # chỉnh gần Ratio của IterCOMP trên từng dataset
+  longllmlingua:
+    model_name: NousResearch/Llama-2-7b-hf
+    rate: 0.2
