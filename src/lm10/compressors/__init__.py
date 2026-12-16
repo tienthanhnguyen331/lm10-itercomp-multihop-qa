@@ -14,7 +14,7 @@ from .baselines import OracleCompressor, RawCompressor, SinglePassCompressor
 from .itercomp import IterCOMP
 from .scorer import Scorer
 
-BASE_METHODS = ("raw", "oracle", "single_pass", "itercomp", "llmlingua2", "longllmlingua")
+BASE_METHODS = ("raw", "oracle", "single_pass", "itercomp", "llmlingua2", "longllmlingua", "selective_context")
 
 
 def build_compressor(base: str, params: dict, *, llm: Optional[LLMClient] = None, scorer: Optional[Scorer] = None,
@@ -38,4 +38,8 @@ def build_compressor(base: str, params: dict, *, llm: Optional[LLMClient] = None
         from .llmlingua_wrappers import LongLLMLinguaCompressor
 
         return LongLLMLinguaCompressor(**params)
+    if base == "selective_context":
+        from .selective_context import SelectiveContextCompressor
+
+        return SelectiveContextCompressor(**params)
     raise KeyError(f"Phương pháp '{base}' chưa có. Có: {BASE_METHODS}")

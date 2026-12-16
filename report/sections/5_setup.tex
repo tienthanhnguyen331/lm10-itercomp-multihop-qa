@@ -1,0 +1,6 @@
+% Owners: TV2 (Data, S1.12), TV3 (Models + Baselines, S2.9), TV4 (Metrics). 1 column in total.
+\section{Experimental Setup}
+\paragraph{Data.} TODO(TV2): MuSiQue, 2WikiMultiHopQA, HotpotQA (500 random dev questions each, seed 42, the same ids for every method) and ViMQA (300); numbers from \texttt{docs/data\_stats.md}.
+\paragraph{Models.} TODO(TV3): Llama-3.1-8B-Instruct (English) and Qwen2.5-7B-Instruct (Vietnamese) served with vLLM; temperature 0; BGE-M3; $\lambda=0.6$, $k=90$ ($85$ for 2Wiki), $T=5$.
+\paragraph{Baselines.} TODO(TV3): Raw, Oracle, Single-pass, LLMLingua-2, LongLLMLingua (rates matched to IterCOMP's ratio).
+\paragraph{Metrics.} TODO(TV4): EM, F1 (SQuAD normalisation), compression ratio, evidence recall, answer-in-context, LLM calls; paired bootstrap for significance.

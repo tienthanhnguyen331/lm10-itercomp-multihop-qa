@@ -1,0 +1,48 @@
+% LM10 – báo cáo ACL Short Paper (tiếng Anh, <= 4 trang nội dung chính).  Owner: TV2 (khung), TV1 (bản cuối)
+% Mỗi section là 1 file trong sections/ -> ai viết phần nào chỉ sửa file của mình.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}          % final: hiện tên tác giả, không đánh số dòng
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T5]{fontenc}         % T5 để gõ được chữ tiếng Việt (ví dụ ViMQA); vẫn dùng tốt cho tiếng Anh
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}            % \toprule \midrule \bottomrule trong các bảng do make_tables.py sinh
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\newcommand{\itercompplus}{IterCOMP+}
+
+\title{Revisiting IterCOMP: Iterative Prompt Compression for\\ Multi-hop Question Answering in English and Vietnamese}
+
+\author{Member 1 \and Member 2 \and Member 3 \and Member 4 \\
+  Faculty / University \\
+  \texttt{\{email1,email2,email3,email4\}@example.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/1_introduction}
+\input{sections/2_problem}
+\input{sections/3_related}
+\input{sections/4_method}
+\input{sections/5_setup}
+\input{sections/6_results}
+\input{sections/7_conclusion}
+\input{sections/8_summary}
+\input{sections/9_data_code}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,43 @@
+% Owner: TV1 (S2.3). 1.25 columns + Figure 2. Must match src/lm10/compressors/{itercomp,scorer}.py.
+\section{Method}
+\paragraph{Sentence scoring.} Every document is split into sentences $s$ (prefixed with the document title).
+At iteration $t$ with query $q_t$ ($q_1=q$), each sentence receives a dual score
+\begin{equation}
+S_t(s) = \lambda\, \tilde{S}_{\mathrm{sem}}(q_t,s) + (1-\lambda)\, \tilde{S}_{\mathrm{lex}}(q_t,s),
+\end{equation}
+where $S_{\mathrm{sem}}$ is the dense similarity and $S_{\mathrm{lex}}$ the lexical-weight score of BGE-M3,
+each min-max normalised within the sample ($\tilde{\cdot}$). Sentences scoring above the $k$-th percentile
+are added to the evidence set $E_t = E_{t-1} \cup \{s : S_t(s) > P_k(S_t)\}$.
+
+\paragraph{Answerability loop.} An LLM judge reads $q$ and $E_t$ and returns JSON with either an answer
+or a follow-up question $f_t$; if the evidence is insufficient, $q_{t+1}=f_t$. The loop stops when the
+judge answers, when no new or a repeated follow-up is produced, or after $T=5$ iterations. The reader
+answers from $E_t$ rendered in the original document order.
+
+\paragraph{\itercompplus.} (a) every selected sentence also brings its $\pm1$ neighbours;
+(b) later queries are $q_{t+1} = q \oplus f_t$ instead of $f_t$ alone.
+
+\paragraph{Differences from the original paper.} TODO(TV1): list D1--D12 of \texttt{docs/decisions.md} that affect results.
+
+\begin{figure}[t]
+\centering
+\scriptsize
+\begin{tikzpicture}[node distance=6mm and 6mm,
+  blk/.style={draw, rounded corners, fill=gray!8, align=center, minimum height=8mm, text width=15mm},
+  arr/.style={-{Stealth[length=2mm]}}, lbl/.style={font=\tiny, fill=white, inner sep=1pt}]
+  \node[blk] (seg) {Split into\\ sentences};
+  \node[blk, right=of seg] (score) {Dual score\\ (BGE-M3)};
+  \node[blk, right=of score] (filt) {Keep $>P_k$\\ $\to E_t$};
+  \node[blk, below=of filt] (judge) {LLM judge\\ (JSON)};
+  \node[blk, below=of score] (fu) {Follow-up\\ $q_{t+1}$};
+  \node[blk, below=of judge] (read) {Reader\\ $\hat a$};
+  \draw[arr] (seg) -- (score);
+  \draw[arr] (score) -- (filt);
+  \draw[arr] (filt) -- (judge);
+  \draw[arr] (judge) -- node[lbl, above=1pt]{no} (fu);
+  \draw[arr] (fu) -- (score);
+  \draw[arr] (judge) -- node[lbl, right=2pt]{answerable or $t=T$} (read);
+\end{tikzpicture}
+\caption{IterCOMP pipeline as re-implemented in this work (``no'' = the judge finds the evidence insufficient).}
+\label{fig:pipeline}
+\end{figure}

@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import threading
 import time
 from typing import Callable, Dict, List, Optional
 
@@ -29,10 +30,11 @@ class LLMClient:
         self.max_tokens = max_tokens
         self.n_calls = 0  # số lời gọi thật (không tính cache hit)
         self.n_requests = 0  # số lần chat() được gọi (tính cả cache hit) -> dùng cho bảng chi phí
+        self._lock = threading.Lock()  # chat() được gọi từ nhiều luồng khi chạy --workers > 1
         self._db = None
         if cache_path:
             os.makedirs(os.path.dirname(cache_path) or ".", exist_ok=True)
-            self._db = sqlite3.connect(cache_path)
+            self._db = sqlite3.connect(cache_path, check_same_thread=False)
             self._db.execute("CREATE TABLE IF NOT EXISTS cache (k TEXT PRIMARY KEY, v TEXT)")
 
     def _key(self, messages: Messages, max_tokens: int) -> str:
@@ -41,17 +43,19 @@ class LLMClient:
 
     def chat(self, messages: Messages, max_tokens: Optional[int] = None) -> str:
         max_tokens = max_tokens or self.max_tokens
-        self.n_requests += 1
         key = self._key(messages, max_tokens)
-        if self._db is not None:
-            row = self._db.execute("SELECT v FROM cache WHERE k=?", (key,)).fetchone()
-            if row:
-                return row[0]
-        out = self._call(messages, max_tokens)
-        self.n_calls += 1
-        if self._db is not None and self.temperature == 0:
-            self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, out))
-            self._db.commit()
+        with self._lock:
+            self.n_requests += 1
+            if self._db is not None:
+                row = self._db.execute("SELECT v FROM cache WHERE k=?", (key,)).fetchone()
+                if row:
+                    return row[0]
+        out = self._call(messages, max_tokens)  # gọi mạng ngoài lock để các luồng chạy song song
+        with self._lock:
+            self.n_calls += 1
+            if self._db is not None and self.temperature == 0:
+                self._db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, out))
+                self._db.commit()
         return out
 
     def complete(self, prompt: str, max_tokens: Optional[int] = None) -> str:

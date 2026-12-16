@@ -1,0 +1,11 @@
+% Owner: TV4 (S3.8), Vietnamese paragraph: TV2 (S3.4). ~2.5 columns.
+% Tables are generated: python scripts/make_tables.py, then copy outputs/tables/*.tex into report/tables/.
+\section{Results and Analysis}
+\IfFileExists{tables/main_en.tex}{\input{tables/main_en}}{}
+\paragraph{Main results.} TODO(TV4): Table~\ref{tab:main} ...
+\paragraph{Ablation.} TODO(TV4)
+\IfFileExists{tables/ablation.tex}{\input{tables/ablation}}{}
+\paragraph{Effect of the number of hops.} TODO(TV4)
+\paragraph{Vietnamese.} TODO(TV2)
+\IfFileExists{tables/vimqa.tex}{\input{tables/vimqa}}{}
+\paragraph{Error analysis.} TODO(TV4): error-type distribution over 80 samples, Cohen's $\kappa$ on 20 overlapping samples.

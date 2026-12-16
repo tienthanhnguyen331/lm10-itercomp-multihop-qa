@@ -1,0 +1,20 @@
+% Owner: TV4 (S1.21). <= 0.5 column + Figure 1 (example chosen by TV4, drawn by TV2).
+\section{Problem Description}
+Given a question $q$ and a set of documents $D=\{d_1,\dots,d_n\}$ ($n=10$ or $20$), a compressor $C$
+produces a shorter context $D'=C(q,D)$ and a reader LLM $R$ answers $\hat{a}=R(q,D')$.
+The goal is to maximise answer quality (EM/F1 against the gold answer $a$) while keeping the
+compression ratio $|D'|/|D|$ (in tokens) low. In multi-hop questions the evidence for the second hop is
+only identifiable after the first hop has been resolved (Figure~\ref{fig:example}).
+
+\begin{figure}[t]
+\centering
+\small
+\begin{tikzpicture}[box/.style={draw, rounded corners, align=left, text width=0.9\columnwidth, inner sep=4pt}]
+  \node[box] (q) {\textbf{Q:} In which country was the director of \emph{Silver Harbor} born?};
+  \node[box, below=4pt of q] (e1) {\textbf{Hop 1:} \emph{Silver Harbor} is a 2003 drama film directed by \underline{Anna Kovac}.};
+  \node[box, below=4pt of e1] (e2) {\textbf{Hop 2:} \underline{Anna Kovac} was born in Zagreb, \textbf{Croatia}.};
+  \node[box, below=4pt of e2, draw=none] (a) {\textbf{A:} Croatia};
+\end{tikzpicture}
+\caption{TODO(TV4/TV2): replace with a real 2-hop MuSiQue example. Hop-2 evidence shares no words with the question.}
+\label{fig:example}
+\end{figure}

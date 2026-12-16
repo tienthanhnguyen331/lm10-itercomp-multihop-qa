@@ -1,0 +1,2 @@
+# Script shell phải giữ xuống dòng kiểu Linux (LF), kể cả khi sửa/commit trên Windows
+*.sh text eol=lf

@@ -20,6 +20,10 @@ outputs/.cache/
 outputs/tiny/
 outputs/tiny_vi/
 *.sqlite
+# Bảng tổng do evaluate.py sinh lại được — không commit để các bạn đẩy kết quả song song không xung đột
+outputs/summary.md
+outputs/summary.csv
+logs/
 
 # Báo cáo build ra
 report/*.aux

@@ -22,8 +22,9 @@ llm:
 judge_llm: null       # null = dùng chung llm; hoặc khai báo khối riêng giống `llm`
 reader_max_tokens: 32
 
-# Tokenizer để tính Ratio. null = đếm xấp xỉ bằng regex (đủ để debug).
-# Bảng cuối: đặt bằng tokenizer của reader, ví dụ Qwen/Qwen2.5-7B-Instruct (không cần đăng nhập HF).
+# Tokenizer để tính Ratio. null = đếm bằng regex — GIỮ null cho mọi lần chạy để số liệu đồng nhất giữa các máy.
+# Bảng cuối: đếm lại bằng tokenizer của reader (không cần chạy lại LLM):
+#   python scripts/recount_tokens.py --tokenizer meta-llama/Llama-3.1-8B-Instruct outputs/musique/*/predictions.jsonl
 tokenizer: null
 
 scorer:
@@ -76,3 +77,6 @@ methods:
   longllmlingua:
     model_name: NousResearch/Llama-2-7b-hf
     rate: 0.2
+  selective_context:
+    reduce_ratio: 0.5        # tỉ lệ cụm từ BỊ BỎ; chỉnh để Ratio gần IterCOMP
+    reduce_level: phrase

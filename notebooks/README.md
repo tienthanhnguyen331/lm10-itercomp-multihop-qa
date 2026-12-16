@@ -1,40 +1,42 @@
 # Chạy trên Kaggle / Colab — owner: TV3
 
-## A. Tự host model bằng vLLM (khuyến nghị, giống bài báo dùng LLaMA-3-8B)
+Dùng **một notebook chung** cho mọi việc: `notebooks/lm10_run.ipynb` (chạy được cả trên Kaggle lẫn Colab).
+Hướng dẫn từng bước cho từng người nằm ở tab "Hướng dẫn từng bước" của tài liệu kế hoạch.
 
-```bash
-pip install -q vllm
-git clone <repo-của-nhóm> && cd DACK-NLP && pip install -q -r requirements.txt
+## Cài đặt một lần
 
-# Llama-3.1-8B-Instruct là gated model: chấp nhận license trên Hugging Face rồi đăng nhập
-huggingface-cli login --token $HF_TOKEN
+| | Kaggle (cả 4 người) | Colab Pro (TV1) |
+| --- | --- | --- |
+| Mở notebook | kaggle.com/code → New Notebook → File → Import Notebook → chọn `lm10_run.ipynb` | colab.research.google.com → File → Upload notebook |
+| GPU | Settings → Accelerator → **GPU T4 x2** (cần xác minh số điện thoại) | Runtime → Change runtime type → **L4** (A100 nếu có) |
+| Internet | Settings → Internet → **On** | có sẵn |
+| Secrets | Add-ons → Secrets → thêm `HF_TOKEN`, `GH_TOKEN`, tích chọn cho notebook | biểu tượng chìa khoá → thêm `HF_TOKEN`, `GH_TOKEN`, bật Notebook access |
 
-# GPU T4 không hỗ trợ bf16 -> --dtype half. Kaggle 2×T4: thêm --tensor-parallel-size 2.
-# Chừa VRAM cho bge-m3 (scorer) bằng --gpu-memory-utilization 0.8
-nohup vllm serve meta-llama/Llama-3.1-8B-Instruct --dtype half --max-model-len 8192 \
-      --gpu-memory-utilization 0.8 --tensor-parallel-size 2 > vllm.log 2>&1 &
-sleep 120 && tail vllm.log
-python scripts/smoke_llm.py
-```
+`HF_TOKEN`: token Read của Hugging Face, tài khoản đã được duyệt dùng `meta-llama/Llama-3.1-8B-Instruct`.
+`GH_TOKEN`: token GitHub để clone repo private và đẩy `outputs/`.
+- Chủ repo (TV1): fine-grained token, Resource owner = chính mình, Only select repositories = repo nhóm, quyền Contents: Read and write.
+- Thành viên được mời (TV2–TV4): fine-grained token không chọn được repo thuộc tài khoản cá nhân của người khác,
+  nên tạo token **classic**, chỉ tích scope `repo`, Expiration = 31/12/2026, xoá token sau khi nộp bài.
+Mỗi người dùng token của chính mình; không gửi token qua Zalo, không dán vào code.
 
-Không đủ VRAM: dùng bản lượng tử hoá (AWQ/GPTQ) của cùng model, hoặc `Qwen/Qwen2.5-7B-Instruct` (không gated,
-tiếng Việt tốt hơn). Đổi model thì sửa `llm.model` trong `configs/default.yaml` và ghi vào `docs/decisions.md`.
+## Mỗi lần chạy
 
-## B. Máy cá nhân có GPU: Ollama
+1. Ô 1: sửa `MEMBER`, `MODEL` (`llama` / `qwen` / `None`), `EXTRA`.
+2. Ô 7: dán lệnh của bước đang làm.
+3. Run All. Ô 7 tự đẩy `outputs/` lên GitHub sau **mỗi** lệnh; ô 8 đẩy lần cuối + sao lưu; ô 9 tắt vLLM → **tắt phiên**.
+4. Mỗi lần chạy ghi thêm `outputs/<dataset>/<tag>/timing.jsonl` (thời gian thực, giây/câu) để ước tính quota GPU.
 
-```bash
-ollama pull qwen2.5:7b-instruct
-python scripts/smoke_llm.py --set llm.base_url=http://localhost:11434/v1 --set llm.model=qwen2.5:7b-instruct
-```
+Chạy dài (trên 1 giờ) trên Kaggle: bấm **Save Version → Save & Run All** để chạy nền (tối đa 12 giờ/phiên), không cần mở tab.
 
-## C. Không có GPU: API OpenAI-compatible
+## Các script hạ tầng
 
-Đặt `llm.base_url`, `llm.model` theo nhà cung cấp và export API key vào biến trong `llm.api_key_env`
-(không ghi key vào file). Báo TV1 trước để chốt ngân sách; cache SQLite giúp không trả tiền hai lần cho cùng prompt.
+| Script | Việc |
+| --- | --- |
+| `scripts/start_vllm.sh llama\|qwen\|stop` | Bật/tắt vLLM; tự chọn float16 + 2 GPU trên T4 x2, bfloat16 + 1 GPU trên L4/A100 |
+| `scripts/run_pipeline.py ... --workers 16` | Gửi 16 mẫu song song tới vLLM (nhanh hơn nhiều so với chạy tuần tự) |
+| `scripts/read_compressed.py <thư mục>` | Pha 2 cho LongLLMLingua: chạy reader trên ngữ cảnh nén đã lưu |
+| `scripts/push_results.sh "<ghi chú>" [file khác...]` | Commit `outputs/` (và các file liệt kê thêm) rồi đẩy lên GitHub, tự rebase khi bạn khác vừa đẩy |
 
-## Mẹo tiết kiệm quota
-
-- Chạy `--limit 50` để kiểm tra trước khi chạy 500 mẫu.
-- Lưu `outputs/.cache/llm_cache.sqlite` lên Kaggle Dataset / Google Drive để phiên sau dùng lại.
-- Pipeline tự resume: phiên bị ngắt thì chạy lại đúng lệnh cũ.
-- Notebook demo cuối kỳ (việc 3.8) đặt trong thư mục này: `demo.ipynb`, chạy lại được từ đầu trên Colab.
+Không đủ VRAM: `VLLM_GPU_UTIL=0.75 VLLM_MAX_LEN=4096 bash scripts/start_vllm.sh llama`.
+Máy cá nhân có GPU: có thể dùng Ollama (`ollama pull qwen2.5:7b-instruct`) với
+`--set llm.base_url=http://localhost:11434/v1 --set llm.model=qwen2.5:7b-instruct`, nhưng kết quả chính phải chạy bằng vLLM cho đồng nhất.

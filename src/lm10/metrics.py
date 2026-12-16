@@ -97,10 +97,11 @@ def aggregate(rows: List[dict]) -> Dict[str, Optional[float]]:
     if not rows:
         return {"n": 0}
     m = lambda k: mean([r.get(k) for r in rows])  # noqa: E731
+    pct = lambda x: None if x is None else 100 * x  # noqa: E731  (chạy --no-reader thì chưa có EM/F1)
     out = {
         "n": len(rows),
-        "EM": 100 * m("em"),
-        "F1": 100 * m("f1"),
+        "EM": pct(m("em")),
+        "F1": pct(m("f1")),
         "Ratio": m("ratio"),
         "tokens": m("n_tokens_compressed"),
         "EvRecall": m("evidence_recall"),

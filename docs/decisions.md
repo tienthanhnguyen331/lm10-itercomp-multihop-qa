@@ -13,5 +13,8 @@ Mọi điểm khác bài báo IterCOMP hoặc thay đổi cấu hình đều ghi
 | D7 | 06/12 | TV1 | Dừng sớm thêm khi câu hỏi phụ lặp lại hoặc JSON hỏng | Tránh tốn lời gọi vô ích; vẫn ghi `stop_reason` để phân tích |
 | D8 | 06/12 | TV1 | Mọi phương pháp dùng chung reader + prompt; câu trả lời của judge chỉ lưu để phân tích | So sánh công bằng giữa các phương pháp nén |
 | D9 | 06/12 | TV1 | Ratio tính trên cùng định dạng ngữ cảnh (`render_context`); bảng cuối đếm bằng tokenizer của reader | Ratio so sánh được giữa các phương pháp |
+| D10 | 16/12 | TV1 | Sinh văn bản: temperature 0; max tokens 64 (reader, cắt còn 32 khi đọc), 160 (judge) | Bài gốc không công bố; temperature 0 để tái lập được và dùng được cache |
+| D11 | 16/12 | TV1 | Đếm token bằng regex khi chạy; bảng cuối đếm lại bằng tokenizer của reader (`recount_tokens.py`) | Số liệu đồng nhất giữa các máy Kaggle/Colab, không phụ thuộc quyền tải tokenizer |
+| D12 | 16/12 | TV1 | Chạy song song `--workers` 8–16 mẫu tới vLLM | Chỉ đổi tốc độ, không đổi kết quả từng mẫu (temperature 0) |
 
-Mẫu dòng mới: `| D10 | dd/mm | TVx | ... | ... |`
+Mẫu dòng mới: `| D13 | dd/mm | TVx | ... | ... |`

@@ -13,7 +13,9 @@ from __future__ import annotations
 import copy
 import json
 import os
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Optional
 
 import yaml
@@ -26,14 +28,29 @@ from .reader import Reader
 from .utils import TokenCounter, append_jsonl, read_jsonl, set_seed
 
 NEEDS_SCORER = ("single_pass", "itercomp")
+NOT_THREAD_SAFE = ("llmlingua2", "longllmlingua", "selective_context")  # nén tuần tự (có lock), reader vẫn chạy song song
 
 
 # ----------------------------------------------------------------------------
 # Config
 # ----------------------------------------------------------------------------
+def _deep_merge(base: dict, over: dict) -> dict:
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
 def load_config(path: str, overrides: Optional[List[str]] = None) -> dict:
+    """Đọc YAML; hỗ trợ `extends: <file khác>` (ví dụ configs/vi.yaml kế thừa configs/default.yaml)."""
     with open(path, encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+        cfg = yaml.safe_load(f) or {}
+    parent = cfg.pop("extends", None)
+    if parent:
+        cfg = _deep_merge(load_config(parent), cfg)
     for ov in overrides or []:
         key, _, val = ov.partition("=")
         node = cfg
@@ -78,10 +95,15 @@ class Runner:
         )
         self.reader = Reader(self.llm, prompts[f"reader_{lang}"], max_tokens=cfg.get("reader_max_tokens", 32)) if use_reader else None
         self.count = TokenCounter(cfg.get("tokenizer"))
+        self._compress_lock = threading.Lock() if self.base in NOT_THREAD_SAFE else None
 
     def run_one(self, sample: dict) -> dict:
         t0 = time.time()
-        res = self.compressor.compress(sample)
+        if self._compress_lock is not None:
+            with self._compress_lock:
+                res = self.compressor.compress(sample)
+        else:
+            res = self.compressor.compress(sample)
         t1 = time.time()
         pred = self.reader.answer(sample["question"], res.text) if self.reader else ""
         t2 = time.time()
@@ -117,7 +139,10 @@ class Runner:
         }
         return row
 
-    def run(self, data_path: str, out_dir: str, limit: Optional[int] = None, verbose: bool = True) -> dict:
+    def run(self, data_path: str, out_dir: str, limit: Optional[int] = None, verbose: bool = True,
+            workers: int = 1) -> dict:
+        """workers > 1: gửi nhiều mẫu cùng lúc tới LLM server (vLLM tự gộp batch) -> nhanh hơn nhiều lần.
+        Kết quả mỗi mẫu không đổi; chỉ thứ tự dòng trong predictions.jsonl có thể khác."""
         set_seed(self.cfg.get("seed", 42))
         samples = read_jsonl(data_path)
         if limit:
@@ -127,34 +152,113 @@ class Runner:
         done = {r["id"] for r in read_jsonl(pred_path)} if os.path.exists(pred_path) else set()
         todo = [s for s in samples if s["id"] not in done]
         if verbose:
-            print(f"[{self.dataset}/{self.method}] {len(samples)} mẫu, đã có {len(done)}, cần chạy {len(todo)}")
+            print(f"[{self.dataset}/{self.method}] {len(samples)} mẫu, đã có {len(done)}, cần chạy {len(todo)}, "
+                  f"workers={workers}")
 
-        try:
-            from tqdm import tqdm
-
-            it = tqdm(todo, desc=f"{self.dataset}/{self.method}") if verbose else todo
-        except ImportError:  # pragma: no cover
-            it = todo
-        for s in it:
-            append_jsonl(pred_path, self.run_one(s))
+        bar = _progress(len(todo), f"{self.dataset}/{self.method}", verbose)
+        t_start = time.time()
+        if workers <= 1:
+            for s in todo:
+                append_jsonl(pred_path, self.run_one(s))
+                bar.update(1)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futures = [ex.submit(self.run_one, s) for s in todo]
+                for fut in as_completed(futures):
+                    append_jsonl(pred_path, fut.result())  # ghi từ luồng chính -> không tranh chấp file
+                    bar.update(1)
+        bar.close()
+        wall = time.time() - t_start
+        if todo:  # thời gian thực (wall-clock) để ước tính quota GPU; khác sec_per_q (độ trễ từng câu)
+            timing = {"time": time.strftime("%Y-%m-%d %H:%M"), "n_new": len(todo), "workers": workers,
+                      "wall_sec": round(wall, 1), "wall_sec_per_q": round(wall / len(todo), 3)}
+            with open(os.path.join(out_dir, "timing.jsonl"), "a", encoding="utf-8") as f:
+                f.write(json.dumps(timing) + "\n")
+            if verbose:
+                print(f"Thời gian thực: {wall / 60:.1f} phút cho {len(todo)} câu = {wall / len(todo):.2f} giây/câu "
+                      f"(workers={workers}) -> ghi vào {out_dir}/timing.jsonl")
 
         wanted = {s["id"] for s in samples}
         rows = [r for r in read_jsonl(pred_path) if r["id"] in wanted]
-        summary = {"dataset": self.dataset, "method": self.method, "base": self.base, **aggregate(rows)}
-        if not self.reader:
-            summary["EM"] = summary["F1"] = None
-        with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as f:
-            json.dump(summary, f, ensure_ascii=False, indent=2)
+        summary = write_summary(out_dir, rows, self.dataset, self.method, self.base, has_reader=bool(self.reader))
         with open(os.path.join(out_dir, "config.json"), "w", encoding="utf-8") as f:
             json.dump({"method": self.method, "base": self.base, "params": self.params, "dataset": self.dataset,
                        "data_path": data_path, "limit": limit, "llm": self.cfg.get("llm"),
                        "judge_llm": self.cfg.get("judge_llm"), "scorer": self.cfg.get("scorer"),
-                       "tokenizer": self.cfg.get("tokenizer"), "seed": self.cfg.get("seed")},
+                       "tokenizer": self.cfg.get("tokenizer"), "seed": self.cfg.get("seed"), "workers": workers},
                       f, ensure_ascii=False, indent=2)
         if verbose:
             show = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in summary.items()}
             print(json.dumps(show, ensure_ascii=False))
         return summary
+
+
+def write_summary(out_dir: str, rows: List[dict], dataset: str, method: str, base: str, has_reader: bool = True) -> dict:
+    summary = {"dataset": dataset, "method": method, "base": base, **aggregate(rows)}
+    if not has_reader:
+        summary["EM"] = summary["F1"] = None
+    with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    return summary
+
+
+def fill_reader(cfg: dict, pred_path: str, lang: str = "en", workers: int = 1, llm: Optional[LLMClient] = None,
+                verbose: bool = True) -> dict:
+    """Pha 2 cho phương pháp nén nặng (LongLLMLingua...): đọc ngữ cảnh nén đã lưu bằng --no-reader rồi chạy reader.
+
+    Dùng khi model nén và vLLM không vừa cùng lúc trên GPU: pha 1 chạy nén (tắt vLLM), pha 2 bật vLLM rồi gọi hàm này.
+    """
+    rows = read_jsonl(pred_path)
+    llm = llm or build_llm(cfg.get("llm"))
+    reader = Reader(llm, cfg["prompts"][f"reader_{lang}"], max_tokens=cfg.get("reader_max_tokens", 32))
+    todo = [i for i, r in enumerate(rows) if r.get("em") is None]
+
+    def work(i):
+        r = dict(rows[i])
+        t = time.time()
+        r["pred"] = reader.answer(r["question"], r.get("compressed_context") or "")
+        r["latency_read"] = round(time.time() - t, 3)
+        r["latency_total"] = round((r.get("latency_compress") or 0) + r["latency_read"], 3)
+        r["em"] = exact_match(r["pred"], r["answers"], lang)
+        r["f1"] = f1_score(r["pred"], r["answers"], lang)
+        r["n_llm_calls"] = (r.get("n_llm_calls") or 0) + 1
+        return i, r
+
+    bar = _progress(len(todo), "reader", verbose)
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        for fut in as_completed([ex.submit(work, i) for i in todo]):
+            i, r = fut.result()
+            rows[i] = r
+            bar.update(1)
+    bar.close()
+    tmp = pred_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, pred_path)
+    out_dir = os.path.dirname(pred_path)
+    method = rows[0]["method"] if rows else os.path.basename(out_dir)
+    dataset = rows[0]["dataset"] if rows else ""
+    return write_summary(out_dir, rows, dataset, method, method, has_reader=True)
+
+
+class _NoBar:
+    def update(self, n=1):
+        pass
+
+    def close(self):
+        pass
+
+
+def _progress(total: int, desc: str, verbose: bool):
+    if not verbose:
+        return _NoBar()
+    try:
+        from tqdm import tqdm
+
+        return tqdm(total=total, desc=desc)
+    except ImportError:  # pragma: no cover
+        return _NoBar()
 
 
 def _raw_text(sample: dict) -> str:

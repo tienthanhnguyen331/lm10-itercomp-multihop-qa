@@ -1,0 +1,7 @@
+# Cấu hình cho thực nghiệm tiếng Việt — owner: TV2. Kế thừa toàn bộ configs/default.yaml, chỉ đổi model.
+# Trước khi chạy: bash scripts/start_vllm.sh qwen
+#   python scripts/run_pipeline.py --config configs/vi.yaml --method raw --dataset vimqa --workers 16
+extends: configs/default.yaml
+
+llm:
+  model: Qwen/Qwen2.5-7B-Instruct

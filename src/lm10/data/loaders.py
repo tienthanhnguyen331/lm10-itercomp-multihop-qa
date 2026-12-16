@@ -6,7 +6,7 @@ File gốc cần tải (xem data/README.md):
 - HotpotQA  : hotpot_dev_distractor_v1.json        (list JSON, 10 đoạn / câu hỏi)
 - 2Wiki     : dev.json của 2WikiMultihopQA         (list JSON, 10 đoạn / câu hỏi)
 - MuSiQue   : musique_ans_v1.0_dev.jsonl           (JSONL, 20 đoạn / câu hỏi, chỉ answerable)
-- ViMQA     : dev.json (định dạng giống HotpotQA)  (cần ký User Agreement để tải)
+- ViMQA     : Hugging Face nguyenlab/vimqa         (định dạng giống HotpotQA, tải bằng prepare_data.py --hf)
 """
 from __future__ import annotations
 

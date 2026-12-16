@@ -12,7 +12,8 @@ TfidfScorer là bản thay thế chạy CPU, không cần tải model — chỉ 
 from __future__ import annotations
 
 import math
-from collections import Counter
+import threading
+from collections import Counter, OrderedDict
 from typing import Dict, List, Optional, Tuple
 
 from ..utils import minmax, simple_tokenize
@@ -32,26 +33,33 @@ class BGEM3Scorer(Scorer):
         self.model = BGEM3FlagModel(model, use_fp16=use_fp16)
         self.batch_size = batch_size
         self.max_length = max_length
-        self._cache: Dict[str, tuple] = {}  # cache_key -> (dense, lexical) của các câu trong 1 mẫu
+        # cache_key -> (dense, lexical) của các câu trong 1 mẫu; giữ tối đa 64 mẫu gần nhất (đủ cho --workers <= 32)
+        self._cache: "OrderedDict[str, tuple]" = OrderedDict()
+        self._lock = threading.Lock()  # model trên GPU không an toàn khi nhiều luồng gọi cùng lúc
 
     def _encode(self, texts: List[str]):
-        out = self.model.encode(
-            texts,
-            batch_size=self.batch_size,
-            max_length=self.max_length,
-            return_dense=True,
-            return_sparse=True,
-            return_colbert_vecs=False,
-        )
+        with self._lock:
+            out = self.model.encode(
+                texts,
+                batch_size=self.batch_size,
+                max_length=self.max_length,
+                return_dense=True,
+                return_sparse=True,
+                return_colbert_vecs=False,
+            )
         return out["dense_vecs"], out["lexical_weights"]
 
     def scores(self, query, segments, cache_key=None):
-        if cache_key is not None and cache_key in self._cache:
-            s_dense, s_lex = self._cache[cache_key]
+        hit = self._cache.get(cache_key) if cache_key is not None else None
+        if hit is not None:
+            s_dense, s_lex = hit
         else:
             s_dense, s_lex = self._encode(segments)
             if cache_key is not None:
-                self._cache = {cache_key: (s_dense, s_lex)}  # chỉ giữ mẫu hiện tại cho nhẹ RAM
+                with self._lock:
+                    self._cache[cache_key] = (s_dense, s_lex)
+                    while len(self._cache) > 64:
+                        self._cache.popitem(last=False)
         q_dense, q_lex = self._encode([query])
         sem = (s_dense @ q_dense[0]).tolist()
         lex = [float(self.model.compute_lexical_matching_score(q_lex[0], lw)) for lw in s_lex]

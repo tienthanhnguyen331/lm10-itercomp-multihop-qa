@@ -1,8 +1,10 @@
 """Xuất mẫu sai ra CSV để gán nhãn lỗi thủ công (taxonomy E1–E7 trong kế hoạch).  Owner: TV4.
 
-  python scripts/error_analysis.py --pred outputs/musique/itercomp/predictions.jsonl --n 50 --annotator TV4
+  python scripts/error_analysis.py --pred outputs/musique/itercomp/predictions.jsonl --n 80 --annotator TV4
+  python scripts/error_analysis.py --pred outputs/musique/itercomp/predictions.jsonl --n 80 --annotator TV2
+Hai lệnh cùng seed nên ra cùng 80 mẫu, cùng thứ tự. TV4 gán dòng 1–50, TV2 gán dòng 31–80
+-> 20 mẫu chồng (dòng 31–50) để tính độ đồng thuận bằng scripts/agreement.py.
 Mở CSV bằng Excel/Google Sheets, điền cột error_code (E1..E7) và note. Cột auto_hint chỉ là gợi ý.
-Hai người gán chung 20 mẫu đầu (cùng seed) để tính tỉ lệ đồng thuận.
 """
 import argparse
 import csv

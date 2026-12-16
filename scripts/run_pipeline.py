@@ -13,6 +13,12 @@ Ví dụ:
 
   # chỉ đo nén (không gọi reader) — để chỉnh rate của LLMLingua cho khớp Ratio
   python scripts/run_pipeline.py --method llmlingua2 --dataset musique --no-reader --limit 50
+
+  # chạy song song 16 mẫu một lúc (cần LLM server thật, ví dụ vLLM)
+  python scripts/run_pipeline.py --method itercomp --dataset musique --workers 16
+
+  # tiếng Việt: dùng configs/vi.yaml (Qwen2.5-7B-Instruct)
+  python scripts/run_pipeline.py --config configs/vi.yaml --method itercomp --dataset vimqa --workers 16
 """
 import argparse
 import os
@@ -33,6 +39,8 @@ def main():
     ap.add_argument("--tag", help="tên thư mục kết quả (mặc định = tên method)")
     ap.add_argument("--set", action="append", default=[], help="ghi đè config, ví dụ methods.itercomp.lam=1.0")
     ap.add_argument("--no-reader", action="store_true")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="số mẫu gửi song song tới LLM server; 8–16 trên Kaggle T4 x2 / Colab L4")
     ap.add_argument("--out-root", default="outputs")
     args = ap.parse_args()
 
@@ -43,7 +51,7 @@ def main():
     out_dir = os.path.join(args.out_root, args.dataset, args.tag or args.method)
 
     runner = Runner(cfg, args.method, args.dataset, use_reader=not args.no_reader, lang=lang)
-    runner.run(data_path, out_dir, limit=args.limit)
+    runner.run(data_path, out_dir, limit=args.limit, workers=args.workers)
     print(f"Kết quả: {out_dir}/  — nhớ thêm 1 dòng vào outputs/RESULTS.md")
 
 
