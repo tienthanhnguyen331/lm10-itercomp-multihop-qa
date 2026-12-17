@@ -26,7 +26,7 @@ Kết quả: `data/processed/<dataset>_dev<n>.jsonl` + `<...>.ids.txt`. Schema x
 
 ## Lưu ý ViMQA
 
-- Câu hỏi có/không dạng "... phải không?", đáp án là `đúng` / `không`; prompt `reader_vi.txt` đã dặn model trả lời đúng hai từ này.
+- ViMQA gồm cả câu hỏi yes/no và câu hỏi cần đáp án thông tin tự do. Với câu hỏi dạng "... phải không?", prompt `reader_vi.txt` yêu cầu trả lời `đúng` / `không`; các câu hỏi khác cần trả lời ngắn gọn theo bằng chứng, không ép mọi đáp án thành hai từ này.
 - Dataset có thêm config `gold_only` (chỉ giữ đoạn vàng) — dùng được thay cho phương pháp Oracle khi kiểm tra.
 - Giấy phép phi thương mại (NC): dùng cho đồ án được, phải trích dẫn Le et al., LREC 2022.
 

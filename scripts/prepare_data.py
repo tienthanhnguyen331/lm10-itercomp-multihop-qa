@@ -11,6 +11,7 @@ Ví dụ:
 """
 import argparse
 import os
+import sys
 from collections import Counter
 
 import _bootstrap  # noqa: F401
@@ -32,6 +33,8 @@ def download_hf(name: str, split: str, config: str = None) -> str:
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True, choices=["hotpotqa", "2wiki", "musique", "vimqa"])
     src = ap.add_mutually_exclusive_group(required=True)
