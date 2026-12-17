@@ -31,3 +31,6 @@ report/*.log
 report/*.out
 report/*.bbl
 report/*.blg
+
+# File Claude desktop lưu khi gửi cho bạn (vd. CSV Jira), không đưa lên repo
+Claude outputs/

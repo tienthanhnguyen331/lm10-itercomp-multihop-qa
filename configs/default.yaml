@@ -41,6 +41,7 @@ prompts:
 # percentile: auto -> lấy theo dataset ở đây (bài báo: 90 cho MuSiQue/HotpotQA, 85 cho 2Wiki), mặc định 90
 percentile_by_dataset:
   2wiki: 85
+  vimqa: 90          # D14: bài gốc không có tiếng Việt, lấy như HotpotQA
 
 methods:
   raw: {}
@@ -73,10 +74,10 @@ methods:
     use_answerability: false
   llmlingua2:
     model_name: microsoft/llmlingua-2-xlm-roberta-large-meetingbank
-    rate: 0.2                # chỉnh gần Ratio của IterCOMP trên từng dataset
+    rate: 0.2                # số tạm. Đặt theo D14 cho từng bộ: --set methods.llmlingua2.rate=<Ratio IterCOMP>
   longllmlingua:
     model_name: NousResearch/Llama-2-7b-hf
-    rate: 0.2
+    rate: 0.2                # số tạm, đặt theo D14 như llmlingua2
   selective_context:
-    reduce_ratio: 0.5        # tỉ lệ cụm từ BỊ BỎ; chỉnh để Ratio gần IterCOMP
+    reduce_ratio: 0.5        # tỉ lệ cụm từ BỊ BỎ; số tạm, theo D14 = 1 − Ratio IterCOMP
     reduce_level: phrase
