@@ -50,8 +50,15 @@ def parse_judge(text: str) -> Tuple[Optional[str], Optional[str], bool]:
     return None, None, False
 
 
+NEGATIVE_MARKERS = ("unanswerable", "not answerable", "không trả lời được", "chưa trả lời được", "chưa đủ", "không đủ")
+
+
 def is_answerable(answer: Optional[str]) -> bool:
-    return answer is not None and answer.strip().lower().rstrip(".") not in UNANSWERABLE
+    if answer is None:
+        return False
+    a = answer.strip().lower().rstrip(".")
+    # "Unanswerable because ..." hay chép nguyên mẫu "answerable or unanswerable" đều tính là CHƯA trả lời được
+    return a not in UNANSWERABLE and not any(m in a for m in NEGATIVE_MARKERS)
 
 
 class IterCOMP(Compressor):

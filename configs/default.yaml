@@ -35,8 +35,8 @@ scorer:
 prompts:
   reader_en: prompts/reader_en.txt
   reader_vi: prompts/reader_vi.txt
-  judge_en: prompts/answerability_en.txt
-  judge_vi: prompts/answerability_vi.txt
+  judge_en: prompts/answerability_en_paper.txt   # D15: theo Table 7 bài báo (bản cũ: answerability_en.txt)
+  judge_vi: prompts/answerability_vi_paper.txt   # D15
 
 # percentile: auto -> lấy theo dataset ở đây (bài báo: 90 cho MuSiQue/HotpotQA, 85 cho 2Wiki), mặc định 90
 percentile_by_dataset:

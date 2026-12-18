@@ -22,7 +22,7 @@ FOLLOW_3HOP = [("Lena Hart", "What did Lena Hart found?"), ("Nimbus Labs", "Who 
 def responder(prompt: str) -> str:
     if "follow_up_question" in prompt:  # judge
         q = re.search(r"Question: (.*)", prompt).group(1)
-        evidence = prompt.split("Evidence:", 1)[1]
+        evidence = re.split(r"(?:Evidence|Information):", prompt, maxsplit=1)[1]  # prompt cũ | prompt theo bài báo (D15)
         for key, need, ans, follow in RULES:
             if key in q:
                 if need in evidence:
@@ -86,7 +86,7 @@ def test_resume_skips_done(cfg, tmp_path):
 def test_vietnamese_path(cfg, tmp_path):
     def vi_responder(prompt):
         if "follow_up_question" in prompt:
-            ev = prompt.split("Bằng chứng:", 1)[1]
+            ev = re.split(r"(?:Bằng chứng|Thông tin):", prompt, maxsplit=1)[1]
             if "Nghệ An" in ev:
                 return '{"answer": "Nghệ An", "follow_up_question": ""}'
             return '{"answer": "unanswerable", "follow_up_question": "Trần Minh Khoa sinh ra ở đâu?"}'

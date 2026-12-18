@@ -121,3 +121,19 @@ def test_agreement_kappa(tmp_path):
     assert r.returncode == 0, r.stderr
     out = r.stdout
     assert "Mẫu chồng: 1" in out and "E6" in out
+
+
+def test_prompts_in_config_exist_and_have_placeholders():
+    cfg = load_config("configs/default.yaml", [])
+    for key, path in cfg["prompts"].items():
+        text = open(path, encoding="utf-8").read()
+        need = ("{question}", "{evidence}") if key.startswith("judge") else ("{question}", "{context}")
+        assert all(x in text for x in need), (key, path)
+
+
+def test_is_answerable_labels():
+    from lm10.compressors.itercomp import is_answerable
+    assert is_answerable("answerable") and is_answerable("Answerable.") and is_answerable("Walt Disney")
+    for a in ("unanswerable", "Unanswerable because the director is unknown", "answerable or unanswerable",
+              "không trả lời được", None, ""):
+        assert not is_answerable(a), a

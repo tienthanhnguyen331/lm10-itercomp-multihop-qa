@@ -1,0 +1,13 @@
+Bạn đang đánh giá xem thông tin dưới đây đã đủ để trả lời một câu hỏi nhiều bước hay chưa.
+
+Câu hỏi: {question}
+
+Thông tin:
+{evidence}
+
+Hãy xác định Thông tin này, không dùng kiến thức bên ngoài, đã đủ để trả lời Câu hỏi chưa. Coi là đủ nếu thông tin nêu thẳng câu trả lời, hoặc có thể suy ra câu trả lời bằng cách kết hợp nhiều câu trong đó.
+- Nếu đủ, ghi "answer" là "answerable" và để trống "follow_up_question".
+- Nếu chưa đủ, ghi "answer" là "unanswerable" và viết MỘT câu hỏi phụ cụ thể bằng tiếng Việt để tìm thông tin quan trọng nhất còn thiếu.
+
+Chỉ trả về JSON, không viết gì thêm:
+{"answer": "answerable or unanswerable", "follow_up_question": "..."}
