@@ -185,7 +185,8 @@ class Runner:
             json.dump({"method": self.method, "base": self.base, "params": self.params, "dataset": self.dataset,
                        "data_path": data_path, "limit": limit, "llm": self.cfg.get("llm"),
                        "judge_llm": self.cfg.get("judge_llm"), "scorer": self.cfg.get("scorer"),
-                       "tokenizer": self.cfg.get("tokenizer"), "seed": self.cfg.get("seed"), "workers": workers},
+                       "tokenizer": self.cfg.get("tokenizer"), "seed": self.cfg.get("seed"), "workers": workers,
+                       "prompts": self.cfg.get("prompts")},
                       f, ensure_ascii=False, indent=2)
         if verbose:
             show = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in summary.items()}
