@@ -3,13 +3,13 @@
   "method": "longllmlingua",
   "base": "longllmlingua",
   "n": 50,
-  "EM": null,
-  "F1": null,
+  "EM": 26.0,
+  "F1": 38.305175983436854,
   "Ratio": 0.2009331783156652,
   "tokens": 386.18,
   "EvRecall": null,
   "AnsInCtx": 0.46,
-  "llm_calls": 0.0,
+  "llm_calls": 1.0,
   "iterations": null,
-  "sec_per_q": 4.81762
+  "sec_per_q": 10.16754
 }
