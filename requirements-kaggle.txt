@@ -1,10 +1,10 @@
 # Môi trường Kaggle GPU T4 x2 — đã kiểm chứng ở S1.13 (19/12/2026)
 # Không ghim torch/transformers để tránh xung đột với image/CUDA sẵn có trên Kaggle.
+# Không cài datasets ở đây vì datasets<5 đòi huggingface-hub<2.0 (xung đột vllm==0.35.0) và chỉ dùng ở scripts/prepare_data.py.
 vllm==0.35.0
 FlagEmbedding==1.4.2
 llmlingua==0.2.2
 openai==2.54.0
-datasets==4.8.5
 pyyaml
 tqdm
 pytest
