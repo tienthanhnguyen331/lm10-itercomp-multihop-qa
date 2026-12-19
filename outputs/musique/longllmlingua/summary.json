@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "longllmlingua",
+  "base": "longllmlingua",
+  "n": 50,
+  "EM": null,
+  "F1": null,
+  "Ratio": 0.2009331783156652,
+  "tokens": 386.18,
+  "EvRecall": null,
+  "AnsInCtx": 0.46,
+  "llm_calls": 0.0,
+  "iterations": null,
+  "sec_per_q": 4.81762
+}
