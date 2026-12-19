@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "oracle",
+  "base": "oracle",
+  "n": 500,
+  "EM": 51.6,
+  "F1": 61.94830999384546,
+  "Ratio": 0.13718640686040517,
+  "tokens": 289.166,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.99,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 3.631466
+}
