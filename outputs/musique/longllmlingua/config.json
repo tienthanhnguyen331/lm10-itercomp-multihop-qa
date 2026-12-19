@@ -8,7 +8,7 @@
   },
   "dataset": "musique",
   "data_path": "data/processed/musique_dev500.jsonl",
-  "limit": 50,
+  "limit": null,
   "llm": {
     "type": "openai",
     "base_url": "http://localhost:8000/v1",
