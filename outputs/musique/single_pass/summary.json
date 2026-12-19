@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "single_pass",
+  "base": "single_pass",
+  "n": 50,
+  "EM": 24.0,
+  "F1": 35.51353195823784,
+  "Ratio": 0.1329303813579295,
+  "tokens": 258.86,
+  "EvRecall": 0.66,
+  "AnsInCtx": 0.4,
+  "llm_calls": 1.0,
+  "iterations": 1.0,
+  "sec_per_q": 16.10734
+}
