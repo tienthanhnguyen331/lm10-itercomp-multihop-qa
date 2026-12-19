@@ -1,0 +1,15 @@
+{
+  "dataset": "vimqa",
+  "method": "itercomp",
+  "base": "itercomp",
+  "n": 20,
+  "EM": 45.0,
+  "F1": 62.05299539170507,
+  "Ratio": 0.14164757204212497,
+  "tokens": 185.0,
+  "EvRecall": 0.9416666666666667,
+  "AnsInCtx": 0.55,
+  "llm_calls": 2.1,
+  "iterations": 1.1,
+  "sec_per_q": 33.729200000000006
+}
