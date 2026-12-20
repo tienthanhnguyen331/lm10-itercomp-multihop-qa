@@ -34,6 +34,35 @@ class LLMLingua2Compressor(Compressor):
         return CompressionResult(text=out["compressed_prompt"], kept=None, info={"rate": self.rate})
 
 
+def _patch_legacy_kv(model):
+    """Bọc model.forward để tương thích llmlingua 0.2.2 với transformers 5.x.
+
+    llmlingua unpack `for k, v in past_key_values` (2 phần tử) và truyền list [[k, v], ...]
+    ngược lại vào forward; còn transformers 5.x trả DynamicCache (yield 3 phần tử) và yêu cầu DynamicCache.
+    """
+    try:
+        from transformers.cache_utils import DynamicCache
+    except ImportError:
+        return
+
+    orig_forward = model.forward
+
+    def _compat_forward(*args, **kwargs):
+        pkv = kwargs.get("past_key_values")
+        if isinstance(pkv, (list, tuple)) and pkv and not isinstance(pkv, DynamicCache):
+            cache = DynamicCache()
+            for idx, kv in enumerate(pkv):
+                cache.update(kv[0], kv[1], idx)
+            kwargs["past_key_values"] = cache
+        out = orig_forward(*args, **kwargs)
+        out_pkv = getattr(out, "past_key_values", None)
+        if isinstance(out_pkv, DynamicCache) and hasattr(out_pkv, "layers"):
+            out.past_key_values = [(layer.keys, layer.values) for layer in out_pkv.layers]
+        return out
+
+    model.forward = _compat_forward
+
+
 class LongLLMLinguaCompressor(Compressor):
     name = "longllmlingua"
 
@@ -41,6 +70,7 @@ class LongLLMLinguaCompressor(Compressor):
         from llmlingua import PromptCompressor
 
         self.pc = PromptCompressor(model_name=model_name, device_map=device_map)
+        _patch_legacy_kv(self.pc.model)
         self.rate = rate
 
     def compress(self, sample):

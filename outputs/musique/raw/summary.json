@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "raw",
+  "base": "raw",
+  "n": 500,
+  "EM": 28.999999999999996,
+  "F1": 39.18255509559704,
+  "Ratio": 1.0,
+  "tokens": 2099.798,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.992,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 37.676862
+}

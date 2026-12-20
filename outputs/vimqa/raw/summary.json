@@ -1,0 +1,15 @@
+{
+  "dataset": "vimqa",
+  "method": "raw",
+  "base": "raw",
+  "n": 20,
+  "EM": 50.0,
+  "F1": 58.929313929313935,
+  "Ratio": 1.0,
+  "tokens": 1316.6,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.7,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 14.63585
+}

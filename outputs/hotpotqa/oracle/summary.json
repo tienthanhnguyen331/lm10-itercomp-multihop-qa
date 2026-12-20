@@ -1,0 +1,15 @@
+{
+  "dataset": "hotpotqa",
+  "method": "oracle",
+  "base": "oracle",
+  "n": 50,
+  "EM": 70.0,
+  "F1": 83.12414825318051,
+  "Ratio": 0.1552884838090069,
+  "tokens": 173.8,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.9,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 2.53594
+}
