@@ -1,20 +1,28 @@
-% Owner: TV4 (S1.21). <= 0.5 column + Figure 1 (example chosen by TV4, drawn by TV2).
+% Owner: TV4 (S1.21). <= 0.5 column + Figure 1 (real 2-hop MuSiQue example; styling coordinated with TV2).
 \section{Problem Description}
-Given a question $q$ and a set of documents $D=\{d_1,\dots,d_n\}$ ($n=10$ or $20$), a compressor $C$
-produces a shorter context $D'=C(q,D)$ and a reader LLM $R$ answers $\hat{a}=R(q,D')$.
-The goal is to maximise answer quality (EM/F1 against the gold answer $a$) while keeping the
-compression ratio $|D'|/|D|$ (in tokens) low. In multi-hop questions the evidence for the second hop is
-only identifiable after the first hop has been resolved (Figure~\ref{fig:example}).
+In multi-hop question answering (MHQA) with long contexts, each instance consists of a natural-language question $q$, a set of candidate documents $D=\{d_1,\dots,d_n\}$ ($n=10$ in HotpotQA/2WikiMultiHopQA/ViMQA and $n=20$ in MuSiQue), and a set of gold answers $A$ (canonical answer and aliases).
+Only a small subset of sentences in $D$ contains the supporting evidence; the remainder are distractors that inflate inference cost and degrade reader accuracy.
+
+A prompt compressor $C$ maps $(q, D)$ to a shorter context $D' = C(q, D)$, which is then passed to a fixed reader LLM $R$ to produce a predicted answer $\hat{a} = R(q, D')$.
+The objective is to maximise answer quality---measured by Exact Match (EM) and token-level F1 against $A$---while minimising the token compression ratio $\mathrm{Ratio} = |D'| / |D|$.
+Unlike single-hop QA, multi-hop reasoning creates a lexical gap: evidence for later hops often shares no terms with $q$ and can only be identified after resolving intermediate bridge entities from earlier hops (Figure~\ref{fig:example}).
+Single-pass compressors that score sentences solely against $q$ therefore risk discarding downstream evidence.
 
 \begin{figure}[t]
 \centering
 \small
-\begin{tikzpicture}[box/.style={draw, rounded corners, align=left, text width=0.9\columnwidth, inner sep=4pt}]
-  \node[box] (q) {\textbf{Q:} In which country was the director of \emph{Silver Harbor} born?};
-  \node[box, below=4pt of q] (e1) {\textbf{Hop 1:} \emph{Silver Harbor} is a 2003 drama film directed by \underline{Anna Kovac}.};
-  \node[box, below=4pt of e1] (e2) {\textbf{Hop 2:} \underline{Anna Kovac} was born in Zagreb, \textbf{Croatia}.};
-  \node[box, below=4pt of e2, draw=none] (a) {\textbf{A:} Croatia};
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=left, text width=0.92\columnwidth, inner sep=4pt},
+  arr/.style={->, >=Stealth, thick}
+]
+  \node[box] (q) {\textbf{Question $q$:} Who is the child of the actor who is a cast member of \emph{Love in Pawn}?};
+  \node[box, below=6pt of q] (e1) {\textbf{Hop 1} (\emph{Love in Pawn}): \emph{Love in Pawn} is a 1953 British comedy film directed by Charles Saunders and starring \underline{Bernard Braden} and \underline{Barbara Kelly}.};
+  \node[box, below=6pt of e1] (e2) {\textbf{Hop 2} (\emph{B-And-B}): \emph{B-And-B} was a British sitcom starring \underline{Bernard Braden}, his wife \underline{Barbara Kelly} and their daughter \textbf{Kim Braden}.};
+  \node[box, below=6pt of e2, draw=none, inner sep=2pt] (a) {\textbf{Answer $a$:} Kim Braden};
+  \draw[arr] (q) -- (e1);
+  \draw[arr] (e1) -- (e2);
+  \draw[arr] (e2) -- (a);
 \end{tikzpicture}
-\caption{TODO(TV4/TV2): replace with a real 2-hop MuSiQue example. Hop-2 evidence shares no words with the question.}
+\caption{A real 2-hop MuSiQue example (\texttt{2hop\_\_822965\_165304}). Hop-2 evidence shares no content words with $q$ and can only be retrieved via the bridge entities (\underline{Bernard Braden}, \underline{Barbara Kelly}) uncovered in Hop~1.}
 \label{fig:example}
 \end{figure}

@@ -9,13 +9,14 @@ DS="${1:-musique}"
 W="${2:-16}"
 LIMIT="${LIMIT:-}"   # ví dụ LIMIT=50 để chạy thử
 EXTRA="${EXTRA:-}"   # tham số thêm, ví dụ chạy thử không GPU: EXTRA="--set llm.type=mock --set scorer.type=tfidf"
+OUT_ROOT="${OUT_ROOT:-outputs}"
 
 run() {
   echo ">>> $*"
   if [ -n "$LIMIT" ]; then
-    python scripts/run_pipeline.py --dataset "$DS" --workers "$W" --limit "$LIMIT" $EXTRA "$@"
+    python scripts/run_pipeline.py --dataset "$DS" --workers "$W" --out-root "$OUT_ROOT" --limit "$LIMIT" $EXTRA "$@"
   else
-    python scripts/run_pipeline.py --dataset "$DS" --workers "$W" $EXTRA "$@"
+    python scripts/run_pipeline.py --dataset "$DS" --workers "$W" --out-root "$OUT_ROOT" $EXTRA "$@"
   fi
   # có GH_TOKEN (Kaggle/Colab) -> đẩy kết quả sau từng cấu hình, phiên bị ngắt cũng không mất
   if [ -n "${GH_TOKEN:-}" ]; then bash scripts/push_results.sh "ablation $DS: $*" || true; fi
@@ -35,4 +36,4 @@ for T in 1 2 3; do
   run --method itercomp --set methods.itercomp.max_iter=$T --tag abl_iter$T
 done
 
-python scripts/evaluate.py --datasets "$DS"
+python scripts/evaluate.py --root "$OUT_ROOT" --datasets "$DS" --by-hops --plot
