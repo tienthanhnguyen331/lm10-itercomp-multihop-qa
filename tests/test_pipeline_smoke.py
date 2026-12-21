@@ -101,3 +101,43 @@ def test_parse_judge_variants():
     assert parse_judge('```json\n{"answer": "X", "follow_up_question": ""}\n```') == ("X", "", True)
     assert parse_judge('{"answer": "unanswerable", "follow_up_question": "Who?",}')[1] == "Who?"
     assert parse_judge("I think the answer is X")[2] is False
+
+
+def test_itercomp_no_judge_uses_followup_prompt_and_runs_to_max_iter(cfg, tmp_path):
+    seen_prompts = []
+    followups = [
+        "Who directed Silver Harbor?",
+        "Where was Anna Kovac born?",
+        "What country is Zagreb in?",
+        "What year was Silver Harbor released?",
+    ]
+    call_idx = {"n": 0}
+
+    def no_judge_responder(prompt: str) -> str:
+        if "follow_up_question" in prompt:
+            seen_prompts.append(prompt)
+            i = call_idx["n"]
+            call_idx["n"] += 1
+            return json.dumps({"follow_up_question": followups[i % len(followups)]})
+        return "Answer: Croatia."
+
+    cfg_local = load_config("configs/default.yaml", ["scorer.type=tfidf", "methods.itercomp_no_judge.max_iter=4"])
+    r = Runner(cfg_local, "itercomp_no_judge", "tiny", llm=MockLLM(no_judge_responder), scorer=TfidfScorer())
+    assert "Previous follow-up questions:" in r.compressor.template
+    r.run("tests/fixtures/tiny.jsonl", str(tmp_path / "no_judge"), limit=1, verbose=False)
+    rows = read_jsonl(str(tmp_path / "no_judge" / "predictions.jsonl"))
+    row = rows[0]
+
+    assert row["iterations"] == 4
+    assert row["stop_reason"] == "max_iter"
+    assert row["judge_answer"] is None
+    # max_iter=4 -> 3 lời gọi sinh câu hỏi phụ (không gọi ở vòng cuối) + 1 lời gọi reader = 4
+    assert row["n_llm_calls"] == 4
+    assert len(seen_prompts) == 3
+    assert "(none)" in seen_prompts[0]
+    assert followups[0] in seen_prompts[1]
+    assert followups[1] in seen_prompts[2]
+
+    # kiểm tra bản tiếng Việt chọn đúng prompt followup_only_vi
+    r_vi = Runner(cfg_local, "itercomp_no_judge", "tiny_vi", llm=MockLLM(no_judge_responder), scorer=TfidfScorer(), lang="vi")
+    assert "Các câu hỏi phụ đã hỏi trước đó:" in r_vi.compressor.template

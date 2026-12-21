@@ -94,6 +94,7 @@ class IterCOMP(Compressor):
         selected: set = set()
         query = question
         seen_queries = {query.lower()}
+        asked_followups = []
         trace, calls, stop = [], 0, "max_iter"
         judge_answer = None
 
@@ -104,7 +105,14 @@ class IterCOMP(Compressor):
             kept = sorted((segs[i][0], segs[i][1]) for i in selected)
             evidence = render_context(sample, kept)
 
-            prompt = fill(self.template, question=question, evidence=evidence)
+            if not self.use_answerability and it == self.max_iter:
+                trace.append({"iter": it, "query": query, "n_new": len(new), "n_selected": len(selected),
+                              "answer": None, "follow_up": None, "parse_ok": True})
+                stop = "max_iter"
+                break
+
+            prev_text = "\n".join(f"- {q}" for q in asked_followups) if asked_followups else "(none)"
+            prompt = fill(self.template, question=question, evidence=evidence, previous_questions=prev_text)
             raw = self.llm.complete(prompt, max_tokens=self.judge_max_tokens)
             calls += 1
             answer, follow_up, ok = parse_judge(raw)
@@ -125,6 +133,7 @@ class IterCOMP(Compressor):
                 stop = "repeated_query"
                 break
             seen_queries.add(follow_up.lower())
+            asked_followups.append(follow_up)
             query = follow_up if self.query_mode == "followup" else f"{question} {follow_up}"
 
         kept = sorted((segs[i][0], segs[i][1]) for i in selected)

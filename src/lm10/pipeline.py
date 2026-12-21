@@ -90,8 +90,11 @@ class Runner:
             self.scorer = None
 
         prompts = cfg["prompts"]
+        use_ans = self.params.get("use_answerability", True)
+        judge_key = f"judge_{lang}" if use_ans else f"judge_followup_{lang}"
+        judge_prompt = prompts.get(judge_key) or prompts[f"judge_{lang}"]
         self.compressor = build_compressor(
-            self.base, self.params, llm=self.judge_llm, scorer=self.scorer, judge_prompt=prompts[f"judge_{lang}"]
+            self.base, self.params, llm=self.judge_llm, scorer=self.scorer, judge_prompt=judge_prompt
         )
         self.reader = Reader(self.llm, prompts[f"reader_{lang}"], max_tokens=cfg.get("reader_max_tokens", 32)) if use_reader else None
         self.count = TokenCounter(cfg.get("tokenizer"))

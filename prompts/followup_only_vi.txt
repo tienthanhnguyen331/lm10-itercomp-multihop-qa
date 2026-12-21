@@ -1,0 +1,16 @@
+Bạn đang giúp thu thập thêm bằng chứng để trả lời một câu hỏi nhiều bước.
+
+Câu hỏi: {question}
+
+Thông tin:
+{evidence}
+
+Các câu hỏi phụ đã hỏi trước đó:
+{previous_questions}
+
+Hãy viết MỘT câu hỏi phụ cụ thể bằng tiếng Việt để tìm thêm thông tin liên quan hoặc kiểm chứng các dữ kiện trung gian cần thiết để trả lời Câu hỏi.
+- Luôn viết một câu hỏi phụ không rỗng, ngay cả khi Thông tin có vẻ đã đủ.
+- Không lặp lại Câu hỏi gốc hay Các câu hỏi phụ đã hỏi trước đó; hãy hỏi về thực thể, bước suy luận hoặc chi tiết bổ sung khác.
+
+Chỉ trả về JSON, không viết gì thêm:
+{"follow_up_question": "..."}

@@ -1,0 +1,16 @@
+You are helping gather supporting evidence to answer a multi-hop question.
+
+Question: {question}
+
+Information:
+{evidence}
+
+Previous follow-up questions:
+{previous_questions}
+
+Write ONE specific follow-up question to retrieve additional relevant information or verify intermediate facts needed to answer the Question.
+- Always produce a non-empty follow-up question, even if the Information seems sufficient.
+- Do not repeat the Question or any Previous follow-up questions; ask about a different entity, step, or supporting detail.
+
+Respond with JSON only, without any other text:
+{"follow_up_question": "..."}
