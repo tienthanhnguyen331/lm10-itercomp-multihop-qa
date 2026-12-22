@@ -1,0 +1,40 @@
+{
+  "method": "plus_SJ",
+  "base": "itercomp",
+  "params": {
+    "lam": 0.6,
+    "percentile": 90,
+    "max_iter": 5,
+    "judge_max_tokens": 256,
+    "judge_prompt": "prompts/answerability_en_prev.txt"
+  },
+  "dataset": "hotpotqa",
+  "data_path": "data/processed/hotpotqa_tune200.jsonl",
+  "limit": null,
+  "llm": {
+    "type": "openai",
+    "base_url": "http://localhost:8000/v1",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "api_key_env": "OPENAI_API_KEY",
+    "temperature": 0.0,
+    "max_tokens": 64,
+    "cache_path": "outputs/.cache/llm_cache.sqlite"
+  },
+  "judge_llm": null,
+  "scorer": {
+    "type": "bge-m3",
+    "model": "BAAI/bge-m3",
+    "use_fp16": true
+  },
+  "tokenizer": null,
+  "seed": 42,
+  "workers": 16,
+  "prompts": {
+    "reader_en": "prompts/reader_en.txt",
+    "reader_vi": "prompts/reader_vi.txt",
+    "judge_en": "prompts/answerability_en_paper.txt",
+    "judge_vi": "prompts/answerability_vi_paper.txt",
+    "judge_followup_en": "prompts/followup_only_en.txt",
+    "judge_followup_vi": "prompts/followup_only_vi.txt"
+  }
+}
