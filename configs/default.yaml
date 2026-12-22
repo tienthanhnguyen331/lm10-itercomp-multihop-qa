@@ -68,6 +68,45 @@ methods:
     expand_neighbors: 1      # (a) giữ thêm câu lân cận ±1
     query_mode: concat       # (b) truy vấn = câu hỏi gốc + câu hỏi phụ
     score_with_title: true
+  # --- IterCOMP+ v2 (D19): thang cải tiến, mỗi bậc thêm đúng 1 thành phần so với bậc trước (chạy trên tập tinh chỉnh) ---
+  plus_S:               # S: judge nghiêm ngặt, phải viết đáp án khi đủ (prompt trước D15)
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256     # JSON có thêm missing_information -> dài hơn paper-style (160), tránh bị cắt
+    judge_prompt: prompts/answerability_en.txt
+  plus_SJ:              # + J: judge thấy các câu hỏi phụ đã hỏi và phải hỏi khác đi
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256     # JSON có thêm missing_information -> dài hơn paper-style (160), tránh bị cắt
+    judge_prompt: prompts/answerability_en_prev.txt
+  plus_SJT:             # + T: judge thấy tiêu đề các đoạn chưa có câu nào được lấy
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256     # JSON có thêm missing_information -> dài hơn paper-style (160), tránh bị cắt
+    judge_prompt: prompts/answerability_en_titles.txt
+  plus_SJTV:            # + V: từ vòng 2 chỉ lấy câu MỚI (ceil(0.5 * số câu neo vòng 1) câu chưa chọn điểm cao nhất)
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256     # JSON có thêm missing_information -> dài hơn paper-style (160), tránh bị cắt
+    judge_prompt: prompts/answerability_en_titles.txt
+    novelty: 0.5
+  plus_SJTVN:           # + N: thêm câu lân cận ±1
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256     # JSON có thêm missing_information -> dài hơn paper-style (160), tránh bị cắt
+    judge_prompt: prompts/answerability_en_titles.txt
+    novelty: 0.5
+    expand_neighbors: 1
   itercomp_no_judge:    # ablation "w/o answerability judgment"
     base: itercomp
     lam: 0.6

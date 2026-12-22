@@ -13,10 +13,16 @@ Cờ cho ablation / IterCOMP+:
   use_answerability=False -> không dừng sớm theo phán đoán, luôn chạy tới max_iter (ablation)
   expand_neighbors=k      -> thêm k câu lân cận quanh câu được chọn (IterCOMP+ a)
   query_mode="concat"     -> truy vấn = câu hỏi gốc + câu hỏi phụ (IterCOMP+ b)
+  novelty=rho (> 0)       -> từ vòng 2, chỉ lấy ceil(rho * m1) câu CHƯA chọn có điểm cao nhất theo câu hỏi phụ
+                             (m1 = số câu neo ở vòng 1) thay cho ngưỡng phân vị trên mọi câu (IterCOMP+ v2, D19)
+
+Chỗ trống dùng được trong prompt judge: {question} {evidence} {previous_questions} (các câu hỏi phụ đã hỏi)
+và {candidate_titles} (tiêu đề các đoạn chưa có câu nào được chọn) — D19.
 """
 from __future__ import annotations
 
 import json
+import math
 import re
 from typing import Optional, Tuple
 
@@ -61,6 +67,23 @@ def is_answerable(answer: Optional[str]) -> bool:
     return a not in UNANSWERABLE and not any(m in a for m in NEGATIVE_MARKERS)
 
 
+def top_unselected(scores, selected, m: int) -> set:
+    """m câu CHƯA chọn có điểm cao nhất (hoà điểm: chỉ số nhỏ trước để kết quả ổn định)."""
+    cand = sorted((i for i in range(len(scores)) if i not in selected), key=lambda i: (-scores[i], i))
+    return set(cand[: max(0, m)])
+
+
+def candidate_titles(segs, selected) -> str:
+    """Tiêu đề (mỗi dòng một tiêu đề) của các đoạn chưa có câu nào được chọn; "(none)" nếu đã chạm hết."""
+    have = {segs[i][0] for i in selected}
+    seen, lines = set(), []
+    for di, _, title, _ in segs:
+        if di not in have and di not in seen:
+            seen.add(di)
+            lines.append(f"- {title}")
+    return "\n".join(lines) if lines else "(none)"
+
+
 class IterCOMP(Compressor):
     name = "itercomp"
 
@@ -77,8 +100,10 @@ class IterCOMP(Compressor):
         query_mode: str = "followup",
         score_with_title: bool = True,
         judge_max_tokens: int = 160,
+        novelty: float = 0.0,
     ):
         assert query_mode in ("followup", "concat")
+        assert novelty >= 0
         self.llm, self.scorer = llm, scorer
         self.template = load_text(prompt_path)
         self.lam, self.q, self.max_iter = lam, percentile, max_iter
@@ -86,6 +111,7 @@ class IterCOMP(Compressor):
         self.expand_neighbors, self.query_mode = expand_neighbors, query_mode
         self.score_with_title = score_with_title
         self.judge_max_tokens = judge_max_tokens
+        self.novelty = novelty
 
     def compress(self, sample) -> CompressionResult:
         question = sample["question"]
@@ -97,27 +123,35 @@ class IterCOMP(Compressor):
         asked_followups = []
         trace, calls, stop = [], 0, "max_iter"
         judge_answer = None
+        m_anchor = 0  # số câu neo ở vòng 1 (chỉ dùng khi novelty > 0)
 
         for it in range(1, self.max_iter + 1):
             scores = dual_scores(self.scorer, query, texts, self.lam, cache_key=sample["id"])
-            new = expand(select_by_percentile(scores, self.q), segs, self.expand_neighbors) - selected
+            if self.novelty > 0 and it > 1:
+                picked = top_unselected(scores, selected, max(1, math.ceil(self.novelty * m_anchor)))
+            else:
+                picked = select_by_percentile(scores, self.q)
+                if it == 1:
+                    m_anchor = len(picked)
+            new = expand(picked, segs, self.expand_neighbors) - selected
             selected |= new
             kept = sorted((segs[i][0], segs[i][1]) for i in selected)
             evidence = render_context(sample, kept)
 
             if not self.use_answerability and it == self.max_iter:
                 trace.append({"iter": it, "query": query, "n_new": len(new), "n_selected": len(selected),
-                              "answer": None, "follow_up": None, "parse_ok": True})
+                              "n_picked": len(picked), "answer": None, "follow_up": None, "parse_ok": True})
                 stop = "max_iter"
                 break
 
             prev_text = "\n".join(f"- {q}" for q in asked_followups) if asked_followups else "(none)"
-            prompt = fill(self.template, question=question, evidence=evidence, previous_questions=prev_text)
+            prompt = fill(self.template, question=question, evidence=evidence, previous_questions=prev_text,
+                          candidate_titles=candidate_titles(segs, selected))
             raw = self.llm.complete(prompt, max_tokens=self.judge_max_tokens)
             calls += 1
             answer, follow_up, ok = parse_judge(raw)
             step = {"iter": it, "query": query, "n_new": len(new), "n_selected": len(selected),
-                    "answer": answer, "follow_up": follow_up, "parse_ok": ok}
+                    "n_picked": len(picked), "answer": answer, "follow_up": follow_up, "parse_ok": ok}
             trace.append(step)
 
             if not ok:

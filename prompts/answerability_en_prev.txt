@@ -1,0 +1,17 @@
+You are checking whether the evidence below is sufficient to answer a multi-hop question.
+
+Question: {question}
+
+Evidence:
+{evidence}
+
+Previous follow-up questions (already searched):
+{previous_questions}
+
+Instructions:
+- If the evidence is sufficient, put the short answer in "answer" and leave "follow_up_question" empty.
+- If it is not sufficient, set "answer" to "unanswerable", describe what is missing in "missing_information", and write ONE follow-up question that would find the missing information.
+- The follow-up question must be different from every previous follow-up question. If the same information is still missing, ask about it from another angle (another entity or another relation) and name the entity you need.
+
+Respond with JSON only, without any extra explanation:
+{"answer": "...", "missing_information": "...", "follow_up_question": "..."}
