@@ -12,6 +12,7 @@ Thiết kế IterCOMP+ v2 được chọn trên tập này; chỉ phương án t
 """
 import argparse
 import glob
+import json
 import os
 import sys
 from collections import Counter
@@ -47,6 +48,45 @@ def build_tune_split(samples, exclude_ids, n, seed):
     return sub, len(pool)
 
 
+def _data_rows(path):
+    """Đọc 1 file dữ liệu tải từ Hugging Face (.parquet / .jsonl / .json) thành danh sách dict thuần Python."""
+    if path.lower().endswith(".parquet"):
+        import pyarrow.parquet as pq
+
+        return pq.read_table(path).to_pylist()
+    from lm10.data.loaders import _read_any
+
+    return _read_any(path)
+
+
+def hub_download_raw(repo_id, split="validation", config=None):
+    """Dự phòng khi thư viện `datasets` không dùng được (vLLM ghim huggingface-hub khác phiên bản):
+    lấy thẳng file dữ liệu của split bằng huggingface_hub rồi gộp thành 1 file JSONL trong data/raw/."""
+    from huggingface_hub import HfApi, hf_hub_download
+
+    files = HfApi().list_repo_files(repo_id, repo_type="dataset")
+    data_files = [f for f in files if f.lower().endswith((".parquet", ".jsonl", ".json"))]
+    cands = []
+    for key in (split, "valid", "dev"):
+        cands = [f for f in data_files if key in os.path.basename(f).lower()]
+        if config:
+            cands = [f for f in cands if config.lower() in f.lower()] or cands
+        if cands:
+            break
+    if not cands:
+        raise FileNotFoundError(f"{repo_id}: không thấy file split '{split}' trong {len(files)} file của dataset")
+    path = os.path.join("data", "raw", f"{repo_id.replace('/', '__')}_{config or 'default'}_{split}.jsonl")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    n = 0
+    with open(path, "w", encoding="utf-8") as out:
+        for f in sorted(cands):
+            for row in _data_rows(hf_hub_download(repo_id, f, repo_type="dataset")):
+                out.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+                n += 1
+    print(f"Tải {repo_id} [{config or 'default'}/{split}] bằng huggingface_hub: {n} mẫu từ {len(cands)} file -> {path}")
+    return path
+
+
 def fetch_raw(dataset, input_path=None):
     """Trả về đường dẫn file dữ liệu gốc; tự tải nếu chưa có."""
     if input_path:
@@ -68,11 +108,13 @@ def fetch_raw(dataset, input_path=None):
         except Exception as e:  # noqa: BLE001
             print("  không tải được từ trang chính thức:", repr(e)[:200])
     for name, config, split in HF_SOURCES.get(dataset, []):
-        try:
-            return download_hf(name, split, config)
-        except Exception as e:  # noqa: BLE001
-            print(f"  không tải được {name}:", repr(e)[:200])
-    raise SystemExit("Không tải được dữ liệu gốc. Tải tay rồi chạy lại với --input <file> (xem data/README.md).")
+        for how, get in (("datasets", download_hf), ("huggingface_hub", hub_download_raw)):
+            try:
+                return get(name, split, config)
+            except Exception as e:  # noqa: BLE001
+                print(f"  không tải được {name} bằng {how}:", repr(e)[:200])
+    raise SystemExit("Không tải được dữ liệu gốc. Tải tay rồi chạy lại với --input <file> (xem data/README.md), "
+                     "hoặc chạy lệnh này trên máy cá nhân (pip install datasets) rồi commit data/processed/*_tune*.")
 
 
 def main():
