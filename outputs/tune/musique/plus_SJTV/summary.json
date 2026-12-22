@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "plus_SJTV",
+  "base": "itercomp",
+  "n": 300,
+  "EM": 31.0,
+  "F1": 39.70383291745191,
+  "Ratio": 0.30816618084666897,
+  "tokens": 640.1033333333334,
+  "EvRecall": 0.893611111111111,
+  "AnsInCtx": 0.7766666666666666,
+  "llm_calls": 4.82,
+  "iterations": 3.82,
+  "sec_per_q": 47.08555666666666
+}
