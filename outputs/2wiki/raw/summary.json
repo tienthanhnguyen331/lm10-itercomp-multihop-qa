@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "raw",
+  "base": "raw",
+  "n": 500,
+  "EM": 43.0,
+  "F1": 53.28537359376638,
+  "Ratio": 1.0,
+  "tokens": 798.966,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.89,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 11.0524
+}
