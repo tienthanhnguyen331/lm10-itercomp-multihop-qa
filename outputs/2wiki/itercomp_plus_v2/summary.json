@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "plus_SJT",
+  "base": "itercomp",
+  "n": 500,
+  "EM": 48.8,
+  "F1": 59.20850863756127,
+  "Ratio": 0.395939526530367,
+  "tokens": 312.57,
+  "EvRecall": 0.9565,
+  "AnsInCtx": 0.822,
+  "llm_calls": 4.854,
+  "iterations": 3.854,
+  "sec_per_q": 35.006412
+}
