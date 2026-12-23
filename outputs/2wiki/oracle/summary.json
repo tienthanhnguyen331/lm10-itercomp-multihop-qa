@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "oracle",
+  "base": "oracle",
+  "n": 500,
+  "EM": 60.199999999999996,
+  "F1": 69.79449259109745,
+  "Ratio": 0.3946172514049457,
+  "tokens": 314.702,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.89,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 4.096372000000001
+}
