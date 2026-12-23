@@ -1,0 +1,62 @@
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp` | 500 | -2.20 | [-6.36, +1.84] | 0.2904 | không |
+| `outputs/musique/single_pass` | 500 | -7.40 | [-11.62, -3.21] | 0.0012 | có |
+| `outputs/musique/llmlingua2` | 500 | -15.08 | [-19.24, -10.91] | 0.0000 | có |
+| `outputs/musique/longllmlingua` | 500 | -5.07 | [-9.09, -1.02] | 0.0138 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/single_pass` | 500 | -5.19 | [-7.73, -2.65] | 0.0000 | có |
+| `outputs/musique/llmlingua2` | 500 | -12.87 | [-16.99, -8.70] | 0.0000 | có |
+| `outputs/musique/longllmlingua` | 500 | -2.86 | [-6.93, +1.36] | 0.1826 | không |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp_plus_v2` | 500 | +9.16 | [+6.12, +12.33] | 0.0000 | có |
+| `outputs/musique/itercomp_plus` | 500 | -0.48 | [-3.07, +2.20] | 0.7310 | không |
+| `outputs/musique/itercomp_plus_neighbors_only` | 500 | +0.29 | [-2.28, +2.81] | 0.8046 | không |
+| `outputs/musique/itercomp_plus_concat_only` | 500 | -1.73 | [-3.69, +0.21] | 0.0832 | không |
+| `outputs/musique/abl_k85` | 500 | +2.46 | [-0.41, +5.36] | 0.0922 | không |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/abl_k85`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp_plus_v2` | 500 | +6.70 | [+3.31, +10.04] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp_plus_v2` | 500 | +6.96 | [+3.23, +10.57] | 0.0002 | có |
+| `outputs/musique/abl_k85` | 500 | +0.26 | [-3.70, +4.17] | 0.8950 | không |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/itercomp_plus_v2` | 500 | +7.52 | [+4.48, +10.73] | 0.0000 | có |
+| `outputs/hotpotqa/itercomp_plus` | 500 | +0.21 | [-1.96, +2.34] | 0.8544 | không |
+| `outputs/hotpotqa/abl_k85` | 500 | +2.83 | [+0.38, +5.30] | 0.0226 | có |
+| `outputs/hotpotqa/abl_k80` | 500 | +3.02 | [+0.26, +5.73] | 0.0326 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/abl_k80`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/itercomp_plus_v2` | 500 | +4.49 | [+1.58, +7.48] | 0.0028 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +9.50 | [+5.43, +13.53] | 0.0000 | có |
+| `outputs/2wiki/abl_k80` | 500 | +1.04 | [-1.92, +4.08] | 0.5008 | không |
+| `outputs/2wiki/abl_k75` | 500 | +4.48 | [+0.97, +8.03] | 0.0104 | có |
