@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "plus_SJT",
+  "base": "itercomp",
+  "n": 500,
+  "EM": 34.599999999999994,
+  "F1": 46.13973159827855,
+  "Ratio": 0.24656862304259744,
+  "tokens": 521.318,
+  "EvRecall": 0.8823333333333334,
+  "AnsInCtx": 0.802,
+  "llm_calls": 4.746,
+  "iterations": 3.746,
+  "sec_per_q": 49.767002
+}
