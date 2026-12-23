@@ -21,9 +21,9 @@ from lm10.utils import read_jsonl
 NAMES = {
     "oracle": "Oracle", "raw": "Raw", "single_pass": "Single-pass", "selective_context": "Selective-Context",
     "llmlingua2": "LLMLingua-2", "longllmlingua": "LongLLMLingua", "itercomp": "IterCOMP",
-    "itercomp_plus": "IterCOMP+ (ours)",
+    "itercomp_plus_v2": "IterCOMP+ (ours)",
 }
-ORDER = ["oracle", "raw", "single_pass", "selective_context", "llmlingua2", "longllmlingua", "itercomp", "itercomp_plus"]
+ORDER = ["oracle", "raw", "single_pass", "selective_context", "llmlingua2", "longllmlingua", "itercomp", "itercomp_plus_v2"]
 DS_NAMES = {"musique": "MuSiQue", "2wiki": "2WikiMQA", "hotpotqa": "HotpotQA", "vimqa": "ViMQA"}
 ABLATION = [
     ("itercomp", r"IterCOMP ($\lambda$=0.6, $k$=90, $T$=5)"),
@@ -37,6 +37,10 @@ ABLATION = [
     ("abl_iter3", r"$T$=3"),
     ("itercomp_no_judge", "w/o answerability judge"),
     ("single_pass", "w/o iteration (Single-pass)"),
+    ("itercomp_plus_neighbors_only", r"+ neighbor sentences ($\pm$1)"),   # v1 (D21): kết quả âm
+    ("itercomp_plus_concat_only", "+ question in every query"),
+    ("itercomp_plus", "+ both"),
+    ("itercomp_plus_v2", "IterCOMP+ (ours)"),
 ]
 
 
@@ -53,7 +57,8 @@ def stats(root, ds, m):
 
 
 def significant(root, ds, base, m):
-    if m == base or not os.path.exists(os.path.join(run_dir(root, ds, m), "predictions.jsonl")):
+    # thiếu kết quả của phương pháp hoặc của gốc (ví dụ chưa chạy raw trên 2Wiki) thì chưa kiểm định được
+    if m == base or not all(os.path.exists(os.path.join(run_dir(root, ds, x), "predictions.jsonl")) for x in (base, m)):
         return False
     r = paired_bootstrap(load(run_dir(root, ds, base), "f1"), load(run_dir(root, ds, m), "f1"))
     return bool(r) and (r["lo"] > 0 or r["hi"] < 0)

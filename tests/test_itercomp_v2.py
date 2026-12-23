@@ -1,5 +1,6 @@
 """IterCOMP+ v2 (D19): novelty, prompt judge có câu hỏi phụ đã hỏi + tiêu đề đoạn chưa lấy, judge_prompt theo phương pháp."""
 import json
+import sys
 
 import pytest
 
@@ -139,3 +140,58 @@ def test_v2_methods_run_end_to_end(tmp_path, method):
     for row in rows:
         assert 0 < row["ratio"] <= 1.0 and row["n_llm_calls"] >= 1
         assert all("n_picked" in step for step in row["trace"])
+
+
+def test_final_v2_is_the_winning_rung_and_follows_the_language():
+    """D21: itercomp_plus_v2 = plus_SJT; tiếng Việt chỉ đổi prompt."""
+    cfg = load_config("configs/default.yaml", ["scorer.type=tfidf"])
+
+    def runner(method, lang="en"):
+        return Runner(cfg, method, "tiny", llm=MockLLM(smoke_responder), scorer=TfidfScorer(), lang=lang)
+
+    v2, sjt, vi = runner("itercomp_plus_v2"), runner("plus_SJT"), runner("itercomp_plus_v2", "vi")
+    assert v2.params == sjt.params and v2.compressor.template == sjt.compressor.template
+    assert vi.params["judge_prompt"] == "prompts/answerability_vi_titles.txt"
+    assert {k: v for k, v in vi.params.items() if k != "judge_prompt"} == {k: v for k, v in v2.params.items() if k != "judge_prompt"}
+    for t in (v2.compressor.template, vi.compressor.template):
+        for name in ("question", "evidence", "candidate_titles", "previous_questions"):
+            assert t.count("{" + name + "}") == 1
+        for key in ("answer", "missing_information", "follow_up_question", "unanswerable"):
+            assert f'"{key}"' in t
+    assert "Câu hỏi:" in vi.compressor.template and cfg["methods"]["itercomp_plus_v2"]["judge_prompt"].count("{lang}") == 1
+
+
+def test_final_v2_runs_on_vietnamese_config(tmp_path):
+    seen = []
+
+    def responder(prompt):  # judge tiếng Việt: vòng 1 hỏi tiếp, vòng 2 trả lời "không" (đáp án hợp lệ của câu có/không)
+        if "follow_up_question" not in prompt:
+            return "không"
+        seen.append(prompt)
+        first = prompt.split("(đã tìm kiếm):\n", 1)[1].startswith("(none)")
+        return json.dumps({"answer": "unanswerable" if first else "không", "missing_information": "",
+                           "follow_up_question": "Tài liệu nào nói về điều này?" if first else ""}, ensure_ascii=False)
+
+    cfg = load_config("configs/vi.yaml", ["scorer.type=tfidf"])
+    r = Runner(cfg, "itercomp_plus_v2", "vimqa", llm=MockLLM(responder), scorer=TfidfScorer(), lang="vi")
+    assert r.run("tests/fixtures/tiny.jsonl", str(tmp_path / "vi"), verbose=False)["n"] == 3
+    rows = read_jsonl(str(tmp_path / "vi" / "predictions.jsonl"))
+    assert all(row["stop_reason"] == "answerable" and row["iterations"] == 2 for row in rows)
+    assert len(seen) == 6 and all("Tiêu đề các tài liệu khác" in p and "{" + "candidate_titles}" not in p for p in seen)
+    conf = json.load(open(tmp_path / "vi" / "config.json", encoding="utf-8"))
+    assert conf["params"]["judge_prompt"] == "prompts/answerability_vi_titles.txt" and conf["params"]["percentile"] == 90
+
+
+def test_make_tables_uses_v2_and_tolerates_a_missing_baseline(tmp_path):
+    """Bảng chính lấy itercomp_plus_v2 làm "IterCOMP+ (ours)", v1 chỉ ở bảng ablation; thiếu raw thì không vỡ."""
+    sys.path.insert(0, "scripts")
+    import make_tables as mt
+
+    cfg = load_config("configs/default.yaml", ["scorer.type=tfidf"])
+    for m in ("itercomp", "itercomp_plus", "itercomp_plus_v2"):
+        Runner(cfg, m, "tiny", llm=MockLLM(smoke_responder), scorer=TfidfScorer()).run(
+            "tests/fixtures/tiny.jsonl", str(tmp_path / "musique" / m), verbose=False)
+    main_tex = mt.main_table(str(tmp_path), ["musique"], "raw", "c", "l")
+    assert main_tex.count("IterCOMP") == 2 and "IterCOMP+ (ours)" in main_tex
+    abl = mt.ablation_table(str(tmp_path))
+    assert "+ both" in abl and "IterCOMP+ (ours)" in abl

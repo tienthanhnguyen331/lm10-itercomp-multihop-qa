@@ -1,0 +1,20 @@
+Bạn đang kiểm tra xem các bằng chứng dưới đây đã đủ để trả lời một câu hỏi nhiều bước hay chưa.
+
+Câu hỏi: {question}
+
+Bằng chứng:
+{evidence}
+
+Tiêu đề các tài liệu khác có sẵn nhưng chưa được lấy:
+{candidate_titles}
+
+Các câu hỏi phụ trước đó (đã tìm kiếm):
+{previous_questions}
+
+Hướng dẫn:
+- Nếu bằng chứng đã đủ, ghi câu trả lời ngắn vào "answer" và để trống "follow_up_question".
+- Nếu chưa đủ, ghi "answer" là "unanswerable", mô tả thông tin còn thiếu trong "missing_information", và viết MỘT câu hỏi phụ bằng tiếng Việt để tìm thông tin còn thiếu đó.
+- Câu hỏi phụ phải khác mọi câu hỏi phụ trước đó. Nếu một trong các tài liệu chưa được lấy có khả năng chứa thông tin còn thiếu, hãy nêu đúng tiêu đề của tài liệu đó trong câu hỏi phụ.
+
+Chỉ trả về JSON, không giải thích thêm:
+{"answer": "...", "missing_information": "...", "follow_up_question": "..."}

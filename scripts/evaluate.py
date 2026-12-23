@@ -16,7 +16,7 @@ import _bootstrap  # noqa: F401
 from lm10.metrics import aggregate
 from lm10.utils import read_jsonl
 
-ORDER = ["oracle", "raw", "single_pass", "selective_context", "llmlingua2", "longllmlingua", "itercomp", "itercomp_plus"]
+ORDER = ["oracle", "raw", "single_pass", "selective_context", "llmlingua2", "longllmlingua", "itercomp", "itercomp_plus_v2", "itercomp_plus"]
 COLS = ["n", "EM", "F1", "Ratio", "tokens", "EvRecall", "AnsInCtx", "llm_calls", "iterations", "sec_per_q"]
 
 

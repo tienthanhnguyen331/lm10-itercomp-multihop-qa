@@ -96,6 +96,8 @@ class Runner:
         params = dict(self.params)
         override = params.pop("judge_prompt", None)  # D19: prompt judge riêng cho từng phương pháp (đường dẫn hoặc khoá trong prompts)
         if override:
+            override = override.replace("{lang}", lang)  # D21: một cấu hình dùng cho cả tiếng Anh và tiếng Việt
+            self.params["judge_prompt"] = override       # config.json ghi đúng file đã dùng
             judge_prompt = prompts.get(override, override)
         self.compressor = build_compressor(
             self.base, params, llm=self.judge_llm, scorer=self.scorer, judge_prompt=judge_prompt

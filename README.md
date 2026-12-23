@@ -67,9 +67,9 @@ python scripts/prepare_data.py --dataset hotpotqa --input data/raw/hotpot_dev_di
 # 2) LLM server (TV3) — xem notebooks/README.md, rồi kiểm tra:
 python scripts/smoke_llm.py
 
-# 3) Bảng chính (TV1: itercomp, itercomp_plus · TV3: các baseline) — luôn thêm --workers khi có vLLM
+# 3) Bảng chính (TV1: itercomp, itercomp_plus_v2 · TV3: các baseline) — luôn thêm --workers khi có vLLM
 bash scripts/start_vllm.sh llama
-for m in raw oracle single_pass llmlingua2 itercomp itercomp_plus; do
+for m in raw oracle single_pass llmlingua2 itercomp itercomp_plus_v2; do
   python scripts/run_pipeline.py --method $m --dataset musique --workers 16
 done
 

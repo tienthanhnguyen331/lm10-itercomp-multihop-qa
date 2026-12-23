@@ -59,7 +59,7 @@ methods:
     expand_neighbors: 0
     query_mode: followup
     score_with_title: true
-  itercomp_plus:        # đề xuất của nhóm
+  itercomp_plus:        # bản đề xuất đầu tiên (v1), kết quả âm -> bảng ablation (D21)
     base: itercomp
     lam: 0.6
     percentile: auto
@@ -68,6 +68,13 @@ methods:
     expand_neighbors: 1      # (a) giữ thêm câu lân cận ±1
     query_mode: concat       # (b) truy vấn = câu hỏi gốc + câu hỏi phụ
     score_with_title: true
+  itercomp_plus_v2:     # "IterCOMP+ (ours)" trong báo cáo = bậc thắng plus_SJT của thang bên dưới (D21), không chỉnh thêm
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256
+    judge_prompt: "prompts/answerability_{lang}_titles.txt"
   # --- IterCOMP+ v2 (D19): thang cải tiến, mỗi bậc thêm đúng 1 thành phần so với bậc trước (chạy trên tập tinh chỉnh) ---
   plus_S:               # S: judge nghiêm ngặt, phải viết đáp án khi đủ (prompt trước D15)
     base: itercomp
