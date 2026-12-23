@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "llmlingua2",
+  "base": "llmlingua2",
+  "n": 500,
+  "EM": 30.599999999999998,
+  "F1": 39.004047765100395,
+  "Ratio": 0.20681702424902598,
+  "tokens": 162.286,
+  "EvRecall": null,
+  "AnsInCtx": 0.426,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 37.29499
+}
