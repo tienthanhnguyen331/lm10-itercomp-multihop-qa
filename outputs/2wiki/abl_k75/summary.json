@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "itercomp",
+  "base": "itercomp",
+  "n": 500,
+  "EM": 46.2,
+  "F1": 54.19007150056685,
+  "Ratio": 0.32141202657107854,
+  "tokens": 255.44,
+  "EvRecall": 0.7864,
+  "AnsInCtx": 0.672,
+  "llm_calls": 2.546,
+  "iterations": 1.546,
+  "sec_per_q": 13.219147999999999
+}
