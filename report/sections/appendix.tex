@@ -7,4 +7,9 @@ TODO(TV1): judge and reader prompts (\texttt{prompts/answerability\_en.txt}, \te
 TODO(TV2): one ViMQA example, e.g.\ \emph{Câu hỏi: Ai là đạo diễn của bộ phim \ldots?}
 
 \section{Error Examples}
-TODO(TV4)
+\label{app:error-examples}
+\paragraph{Repeated follow-up (E3).} A question asks which city borders the area where Bella Vista High School is located. IterCOMP retrieves the school's location, Fair Oaks, then repeats the location query. The answer is Citrus Heights, which requires the next hop.
+
+\paragraph{Reader inference (E5).} A question asks for the rank of the place where Alexander Golitzen died among the urban areas of the relevant state. The selected context identifies San Diego and explicitly ranks its urban area third in California. The reader answers fourth.
+
+\paragraph{Answer format (E6).} For the duet partner in \emph{Home Alone Tonight}, the reader answers ``Luke Bryan and Karen Fairchild.'' The reference is Karen Fairchild because the question already identifies Luke Bryan through another song. The extra name causes the exact-match failure.

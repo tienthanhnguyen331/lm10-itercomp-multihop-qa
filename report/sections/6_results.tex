@@ -2,10 +2,22 @@
 % Tables are generated: python scripts/make_tables.py, then copy outputs/tables/*.tex into report/tables/.
 \section{Results and Analysis}
 \IfFileExists{tables/main_en.tex}{\input{tables/main_en}}{}
-\paragraph{Main results.} TODO(TV4): Table~\ref{tab:main} ...
-\paragraph{Ablation.} TODO(TV4)
+% Draft based on the full-size runs available on 2026-12-24. Refresh the
+% tables and claims after the results freeze. Missing runs are left blank.
+\paragraph{Main results.} IterCOMP+ improves over IterCOMP by 9.16, 7.52, and 9.50 F1 points on MuSiQue, HotpotQA, and 2WikiMultiHopQA, respectively (paired $p<0.001$ for each). The MuSiQue results show why the baseline matters. IterCOMP retains 18.3\% of context tokens and trails Raw by 2.20 F1 points (95\% CI $[-6.36,1.84]$), while IterCOMP+ reaches 46.14 F1 versus 39.18 for Raw. IterCOMP+ also improves evidence recall (0.748 to 0.882) and answer-in-context (0.610 to 0.802), consistent with its retaining more evidence for the reader.
+
+\paragraph{Token budget and inference cost.} Against IterCOMP controls that retained slightly more context, IterCOMP+ gains 6.70 F1 points on MuSiQue ($k=85$, 95\% CI $[3.31,10.04]$) and 4.49 on HotpotQA ($k=80$, $[1.58,7.48]$). The available 2Wiki controls retain less context than IterCOMP+, so the corresponding matched-budget comparison is pending. IterCOMP+ makes 4.46--4.85 LLM calls per question across the English datasets, compared with 2.27--3.21 for IterCOMP. On HotpotQA, wall-clock time increases from 0.69 to 2.01 seconds per question with 16 workers. The context ratio measures the reader input and excludes the additional judge prompts.
+\IfFileExists{figs/f1_vs_ratio_musique.png}{
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/f1_vs_ratio_musique.png}
+\caption{F1 and context ratio on the 500-question MuSiQue cohort. Ratios use provisional token counts.}
+\label{fig:tradeoff}
+\end{figure}}{}
+
+\paragraph{Ablation.} On MuSiQue, Single-pass yields 31.78 F1, compared with 36.98 for IterCOMP, though it also retains fewer tokens. Relaxing IterCOMP's threshold from $k=90$ to $k=85$ raises evidence recall (0.748 to 0.798) and F1 (36.98 to 39.44), with the F1 interval crossing zero. The first IterCOMP+ prototype, which adds adjacent sentences and repeats the original question in follow-up queries, retains more tokens (ratio 0.221 versus 0.183) while scoring 36.49 F1. Its standalone changes also fail to improve F1 significantly over IterCOMP in these runs.
 \IfFileExists{tables/ablation.tex}{\input{tables/ablation}}{}
-\paragraph{Effect of the number of hops.} TODO(TV4)
+\paragraph{Effect of the number of hops.} On MuSiQue, IterCOMP trails Raw on 2- and 3-hop questions by 1.94 and 6.94 F1 points, respectively, but gains 5.37 points on 4-hop questions. IterCOMP+ improves over IterCOMP in all three groups, by 10.35, 10.13, and 3.12 points. The 4-hop group is the smallest ($n=78$) and remains the hardest for IterCOMP+.
 \paragraph{Vietnamese.} TODO(TV2)
 \IfFileExists{tables/vimqa.tex}{\input{tables/vimqa}}{}
-\paragraph{Error analysis.} TODO(TV4): error-type distribution over 80 samples, Cohen's $\kappa$ on 20 overlapping samples.
+\paragraph{Error analysis.} In the first 50 MuSiQue exact-match failures labeled with AI assistance, the most frequent codes were repeated or misdirected follow-ups (16), premature stopping (13), and reader errors with suitable retained evidence (10). For example, the search repeatedly asked where a school was located after finding Fair Oaks, so it never recovered evidence about the neighboring city. Conversely, another response cited the correct duet partner with an extra name, producing an EM failure despite identifying the partner. Appendix~\ref{app:error-examples} gives three examples. The second annotation pass and agreement on the 20 shared cases are pending.
