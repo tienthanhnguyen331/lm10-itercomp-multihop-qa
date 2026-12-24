@@ -1,4 +1,4 @@
-# TV4 results and review ? 24 December 2026
+# TV4 results and review — 24 December 2026
 
 This snapshot uses GitHub main at `f7676e6`. Ratios are regex estimates. Full-cohort comparisons require unique IDs matching the complete 500-question English or 300-question Vietnamese cohort.
 
@@ -17,7 +17,7 @@ The eight missing MuSiQue ablations are `itercomp_no_judge`, `abl_sem_only`, `ab
 
 Differences are in F1 points. Intervals use 10,000 paired bootstrap resamples of question IDs. The table is restricted to complete English cohorts.
 
-| Dataset | Comparison against baseline | Baseline | ? F1 | 95% CI | p |
+| Dataset | Comparison against baseline | Baseline | Δ F1 | 95% CI | p |
 | --- | --- | --- | ---: | --- | ---: |
 | MuSiQue | `itercomp` | `raw` | -2.20 | [-6.36, +1.84] | 0.2904 |
 | MuSiQue | `itercomp` | `longllmlingua` | +2.86 | [-1.36, +6.93] | 0.1826 |
@@ -52,10 +52,10 @@ Wall-clock seconds per question come from timing logs with 16 workers. The MuSiQ
 
 | Dataset | Method | Avg. rounds | Avg. LLM calls | Wall seconds per question | Timed questions |
 | --- | --- | ---: | ---: | ---: | ---: |
-| MuSiQue | Raw | ? | 1.00 | 2.38 | 500 |
+| MuSiQue | Raw | — | 1.00 | 2.38 | 500 |
 | MuSiQue | IterCOMP | 2.21 | 3.21 | 1.54 | 450 |
 | MuSiQue | IterCOMP+ (ours) | 3.75 | 4.75 | 3.14 | 500 |
-| 2WikiMultiHopQA | Raw | ? | 1.00 | 0.69 | 500 |
+| 2WikiMultiHopQA | Raw | — | 1.00 | 0.69 | 500 |
 | 2WikiMultiHopQA | IterCOMP | 1.54 | 2.54 | 0.77 | 500 |
 | 2WikiMultiHopQA | IterCOMP+ (ours) | 3.85 | 4.85 | 2.21 | 500 |
 | HotpotQA | IterCOMP | 1.27 | 2.27 | 0.69 | 500 |
@@ -78,13 +78,27 @@ The TV4 analysis labels the first 50 of the 80 sampled MuSiQue IterCOMP EM failu
 ## Data and ViMQA review
 
 - Verified 500 unique IDs per English cohort and 300 for ViMQA. MuSiQue has 282/140/78 two-/three-/four-hop questions and 2Wiki has 388/112 two-/four-hop questions. HotpotQA and ViMQA each contain only two-hop questions in this snapshot.
-- In Experimental Setup, use ?up to 20 paragraphs for MuSiQue and up to 10 for the other datasets.? MuSiQue has seven records below 20 and HotpotQA has two below 10. The current statement implies a constant count.
-- ViMQA has 75 answers marked `??ng` and 12 marked `kh?ng`, which confirms 87/300 (29%). Add ViMQA to `docs/data_stats.md` when TV2 updates the data summary.
+- In Experimental Setup, use “up to 20 paragraphs for MuSiQue and up to 10 for the other datasets.” MuSiQue has seven records below 20 and HotpotQA has two below 10. The current statement implies a constant count.
+- ViMQA has 75 answers marked `đúng` and 12 marked `không`, which confirms 87/300 (29%). Add ViMQA to `docs/data_stats.md` when TV2 updates the data summary.
 - The ViMQA pilot has just 20 shared question IDs and two methods, so the preview chart is labeled as such. Validate the final six-method table against the frozen outputs before accepting the review.
+
+## Jira completion flow
+
+Each ticket moves through **To Do → In Progress → Done**. While it is In Progress, complete the work, attach the evidence, and finish any required review before closing it. The records below show which work can proceed in parallel.
+
+| Ticket | Completion evidence |
+| --- | --- |
+| LS-21 | Merged Problem Description and verified two-hop Figure 1. The issue is Done. |
+| LS-22 | Nightly evaluation summaries through the results freeze. The December 24 snapshot is linked. |
+| LS-34 | All MuSiQue ablations have 500 matching scored IDs, with the ablation table in the results log. Runs in parallel with labeling. |
+| LS-35 | Quantitative tables, significance, plots, and timing updated after TV2 and TV3 supply their full runs. |
+| LS-36 | TV2's independent labels, agreement on 20 shared cases, and the pooled 80-case distribution. |
+| LS-44 | Complete Results draft with the verified ablation, quantitative and error analyses, updated to the frozen results and reviewed. |
+| LS-45 | Review of TV2's completed Data and Vietnamese Results in Overleaf. |
 
 ## Finish checks
 
 - LS-34: run the missing MuSiQue ablations with the team's Kaggle Llama/BGE-M3 environment and verify 500 scored IDs per method.
 - LS-35 and LS-44: add TV3's missing English baselines, TV2's ViMQA outputs, and the comparable 2Wiki controls. Recount context tokens with the official reader tokenizers and regenerate tables and plots from `results-frozen-2612`.
-- LS-36: wait for TV2's independent labels for rows 31?80, then compute agreement over the 20 shared IDs and pool 80 unique annotations.
+- LS-36: wait for TV2's independent labels for rows 31–80, then compute agreement over the 20 shared IDs and pool 80 unique annotations.
 - LS-45: verify the final ViMQA paragraph and post review notes in the group's Overleaf project.
