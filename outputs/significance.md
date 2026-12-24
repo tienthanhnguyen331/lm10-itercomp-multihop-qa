@@ -60,3 +60,32 @@ Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
 | `outputs/2wiki/itercomp_plus_v2` | 500 | +9.50 | [+5.43, +13.53] | 0.0000 | có |
 | `outputs/2wiki/abl_k80` | 500 | +1.04 | [-1.92, +4.08] | 0.5008 | không |
 | `outputs/2wiki/abl_k75` | 500 | +4.48 | [+0.97, +8.03] | 0.0104 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/oracle` | 500 | +16.51 | [+12.62, +20.48] | 0.0000 | có |
+| `outputs/2wiki/single_pass` | 500 | -10.20 | [-14.88, -5.51] | 0.0000 | có |
+| `outputs/2wiki/llmlingua2` | 500 | -14.28 | [-19.04, -9.55] | 0.0000 | có |
+| `outputs/2wiki/itercomp` | 500 | -3.57 | [-8.06, +0.93] | 0.1246 | không |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +5.92 | [+2.01, +9.87] | 0.0020 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/single_pass` | 500 | -6.62 | [-9.06, -4.22] | 0.0000 | có |
+| `outputs/2wiki/llmlingua2` | 500 | -10.71 | [-15.55, -5.95] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/longllmlingua`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp_plus_v2` | 500 | +12.02 | [+7.89, +16.13] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/oracle` | 500 | +22.77 | [+18.80, +26.71] | 0.0000 | có |
