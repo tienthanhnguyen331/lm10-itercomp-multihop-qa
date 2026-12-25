@@ -1,19 +1,28 @@
 \begin{table}[t]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{lcccc}
 \toprule
 Configuration & EM & F1 & Ratio & \#LLM \\
 \midrule
-IterCOMP ($\lambda$=0.6, $k$=90, $T$=5) & 26.00 & 36.98 & 0.183 & 3.2 \\
+IterCOMP (base) & 26.00 & 36.98 & 0.183 & 3.2 \\
+Only $S_{sem}$ ($\lambda$=1) & 30.00 & 40.34$^\dagger$ & 0.179 & 3.1 \\
+Only $S_{lex}$ ($\lambda$=0) & 22.40 & 31.39$^\dagger$ & 0.179 & 3.2 \\
+$k$=80 & 30.20 & 40.79$^\dagger$ & 0.329 & 3.2 \\
 $k$=85 & 28.60 & 39.44 & 0.258 & 3.1 \\
-w/o iteration (Single-pass) & 22.60 & 31.78$^\dagger$ & 0.132 & 1.0 \\
+$k$=95 & 21.60 & 29.53$^\dagger$ & 0.098 & 3.1 \\
+$T$=1 & 22.60 & 31.75$^\dagger$ & 0.132 & 2.0 \\
+$T$=2 & 25.60 & 36.10 & 0.168 & 2.6 \\
+$T$=3 & 25.60 & 36.29 & 0.179 & 3.0 \\
+Disable answerability stop & 36.00 & 46.08$^\dagger$ & 0.258 & 4.7 \\
+Single-pass & 22.60 & 31.78$^\dagger$ & 0.132 & 1.0 \\
 + neighbor sentences ($\pm$1) & 27.00 & 37.27 & 0.262 & 3.2 \\
 + question in every query & 25.00 & 35.25 & 0.151 & 3.0 \\
 + both & 26.20 & 36.49 & 0.221 & 2.9 \\
-IterCOMP+ (ours) & 34.60 & 46.14$^\dagger$ & 0.247 & 4.7 \\
+IterCOMP+ & 34.60 & 46.14$^\dagger$ & 0.247 & 4.7 \\
 \bottomrule
 \end{tabular}
-\caption{Available MuSiQue ablations (500 questions, provisional ratios). $^\dagger$: F1 differs significantly from IterCOMP (paired bootstrap, $p<0.05$).}
+\caption{Ablation on MuSiQue. $^\dagger$: F1 differs significantly from IterCOMP (paired bootstrap, $p<0.05$).}
 \label{tab:ablation}
 \end{table}

@@ -2,7 +2,7 @@
 % Tables are generated: python scripts/make_tables.py, then copy outputs/tables/*.tex into report/tables/.
 \section{Results and Analysis}
 \IfFileExists{tables/main_en.tex}{\input{tables/main_en}}{}
-% Draft based on the full-size runs available on 2026-12-24. Refresh the
+% Draft based on the full-size runs available on 2026-12-25. Refresh the
 % tables and claims after the results freeze. Missing runs are left blank.
 \paragraph{Main results.} IterCOMP+ gains 9.16, 7.52, and 9.50 F1 points over IterCOMP on MuSiQue, HotpotQA, and 2WikiMultiHopQA, respectively (paired $p<0.001$ for each). It also exceeds Raw by 6.96 points on MuSiQue and 5.92 on 2Wiki. On MuSiQue, IterCOMP trails Raw by 2.20 points (95\% CI $[-6.36,1.84]$) and leads LongLLMLingua by 2.86 ($[-1.36,6.93]$). Both intervals include zero. Moving from IterCOMP to IterCOMP+ raises MuSiQue evidence recall from 0.748 to 0.882 and answer-in-context from 0.610 to 0.802.
 
@@ -15,7 +15,7 @@
 \label{fig:tradeoff}
 \end{figure}}{}
 
-\paragraph{Ablation.} On MuSiQue, Single-pass yields 31.78 F1, compared with 36.98 for IterCOMP, though it also retains fewer tokens. Relaxing IterCOMP's threshold from $k=90$ to $k=85$ raises evidence recall (0.748 to 0.798) and F1 (36.98 to 39.44), with the F1 interval crossing zero. The first IterCOMP+ prototype, which adds adjacent sentences and repeats the original question in follow-up queries, retains more tokens (ratio 0.221 versus 0.183) while scoring 36.49 F1. Its standalone changes also fail to improve F1 significantly over IterCOMP in these runs.
+\paragraph{Ablation.} On MuSiQue, semantic scoring alone reaches 40.34 F1 and lexical scoring alone reaches 31.39 at nearly identical reader ratios (0.179). Allowing two rounds raises F1 from 31.75 to 36.10. Disabling the answerability stop raises base IterCOMP from 36.98 to 46.08 F1 (paired 95\% CI for the gain $[5.98,12.25]$). It also increases reader context from 18.3\% to 25.8\% and LLM calls from 3.21 to 4.73 per question. Repeated queries still end 187 of 500 runs early. IterCOMP+ obtains 46.14 F1 at a ratio of 0.247 and 4.75 calls. Its paired advantage over disabling the stop is only 0.06 points ($[-2.95,3.08]$). Both settings therefore merit consideration at this budget.
 \IfFileExists{tables/ablation.tex}{\input{tables/ablation}}{}
 \begin{table}[t]
 \centering
