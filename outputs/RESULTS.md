@@ -24,6 +24,32 @@ Raw 19.92 / 36.75 / 43.63.
 
 ## Ablation (MuSiQue)
 
+### LS-34 · Kết quả kiểm tra ngày 25/12
+
+Mỗi cấu hình dùng cùng 500 câu MuSiQue. Ratio là tỉ lệ token ngữ cảnh giữ lại cho reader, tạm tính bằng regex.
+
+| Cấu hình | λ | k | Vòng tối đa | Kiểm tra đủ bằng chứng | EM | F1 | Ratio | Vòng TB | Lời gọi LLM/câu |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| `itercomp` | 0.6 | 90 | 5 | Bật | 26.00 | 36.98 | 0.183 | 2.21 | 3.21 |
+| `single_pass` | 0.6 | 90 | 1 | — | 22.60 | 31.78 | 0.132 | 1.00 | 1.00 |
+| `itercomp_no_judge` | 0.6 | 90 | 5 | Tắt | 36.00 | 46.08 | 0.258 | 4.36 | 4.73 |
+| `abl_sem_only` | 1.0 | 90 | 5 | Bật | 30.00 | 40.34 | 0.179 | 2.12 | 3.12 |
+| `abl_lex_only` | 0.0 | 90 | 5 | Bật | 22.40 | 31.39 | 0.179 | 2.17 | 3.17 |
+| `abl_k80` | 0.6 | 80 | 5 | Bật | 30.20 | 40.79 | 0.329 | 2.17 | 3.17 |
+| `abl_k85` | 0.6 | 85 | 5 | Bật | 28.60 | 39.44 | 0.258 | 2.14 | 3.14 |
+| `abl_k95` | 0.6 | 95 | 5 | Bật | 21.60 | 29.53 | 0.098 | 2.08 | 3.08 |
+| `abl_iter1` | 0.6 | 90 | 1 | Bật | 22.60 | 31.75 | 0.132 | 1.00 | 2.00 |
+| `abl_iter2` | 0.6 | 90 | 2 | Bật | 25.60 | 36.10 | 0.168 | 1.63 | 2.63 |
+| `abl_iter3` | 0.6 | 90 | 3 | Bật | 25.60 | 36.29 | 0.179 | 2.00 | 3.00 |
+| `itercomp_plus_neighbors_only` | 0.6 | 90 | 5 | Bật | 27.00 | 37.27 | 0.262 | 2.16 | 3.16 |
+| `itercomp_plus_concat_only` | 0.6 | 90 | 5 | Bật | 25.00 | 35.25 | 0.151 | 1.96 | 2.96 |
+| `itercomp_plus` | 0.6 | 90 | 5 | Bật | 26.20 | 36.49 | 0.221 | 1.93 | 2.93 |
+| `itercomp_plus_v2` | 0.6 | 90 | 5 | Bật | 34.60 | 46.14 | 0.247 | 3.75 | 4.75 |
+
+Khi tắt kiểm tra đủ bằng chứng, hệ thống vẫn gọi LLM để sinh câu hỏi phụ. 313 câu đạt giới hạn 5 vòng và 187 câu dừng do lặp truy vấn. So với IterCOMP gốc, F1 tăng 9,10 điểm (KTC 95% theo cặp từ +5,98 đến +12,25), số lượt gọi tăng từ 3,21 lên 4,73 mỗi câu.
+
+### Nhật ký các lượt chạy trước
+
 | Ngày | Người | Cấu hình (tag) | EM | F1 | Ratio | Số vòng TB |
 | --- | --- | --- | --- | --- | --- | --- |
 | 22/12 | TV1 | abl_k85 | 28.60 | 39.44 | 0.258 | 2.14 |
@@ -40,6 +66,10 @@ Raw 19.92 / 36.75 / 43.63.
 | 22/12 | TV1 | hotpotqa | itercomp_plus (bản thử đầu) | 46.20 | 60.29 | 0.200 | 1.23 |
 | 23/12 | TV1 | 2wiki | abl_k80 | 42.60 | 50.75 | 0.267 | 1.53 |
 | 23/12 | TV1 | 2wiki | abl_k75 | 46.20 | 54.19 | 0.321 | 1.55 |
+| 25/12 | TV1 | 2wiki | abl_k70 | 44.60 | 51.95 | 0.373 | 1.54 |
+| 25/12 | TV1 | 2wiki | abl_k65 | 42.40 | 50.45 | 0.431 | 1.56 |
+| 25/12 | TV1 | 2wiki | itercomp_no_judge | 50.00 | 59.80 | 0.392 | 4.57 |
+| 25/12 | TV1 | hotpotqa | itercomp_no_judge | 52.00 | 68.42 | 0.247 | 4.44 |
 
 ## Tiếng Việt (ViMQA hoặc phương án B)
 

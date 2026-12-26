@@ -60,3 +60,82 @@ Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
 | `outputs/2wiki/itercomp_plus_v2` | 500 | +9.50 | [+5.43, +13.53] | 0.0000 | có |
 | `outputs/2wiki/abl_k80` | 500 | +1.04 | [-1.92, +4.08] | 0.5008 | không |
 | `outputs/2wiki/abl_k75` | 500 | +4.48 | [+0.97, +8.03] | 0.0104 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/oracle` | 500 | +16.51 | [+12.62, +20.48] | 0.0000 | có |
+| `outputs/2wiki/single_pass` | 500 | -10.20 | [-14.88, -5.51] | 0.0000 | có |
+| `outputs/2wiki/llmlingua2` | 500 | -14.28 | [-19.04, -9.55] | 0.0000 | có |
+| `outputs/2wiki/itercomp` | 500 | -3.57 | [-8.06, +0.93] | 0.1246 | không |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +5.92 | [+2.01, +9.87] | 0.0020 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/single_pass` | 500 | -6.62 | [-9.06, -4.22] | 0.0000 | có |
+| `outputs/2wiki/llmlingua2` | 500 | -10.71 | [-15.55, -5.95] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/longllmlingua`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/itercomp_plus_v2` | 500 | +12.02 | [+7.89, +16.13] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/oracle` | 500 | +22.77 | [+18.80, +26.71] | 0.0000 | có |
+
+## LS-34 · MuSiQue · 2026-12-25
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/single_pass` | 500 | -5.19 | [-7.73, -2.65] | 0.0000 | có |
+| `outputs/musique/itercomp_no_judge` | 500 | +9.10 | [+5.98, +12.25] | 0.0000 | có |
+| `outputs/musique/abl_sem_only` | 500 | +3.36 | [+0.29, +6.51] | 0.0328 | có |
+| `outputs/musique/abl_lex_only` | 500 | -5.59 | [-8.98, -2.33] | 0.0006 | có |
+| `outputs/musique/abl_k80` | 500 | +3.81 | [+0.38, +7.26] | 0.0290 | có |
+| `outputs/musique/abl_k85` | 500 | +2.46 | [-0.41, +5.36] | 0.0922 | không |
+| `outputs/musique/abl_k95` | 500 | -7.45 | [-10.49, -4.41] | 0.0000 | có |
+| `outputs/musique/abl_iter1` | 500 | -5.23 | [-7.77, -2.70] | 0.0000 | có |
+| `outputs/musique/abl_iter2` | 500 | -0.88 | [-2.33, +0.48] | 0.2214 | không |
+| `outputs/musique/abl_iter3` | 500 | -0.68 | [-1.55, +0.09] | 0.0876 | không |
+
+IterCOMP+ minus disabled answerability stop (paired F1 on 500 IDs, 10,000 resamples): +0.06 [-2.95, +3.08], p = 0.9896.
+
+## LS-35 · 2Wiki controls & itercomp_no_judge (all 3 EN) · 2026-12-26
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/abl_k65`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +8.76 | [+4.85, +12.75] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/abl_k70`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +7.26 | [+3.30, +11.26] | 0.0006 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_no_judge` | 500 | +10.09 | [+6.02, +14.17] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/itercomp_no_judge` | 500 | +8.34 | [+5.38, +11.44] | 0.0000 | có |
+
+IterCOMP+ minus disabled answerability stop (paired F1 on 500 IDs, 10,000 resamples):
+- MuSiQue: +0.06 [-2.95, +3.08], p = 0.9896 (not significant)
+- 2WikiMultiHopQA: -0.59 [-3.78, +2.57], p = 0.7024 (not significant)
+- HotpotQA: -0.83 [-3.07, +1.44], p = 0.4594 (not significant)

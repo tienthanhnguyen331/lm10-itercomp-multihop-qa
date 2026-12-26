@@ -1,0 +1,1079 @@
+﻿id,hops,question,gold,pred,f1,evidence_recall,answer_in_context,iterations,stop_reason,follow_ups,compressed_context,auto_hint,error_code,note,annotator
+4hop1__130480_53706_795904_580996,4,What shares a border with the city where someone worked who went to the state where Atwell Mill Grove is located during the gold rush?,Rio Linda,Magalia (Dogtown),0,0.5,0.0,5,max_iter,"Where did the gold rush that led to the founding of Atlantic City, Wyoming, occur? | Where did someone work who went to the state where Atwell Mill Grove is located during the gold rush? | Where did the person who went to the state where Atwell Mill Grove is located work? | Where is Atwell Mill Grove located in relation to the gold rush mentioned in the California Gold Rush section? | Where did the person who went to the state where Atwell Mill Grove is located during the gold rush work?","Title: Patapsco Swinging Bridge
+The Orange Grove Flour Mill was one such popular crossing and is where the current bridge now stands. The first bridge was built by the Orange Grove Flour Mill for employees to cross the river.
+
+Title: Atlantic City, Wyoming
+Atlantic City is a census-designated place (CDP) in Fremont County, Wyoming, United States. The population was 37 at the 2010 census. The community is a small mining settlement in a gulch near South Pass in southwestern Wyoming. It was founded as a mining camp following the 1867 gold rush in the region. The town declined following the end of the placer gold rush in the early 1870s, but continued to exist as advances in mining technology allowed further extraction of gold. From the 1960s until 1983, it was the location of US Steel iron ore mine.
+
+Title: Mill City, Butte County, California
+It was located adjacent to and shared a post office with Magalia (then, Dogtown).
+
+Title: Oak Lawn, Illinois
+It shares borders with the city in two areas, but is surrounded mostly by other suburbs.
+
+Title: New Mill and Depot Building, Hawthorne Woolen Mill
+The New Mill and Depot Building of the former Hawthorne Woolen Mill are located in Greenwich, Connecticut, United States.
+
+Title: Atwell Mill Grove
+Atwell Mill Grove is a giant sequoia grove in the east fork of the Kaweah watershed area in California. Can be accessed via the Mineral King Road which branches off California State Route 198 below the south entrance to Sequoia National Park.
+",E1? E4?,,,TV2
+4hop3__270458_88460_30152_20999,4,How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Nam Khan is found?,The dynasty regrouped and defeated the Portuguese,The Portuguese,0.333,0.75,0.0,5,repeated_query,"What ethnic group was expelled from the natural boundary between Thailand and Laos by the Somali Muslim Ajuran Empire declaring independence? | What is the name of the empire that the Somali Muslim Ajuran Empire declared independence from? | What is the country where the Nam Khan river is found, and what is the natural boundary between this country and Thailand? | What is the historical event or process that led to the expulsion of the same people the Somali Muslim Ajuran Empire declared independence from from the natural boundary between Thailand and Laos? | What is the historical event or process that led to the expulsion of the same people the Somali Muslim Ajuran Empire declared independence from from the natural boundary between Thailand and Laos?","Title: Somalis
+The early persecuted Muslims fled to various places in the region, including the city of Zeila in modern-day northern Somalia, so as to seek protection from the Quraysh. With very few exceptions, Somalis are entirely Muslims, the majority belonging to the Sunni branch of Islam and the Shafi`i school of Islamic jurisprudence, although a few are also adherents of the Shia Muslim denomination.
+
+Title: Geography of Myanmar
+Myanmar (also known as Burma) is the northwestern-most country of mainland Southeast Asia, bordering China, India, Bangladesh, Thailand and Laos.
+
+Title: Somalis
+Somalis (Somali: Soomaali, Arabic: صومال‎) are an ethnic group inhabiting the Horn of Africa (Somali Peninsula). They are predominantly Sunni Muslim. Ethnic Somalis number around 16-20 million and are principally concentrated in Somalia (around 12.3 million), Ethiopia (4.6 million), Kenya (2.4 million), and Djibouti (464,600), with many also residing in parts of the Middle East, North America and Europe.
+
+Title: Nam Nao National Park
+Nam Nao National Park is a protected area in Nam Nao District, Phetchabun Province in northern Thailand.
+
+Title: Nam Khan
+Nam Khan is a river in Laos. It flows through Luang Prabang. It is a major tributary of the river Mekong, with which it joins at Luang Prabang.
+
+Title: Nong Nam Sai, Sikhio
+Nong Nam Sai (หนองน้ำใส) is a sub-district, (""Tambon""), in the Sikhio District of Nakhon Ratchasima Province, Thailand.
+
+Title: Thailand
+Thailand (/ ˈtaɪlænd / TY - la",E1? E3? E6?,,,TV2
+2hop__38229_84500,2,What does the name of the topic that Eisenhower didn't discuss during the campaign stand for?,North Atlantic Treaty Organization / NATO / North Atlantic Alliance,"Korea, Communism and corruption",0,0.5,1.0,2,repeated_query,"What were the three issues that Eisenhower's campaign strategy, 'K1C2', focused on attacking the Truman and Roosevelt administrations on? | What were the three issues that Eisenhower's campaign strategy, 'K1C2', focused on attacking the Truman and Roosevelt administrations on?","Title: Dwight D. Eisenhower
+In the general election, against the advice of his advisors, Eisenhower insisted on campaigning in the South, refusing to surrender the region to the Democratic Party. The campaign strategy, dubbed ""K1C2"", was to focus on attacking the Truman and Roosevelt administrations on three issues: Korea, Communism and corruption. In an effort to accommodate the right, he stressed that the liberation of Eastern Europe should be by peaceful means only; he also distanced himself from his former boss President Truman.
+
+Title: Dwight D. Eisenhower
+Doud Dwight ""Icky"" Eisenhower was born September 24, 1917, and died of scarlet fever on January 2, 1921, at the age of three; Eisenhower was mostly reticent to discuss his death.
+
+Title: Dwight D. Eisenhower
+Due to a complete estrangement between the two as a result of campaigning, Truman and Eisenhower had minimal discussions about the transition of administrations.
+
+Title: Josip Broz Tito
+Tito and Eisenhower discussed a range of issues from arms control to economic development.
+
+Title: Dwight D. Eisenhower
+Eisenhower's stint as the president of Columbia University was punctuated by his activity within the Council on Foreign Relations, a study group he led as president concerning the political and military implications of the Marshall Plan, and The American Assembly, Eisenhower's ""vision of a great cultural center where business, professional and governmental leaders could meet from time to time to discuss and reach c",E1? E3?,,,TV2
+3hop1__6379_42197_18397,3,Where did the arguer that the country to send the first woman to space had become an imperialist power declare he would intervene in the Korean conflict?,the Politburo / Politburo,The PRC,0,1.0,1.0,2,repeated_query,Who argued that the country to send the first woman to space had become an imperialist power? | Who argued that the country to send the first woman to space had become an imperialist power?,"Title: Korean War
+In April 1950, Stalin gave Kim permission to invade the South under the condition that Mao would agree to send reinforcements if they became needed. Mao was concerned that the Americans would intervene but agreed to support the North Korean invasion.
+
+Title: Imperialism
+However, after Lenin's death, Joseph Stalin established 'socialism in one country' for the Soviet Union, creating the model for subsequent inward looking Stalinist states and purging the early Internationalist elements. It has also been argued that the USSR practiced colonialism as did other imperial powers and was carrying on the old Russian tradition of expansion and control. Mao Zedong once argued that the Soviet Union had itself become an imperialist power while maintaining a socialist façade. Non Russian Marxists within the Russian Federation and later the USSR, like Sultan Galiev and Vasyl Shakhrai, considered the Soviet Regime a renewed version of the Russian imperialism and colonialism.
+
+Title: STS-41-G
+It was the first shuttle mission to carry a crew of seven, including the first crew with two women (Sally Ride and Kathryn Sullivan), the first American EVA involving a woman (Sullivan), the first Australian-born person to journey into space and the first astronaut with a beard (Paul Scully-Power) and the first Canadian astronaut (Marc Garneau).
+
+Title: Imperialism
+Cultural imperialism is when a country's influence is felt in social and cultural circles, i.e. its soft power, such that ",E3? E5?,,,TV2
+3hop1__694534_160088_85460,3,What is the average salary of a working person of the same nationality as MacGruder and Loud's creator?,"$59,039","$2,375,000",0,0.6666666666666666,0.0,3,repeated_query,"What is the nationality of Aaron Spelling? | What is the nationality of Aaron Spelling, the creator of MacGruder and Loud? | What is the nationality of Aaron Spelling, the creator of MacGruder and Loud?","Title: Aaron Spelling
+Aaron Spelling (April 22, 1923 – June 23, 2006) was an American film and television producer. Some of his works include the TV programs Charlie's Angels (1976–81), The Love Boat (1977–86), Hart to Hart (1979–84), Dynasty (1981–89), Beverly Hills, 90210 (1990–2000), 7th Heaven (1996–2007), and Charmed (1998–2006). He also served as producer of Mod Squad (1968-1973), The Rookies (1972-1976), and Sunset Beach (1997-1999).
+
+Title: Bill Wegman
+He earned a peak salary of USD$2,375,000 a year from 1992 to 1995.
+
+Title: Wheel of Fortune (American game show)
+Woolery's departure came over a salary dispute with show creator Merv Griffin, and his contract was not renewed. NBC president and CEO Fred Silverman objected as he felt Sajak, who at the time of his hiring was the weatherman for KNBC - TV, was`` too local'' for a national audience.
+
+Title: The Loud House
+Lynn Loud, Sr. (voiced by Brian Stepanek) -- He is the father of the Loud children. In ``Anti-Social, ''it is revealed that he has a band called the Clang with Kotaro.
+
+Title: Liliana Mumy
+Her father is actor Bill Mumy.
+
+Title: MacGruder and Loud
+This was one of the few failures from Aaron Spelling's production company in its history, since it was picked by ABC to debut right after the Super Bowl in 1985 and was heavily promoted during the game. The promotion resulted in high ratings at first, but the series was cancelled three months into its run, after ranking 40th out of 104 programs that aired that seaso",E1? E3?,,,TV2
+3hop2__79512_16214_84681,3,"When did the people who first imported slaves to New York, come to the country where Lord of the Rings was filmed?",13 December 1642,The Dutch,0,0.6666666666666666,0.0,1,answerable,,"Title: Multiracial Americans
+In the 17th century, faced with a continuing, critical labor shortage, colonists primarily in the Chesapeake Bay Colony, imported Africans as laborers, sometimes as indentured servants and, increasingly, as slaves. African slaves were also imported into New York and other northern ports by the Dutch and later English.
+
+Title: The Lord of the Rings (film series)
+Considered to be one of the biggest and most ambitious film projects ever undertaken, with an overall budget of $281 million (some sources say $310 - $330 million), the entire project took eight years, with the filming for all three films done simultaneously and entirely in New Zealand, Jackson's native country.
+
+Title: New York (state)
+Both the Dutch and the British imported African slaves as laborers to the city and colony; New York had the second - highest population of slaves after Charleston, South Carolina. The state passed a law for the gradual abolition of slavery soon after the Revolutionary War, but the last slave in New York was not freed until 1827.
+
+Title: The Lord of the Rings (film series)
+The Lord of the Rings is a film series consisting of three high fantasy adventure films directed by Peter Jackson. They are a New Zealand - American venture produced by WingNut Films and The Saul Zaentz Company and distributed by New Line Cinema.
+
+Title: New York City
+It also became a center of slavery, with 42% of households holding slaves by 1730, more than any other city other than Charl",E1? E2?,,,TV2
+2hop__130404_59180,2,What date saw the writing of the song where the devil went down to the state where WDXQ is located?,"May 21, 1979",There is no information about the song's writing date in the given documents,0,1.0,1.0,1,answerable,,"Title: WDXQ
+WDXQ (1440 AM) is a radio station licensed to Cochran, Georgia, United States. The station is currently owned by John Timms, through licensee Central Georgia Radio LLC. The station's programming is duplicated by FM translator W244CL, operating at 96.7 MHz.
+
+Title: The Devil Went Down to Georgia
+``The Devil Went Down to Georgia ''Single by Charlie Daniels from the album Million Mile Reflections B - side`` Rainbow Ride'' Released May 21, 1979 Genre Bluegrass, country, country rock Length 3: 34 Label Epic Songwriter (s) Charlie Daniels Tom Crain ``Taz ''DiGregorio Fred Edwards Charles Hayward James W. Marshall Producer (s) John Boylan Charlie Daniels singles chronology`` Trudy'' (1978) ``The Devil Went Down to Georgia ''(1979)`` Mississippi'' (1979) ``Trudy ''(1978)`` The Devil Went Down to Georgia'' (1979) ``Mississippi ''(1979)
+
+Title: Devil's Courthouse
+The mountain is located at the Western edge of the Pisgah National Forest about 10 miles (16 kilometers) northwest of Brevard and 28 miles (45 kilometers) southwest of Asheville.",E5?,,,TV2
+2hop__543050_245420,2,Which city shares border with the area having Bella Vista High School?,Citrus Heights,Fair Oaks,0,0.5,0.0,2,repeated_query,What is the name of the city where Bella Vista High School is located? | What is the name of the city where Bella Vista High School is located?,"Title: Buena Vista High School (Texas)
+Buena Vista High School or Buena Vista School is a public high school located in Imperial, Texas (USA) and classified as a 1A school by the UIL. It is part of the Buena Vista Independent School District located in extreme north central Pecos County.
+
+Title: Bella Vista High School
+Bella Vista High School is a public high school in Fair Oaks, California and a member of the San Juan Unified School District. In 2003, the California Department of Education's School Recognition Program honored Bella Vista High School as a ""California Distinguished School"". It was also the only school in Sacramento County to receive this honor in 2003. In 2009, it received the same recognition again from the California Department of Education. On November 18, 2010, the school celebrated its 50th anniversary with a special presentation for all past and current students. The presentation included a guided tour of the school spotlighting where changes have been made throughout the campus since the school's foundation in 1960.",E1? E3?,,,TV2
+2hop__156044_57816,2,What is the ranking of the law school at the university employing Bruce Nissen?,100,There is no information about the ranking of the law school at the university employing Bruce Nissen in the given documents,0,0.5,0.0,3,repeated_query,What university does Bruce Nissen work at? | What university does Bruce Nissen work for? | What university does Bruce Nissen work at?,"Title: Affirmative action in the United States
+Texas banning any use of race in school admissions, the State of Texas passed a law guaranteeing entry to any state university if a student finished in the top 10% of their graduating class.
+
+Title: Canadian white bread
+Nissen—that has a heartier texture than the white bread typically found throughout the United States. Nissen also offers other Canadian-style breads.
+
+Title: Washington University in St. Louis
+In the 2015 US News & World Report America's Best Graduate Schools, the law school is ranked 18th nationally, out of over 180 law schools. The law school is located in a state-of-the-art building, Anheuser-Busch Hall (opened in 1997).
+
+Title: Bruce Nissen
+Bruce Nissen (born January 20, 1948) is a professor of labor studies and director of research at the Center for Labor Research and Studies (CLRS) at Florida International University (FIU). He also formerly directed that university's Research Institute on Social and Economic Policy (RISEP).
+
+Title: Brigham Young University
+In 2009, the university's Marriott School of Management received a No. 5 ranking by BusinessWeek for its undergraduate programs, and its MBA program was ranked by several sources: No. 22 ranking by BusinessWeek, No. 16 by Forbes, and No. 1 by The Wall Street Journal's most recent ranking (2007), and it was ranked No. For 2009, the university's School of Accountancy, which is housed within the Marriott School, received two No.
+
+Title: Brigham Young Universi",E1? E3?,,,TV2
+4hop2__161602_474028_88460_21062,4,Can foreign tourists cruise to the country between the nation that hosted 2020 AFC U-23 Championship qualification and the one that contains A Don.?,It is not possible for foreigners to go to/from Myanmar by sea or river. / Myanmar / Burma / MM / BUR / MYA,"Yes, foreign tourists can cruise to the country between Thailand and Laos",0.08,0.5,0.0,4,repeated_query,Which country hosted the 2020 AFC U-23 Championship qualification and which country contains A Don? | Which country hosted the 2020 AFC U-23 Championship qualification? | Which country hosted the 2020 AFC U-23 Championship qualification and which country contains the village A Don? | Which country hosted the 2020 AFC U-23 Championship qualification and which country contains the village A Don?,"Title: Dodi Island
+It is a tourist destination and a land place for the cruise ship, Dodi Princess.
+
+Title: A Don
+A Don is a village in south-eastern Laos near the border with Vietnam. It is located in Kaleum District in Sekong Province.
+
+Title: 2016 FIFA Club World Cup
+The 2016 FIFA Club World Cup (officially known as the FIFA Club World Cup Japan 2016 presented by Alibaba YunOS Auto for sponsorship reasons) was the 13th edition of the FIFA Club World Cup, a FIFA - organised international club football tournament between the champion clubs from each of the six continental confederations, as well as the national league champion from the host country. The tournament was hosted by Japan.
+
+Title: Ice hockey at the 2018 Winter Olympics – Men's tournament
+Twelve countries qualified for the tournament; eight of them did so automatically by virtue of their ranking by the International Ice Hockey Federation, one, South Korea, automatically qualified as hosts, while the three others took part in a qualification tournament.
+
+Title: 2020 AFC U-23 Championship qualification
+Of the 47 AFC member associations, a total of 44 teams entered the competition. The final tournament hosts Thailand decided to participate in qualification despite having automatically qualified for the final tournament.
+
+Title: 2018 FIFA World Cup
+2018 FIFA World Cup Чемпионат мира по футболу 2018 (Chempionat mira po futbolu 2018) Tournament details Host country Russia Dates 14 June -- 15 July Teams 32 (from 5 confed",E1? E3? E6?,,,TV2
+2hop__461639_83837,2,"Who sing ""Home Alone Tonight"" with the performer of ""country Man""?",Karen Fairchild,Luke Bryan and Karen Fairchild,0.571,1.0,1.0,1,answerable,,"Title: Don't Let Me Be Lonely Tonight
+""Don't Let Me Be Lonely Tonight"" is a song written and performed by American singer-songwriter James Taylor, from his 1972 album ""One Man Dog"". 7 AC.
+
+Title: Rockin' You Tonight
+Released in 2006 on BNA Records (in association with Giantslayer Records), the album produced two singles for Larsen on the Hot Country Songs charts: ""I Don't Know What She Said"" and ""Spoken Like a Man"", which respectively reached number 24 and number 42. ""Let Alone You"" was later recorded by Easton Corbin on his eponymous debut album in 2010.
+
+Title: Home Alone Tonight
+``Home Alone Tonight ''is a song recorded by American country music artist Luke Bryan as a duet with Karen Fairchild of American country music group Little Big Town for his fifth studio album, Kill the Lights (2015). Upon the release of the album, the song entered the Billboard Hot Country Songs chart at number 33 on the strength of digital downloads. It was serviced to American country radio on November 23, 2015 as the album's third official single.
+
+Title: Country Man
+""Country Man"" is a song co-written and recorded by American country music artist Luke Bryan.
+
+Title: Wherever You Are Tonight
+Wherever You Are Tonight is the fourth and final studio album release by American country music singer Keith Whitley.",E6?,,,TV2
+3hop1__844109_720914_27537,3,Why did Roncalli leave the city where the creator of The Entombment died?,for the conclave in Rome / Rome / Roma,There is no information about the city where the creator of The Entombment died,0,0.6666666666666666,1.0,4,repeated_query,"Where did the creator of The Entombment die? | What city is Roncalli High School located in? | What city is Roncalli High School located in, and what is the name of the creator of The Entombment? | What city is Roncalli High School located in, and what is the name of the creator of The Entombment?","Title: Battle of Osijek
+The Battle of Osijek () was the artillery bombardment of the Croatian city of Osijek by the Yugoslav People's Army (JNA) which took place from August 1991 to June 1992 during the Croatian War of Independence.
+
+Title: The Quarterback (Glee)
+Written by all three of the show's creators -- Ryan Murphy, Brad Falchuk and Ian Brennan -- and directed by Falchuk, it first aired on Fox in the United States on October 10, 2013.
+
+Title: The Entombment (Titian, 1559)
+The Entombment is a 1559 painting by Titian, commissioned by Philip II of Spain. In this painting, Tizian uses the mature style characterized by the use of broad brushwork and brilliant colours. The figure holding Christ body is Nicodemus, the Jewish elder that secretly visited Jesus at night to learn about his teachings. The figure of Nicodemus bears the traits of the artist himself. This could have been inspired by Michelangelo's idea in his unfinished Pietà from 1550, depicting himself as Nicodemus, supporting the body of Christ displayed in the Cathedral in Florence. The stone sarcophagus where Christ body is placed is decorated with depictions of Cain and Abel and the Sacrifice of Isaac - themes that according to the Christian faith predicted the sacrifice of Jesus.
+
+Title: Karen Page
+He appears to die in this act of self - sacrifice, when he is coated in the molten cobalt.
+
+Title: Roncalli High School (Indiana)
+Roncalli High School is a Catholic high school located in Indianapolis, Indiana. It is",E1? E3?,,,TV2
+4hop1__131820_59747_211319_557671,4,Which county shares a border with the county where the most populous city in the state where WEKL operates is located?,Presque Isle County,Richmond County,0.4,0.25,0.0,2,repeated_query,What is the state where WEKL operates? | What is the state where WEKL operates?,"Title: Detroit
+Detroit (/dᵻˈtrɔɪt/) is the most populous city in the U.S. state of Michigan, the fourth-largest city in the Midwest and the largest city on the United States–Canada border. It is the seat of Wayne County, the most populous county in the state.
+
+Title: Canada–United States border
+Eight Canadian provinces and territories (Yukon, British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec, and New Brunswick), and thirteen U.S. states (Alaska, Washington, Idaho, Montana, North Dakota, Minnesota, Michigan, Ohio, Pennsylvania, New York, Vermont, New Hampshire, and Maine) are located along the border.
+
+Title: Tennessee
+Tennessee (i/tɛnᵻˈsiː/) (Cherokee: ᏔᎾᏏ, Tanasi) is a state located in the southeastern United States. The Appalachian Mountains dominate the eastern part of the state, and the Mississippi River forms the state's western border. Memphis is the state's largest city, with a population of 653,450.
+
+Title: Canada–United States border
+Eight Canadian provinces and territories (Yukon, British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec, and New Brunswick), and thirteen U.S. states (Alaska, Washington, Idaho, Montana, North Dakota, Minnesota, Michigan, Ohio, Pennsylvania, New York, Vermont, New Hampshire, and Maine) are located along the border.
+
+Title: WEKL
+WEKL, known on-air as ""102.3 K-Love"", is a Contemporary Christian radio station in the United States, licensed by the Federal Communications Commission (FCC) to Augusta, Georgia, broad",E1? E3? E6?,,,TV2
+3hop1__584774_131926_87157,3,What is the direction of flow of the body of water by the city where Uni-Systems is headquartered?,rises in northern Minnesota and meanders slowly southwards / Minnesota,"The direction of flow of the body of water by the city where Uni-Systems is headquartered is not specified in the given documents. However, since Uni-Systems",0.067,1.0,1.0,4,repeated_query,What is the name of the body of water by the city where Uni-Systems is headquartered? | What is the name of the city where Uni-Systems is headquartered? | What river is Uni-Systems headquartered by in Minneapolis? | What river is Uni-Systems headquartered by in Minneapolis?,"Title: Minneapolis
+Minneapolis lies on both banks of the Mississippi River, just north of the river's confluence with the Minnesota River, and adjoins Saint Paul, the state's capital. The city is abundantly rich in water, with 13 lakes, wetlands, the Mississippi River, creeks and waterfalls; many connected by parkways in the Chain of Lakes and the Grand Rounds National Scenic Byway. It was once the world's flour milling capital and a hub for timber. The city and surrounding region is the primary business center between Chicago and Seattle. As of 2018, Minneapolis was home to 6 Fortune 500 companies, and the Twin Cities were the fifth-largest hub of major corporate headquarters in the United States. As an integral link to the global economy, Minneapolis is categorized as a global city.
+
+Title: Rhine
+The cold water flows near the surface and at first doesn't mix with the warmer, green waters of Upper Lake. Most of the water flows via the Constance hopper into the Rheinrinne (""Rhine Gutter"") and Seerhein. Depending on the water level, this flow of the Rhine water is clearly visible along the entire length of the lake.
+
+Title: Uni-Systems
+Uni-Systems, LLC is a design, construction, and manufacturing firm located in Minneapolis, Minnesota specializing in kinetic architecture, or movable, mechanized structures designed to adapt to individual structures’ needs. The firm has become particularly recognized for its design and installation of retractable roof systems on various sports s",E3? E5? E6?,,,TV2
+2hop__13592_85544,2,How many games do team in the league where Barcelona won titles in 1948 and 1949 play?,38,256,0,0.5,0.0,1,answerable,,"Title: La Liga
+Nine teams have been crowned champions, with Real Madrid winning the title a record 33 times and Barcelona 24 times. After Athletic Bilbao claimed several titles in the league's early years, Real Madrid dominated the championship from the 1950s through to the 1980s, when Athletic and neighbours Real Sociedad each won the league twice. From the 1990s onwards, Barcelona (14 titles) and Real Madrid (9 titles) were both prominent, though La Liga also saw other champions, including Atlético Madrid, Valencia, and Deportivo de La Coruña.
+
+Title: List of UEFA club competition winners
+Spanish teams hold the record for the most wins in each of the three main UEFA club competitions: Real Madrid, with thirteen European Cup / UEFA Champions League titles; Sevilla, with five UEFA Cup / UEFA Europa League titles; and Barcelona, with four Cup Winners' Cup titles.
+
+Title: FC Barcelona
+Barcelona won the treble in the 2014–2015 season, winning La Liga, Copa del Rey and UEFA Champions League titles, and became the first European team to have won the treble twice.
+
+Title: FC Barcelona
+Back-to-back La Liga titles in 1948 and 1949 and the signing of László Kubala in June 1950, who would later go on to score 196 goals in 256 matches, drew larger crowds to the games.
+
+Title: La Liga
+Nine teams have been crowned champions, with Real Madrid winning the title a record 33 times and Barcelona 25 times. After Athletic Bilbao claimed several titles in the league's early years, Real Madrid dom",E1? E2?,,,TV2
+2hop__444265_82341,2,In what part of Florida is Tom Denney's birthplace located?,in Northern Florida / Northern Florida,"Ocala, Florida",0.5,0.5,0.0,1,answerable,,"Title: Tamiami, Florida
+Tamiami is a census-designated place (CDP) in Miami-Dade County, Florida, United States.
+
+Title: Tom Denney
+Tom Denney (born November 23, 1982) is an American musician from Ocala, Florida. Denney is a founding member and the ex-lead guitarist of A Day to Remember. He has since parted ways with the band and now produces at his own recording studio.
+
+Title: Tom Hammonds
+He was born in Fort Walton Beach, Florida, and attended Crestview High School in Crestview, Florida.",E1? E2? E6?,,,TV2
+2hop__2682_577502,2,Who is the spouse of the famous governor signing legislation in honor of Donda West's death?,Maria Shriver,Arnold Schwarzenegger,0,1.0,1.0,3,repeated_query,"What is the name of the current governor of Alabama, and is there any information about their spouse? | What is the name of the current governor of Alabama? | What is the name of the current governor of Alabama?","Title: Olivia Mariamne Devenish
+Olivia Mariamne Devenish (16 February 1771 – 26 November 1814), was the spouse of Thomas Stamford Raffles, vice governor of Java (1811–1816), from 1805 to 1814.
+
+Title: List of governors of Alabama
+Governor of Alabama Seal of the Governor Standard of the Governor Incumbent Kay Ivey since April 10, 2017 Style Governor (informal) The Honorable (formal) Status Head of State Head of Government Residence Alabama Governor's Mansion Term length Four years, renewable once Precursor Governor of Alabama Territory Inaugural holder William Wyatt Bibb Formation December 14, 1819 (198 years ago) (1819 - 12 - 14) Deputy Lieutenant Governor of Alabama Salary $119,950 (2013) Website http://www.governor.state.al.us
+
+Title: Kanye West
+The funeral and burial for Donda West was held in Oklahoma City on November 20, 2007.
+
+Title: Lieutenant Governor of Texas
+Lieutenant Governor and President of the Senate of Texas Seal of the Lieutenant Governor Incumbent Dan Patrick since January 20, 2015 Style The Honorable Term length Four years, no term limits Inaugural holder Albert Clinton Horton 1846 Formation Texas Constitution Website Office of the Lieutenant Governor
+
+Title: Kanye West
+On January 5, 2012, West announced his establishment of the creative content company DONDA, named after his late mother Donda West.
+
+Title: Kanye West
+California governor Arnold Schwarzenegger signed the ""Donda West Law"", legislation which makes it mandatory for patients to provide medical c",E3? E5?,,,TV2
+3hop1__92788_648104_13493,3,What series of wins did the sports team that the all time highest goal scorer in spain national team was a member or achieve in 2009?,continental treble,"The continental treble consisting of La Liga, Copa del Rey, and the UEFA Champions League, and also the sextuple in also winning the Spanish Super Cup,",0.167,0.6666666666666666,1.0,1,answerable,,"Title: Spain national football team records and statistics
+# Player Career Goals Caps Average David Villa 2005 -- 59 98 0.608 Raúl 1996 -- 2006 44 102 0.431 Fernando Torres 2003 -- 2014 38 110 0.345 David Silva 2006 -- 35 117 0.299 5 Fernando Hierro 1989 -- 2002 29 89 0.326 6 Fernando Morientes 1998 -- 2007 27 47 0.574 7 Emilio Butragueño 1984 -- 1992 26 69 0.377 8 Alfredo Di Stéfano 1957 -- 1961 23 31 0.742 9 Julio Salinas 1986 -- 1996 22 56 0.411 10 Míchel 1985 -- 1992 21 66 0.318
+
+Title: List of La Liga top scorers
+La Liga's all - time top goalscorer is Barcelona's Lionel Messi, who also holds the record for most goals scored in a season with 50 goals in 2011 - 12.
+
+Title: Chan Siu Ki
+He is the all-time top scorer for the Hong Kong national football team with 37 goals.
+
+Title: 2010 FIFA World Cup
+In the final, Spain, the European champions, defeated the Netherlands (third - time losing finalists) 1 -- 0 after extra time, with Andrés Iniesta's goal in the 116th minute giving Spain their first world title.
+
+Title: Naomi van As
+In 2008 Naomi van As became an Olympic Gold medal winner with her national team at the 2008 Summer Olympics in Beijing, scoring the first goal in their 2-0 win over China.
+
+Title: FC Barcelona
+In 2009, Barcelona became the first Spanish club to win the continental treble consisting of La Liga, Copa del Rey, and the UEFA Champions League, and also became the first football club to win six out of six competitions in a single year, completing the sextuple",E1? E2? E6?,,,TV2
+4hop1__767417_624859_355213_203322,4,What county shares a border with the county where the performer of Change of Heart was born?,Cabarrus County,Cuyahoga County,0.5,0.5,0.0,2,repeated_query,"What is the birthplace of Eric Carmen, the performer of Change of Heart? | What is the birthplace of Eric Carmen, the performer of Change of Heart?","Title: Kornsjø
+Previously change of crew was performed at Kornsjø Station, but this has since been closed.
+
+Title: Geography of the United States
+The United States shares land borders with Canada (to the north) and Mexico (to the south), and a territorial water border with Russia in the northwest, and two territorial water borders in the southeast between Florida and Cuba, and Florida and the Bahamas.
+
+Title: Birth certificate
+In the U.S., the issuance of birth certificates is a function of the Vital Records Office of the states, capital district, territories and former territories.
+
+Title: Territorial evolution of the United States
+Regarding internal borders, while territories could shift wildly in size, once established a state has commonly remained within its borders, barring small changes due to river shifts.
+
+Title: Oak Lawn, Illinois
+It shares borders with the city in two areas, but is surrounded mostly by other suburbs.
+
+Title: Change of Heart (Eric Carmen album)
+Change of Heart is a 1978 album by Eric Carmen. It was his third solo LP, and reached #137 on the ""Billboard"" album chart.
+
+Title: The Definitive Collection (Eric Carmen album)
+The Definitive Collection is a 1997 greatest hits compilation album of all the singles released by Cleveland, Ohio singer-songwriter Eric Carmen. It features five hits by the Raspberries, a power pop group which he led in the early 1970s. It also contains his versions of two major hits which he wrote for Shaun Cassidy, two popular songs",E1? E3? E6?,,,TV2
+3hop2__30152_107291_20999,3,"How were the people that the Somali Muslim Ajuran Empire made coins to proclaim independence from, expelled from the country where Mohinga is eaten?",The dynasty regrouped and defeated the Portuguese,"The Portuguese were expelled from the country where Mohinga is eaten by the Somali Muslim Ajuran Empire, but the country where Mohinga is eaten is not",0.074,0.6666666666666666,0.0,3,repeated_query,"What countries were the Somali people artificially and arbitrarily partitioned into, and which one is known for eating Mohinga? | What countries were the Somali people artificially and arbitrarily partitioned into, and which of these countries is the primary location where Mohinga is eaten? | What countries were the Somali people artificially and arbitrarily partitioned into, and which of these countries is the primary location where Mohinga is eaten?","Title: Somalis
+Somalis (Somali: Soomaali, Arabic: صومال‎) are an ethnic group inhabiting the Horn of Africa (Somali Peninsula). They are predominantly Sunni Muslim. Ethnic Somalis number around 16-20 million and are principally concentrated in Somalia (around 12.3 million), Ethiopia (4.6 million), Kenya (2.4 million), and Djibouti (464,600), with many also residing in parts of the Middle East, North America and Europe.
+
+Title: Somalis
+With the migration of fleeing Muslim families from the Islamic world to Somalia in the early centuries of Islam and the peaceful conversion of the Somali population by Somali Muslim scholars in the following centuries, the ancient city-states eventually transformed into Islamic Mogadishu, Berbera, Zeila, Barawa and Merca, which were part of the Berberi civilization.
+
+Title: Ottoman Empire
+The Somali Muslim Ajuran Empire, allied with the Ottomans, defied the Portuguese economic monopoly in the Indian Ocean by employing a new coinage which followed the Ottoman pattern, thus proclaiming an attitude of economic independence in regard to the Portuguese.
+
+Title: Mohinga
+Mohinga (, ) is a rice noodle and fish soup from Myanmar and is an essential part of Burmese cuisine. It is considered by many to be the national dish of Myanmar. It is readily available in most parts of the country. In major cities, street hawkers and roadside stalls sell dozens of dishes of mohinga to the locals and passers-by. Usually eaten for breakfast, today the dish is being con",E1? E3? E6?,,,TV2
+4hop1__638706_378185_282674_759393,4,What is the capital of the county that shares a border with the county where the band Tenement was formed?,Green Bay,Pécs,0,1.0,1.0,2,answerable,"What county is Appleton, Wisconsin located in?","Title: Pulaski High School
+Pulaski High School is a public high school in Pulaski, Wisconsin, in Brown County, Wisconsin (school district also serves parts of Shawano, Outagamie and Oconto counties), that serves students in grades 9 through 12.
+
+Title: Jerome Quinn
+Born in Green Bay, Wisconsin, Quinn was a realtor and served on the Green Bay Common Council, the Brown County, Wisconsin Board of Supervisors, the local Board of Education, and the Wisconsin State Assembly from 1955 until 1973.
+
+Title: Baranya County
+The county lies in southern Hungary, on the border with Croatia. The capital of Baranya county is Pécs.
+
+Title: John C. Petersen
+Petersen (November 2, 1842 – July 10, 1887) was an American butcher and farmer from Appleton, Wisconsin who served as a member of the Wisconsin State Assembly from Outagamie County.
+
+Title: Tenement (band)
+Tenement is a three piece rock band from Appleton, Wisconsin formed in 2006. They are often associated with the American hardcore punk scene. Their recorded output has been described as everything from ""noise pop"" to ""fuzz punk"", while in a live setting they are often known for experimentation, improvisation, and high-energy performance. The visual art of singer/guitarist Amos Pitsch is associated with most of their records, as well as several records by other notable punk and hardcore bands. In 2016, they were included in ""Rolling Stone's"" ""10 Great Modern Punk Bands"".",E5?,,,TV2
+2hop__424294_19033,2,Where did the author of A Lion's Tale: Around the World in Spandex win in 2008?,Great American Bash / The Great American Bash,UK,0,0.5,0.0,3,repeated_query,What is the name of the author of A Lion's Tale: Around the World in Spandex? | What is the author of A Lion's Tale: Around the World in Spandex? | What is the author of A Lion's Tale: Around the World in Spandex?,"Title: The Handmaid's Tale
+The Handmaid's Tale is a 1985 dystopian novel by Canadian author Margaret Atwood.
+
+Title: The Market: A Tale of Trade
+The Market: A Tale of Trade () is a 2008 international co-production drama film, written and directed by Ben Hopkins, starring Tayanç Ayaydın as a small-time blackmarket trader in a provincial town in Eastern Turkey tasked with procuring some valuable medicine.
+
+Title: A Lion Among Men
+A Lion Among Men is the third novel in Gregory Maguire's ""The Wicked Years"" and was released in the UK on October 2, 2008, October 8 in the US, and on October 14, 2008 in the rest of Europe.
+
+Title: Lair of the Lion
+Lair of the Lion is a paranormal/romance written by American author Christine Feehan.
+
+Title: A Lion's Tale
+A Lion's Tale: Around the World in Spandex is an autobiography of professional wrestler, Chris Jericho. It details his life from his early years, to his début for World Wrestling Entertainment (WWE), on August 9, 1999. The book is followed by a sequel, """", which was released in 2011. A second sequel, ""Best in the World (At What I Have No Idea)"", was released in 2014.",E1? E3?,,,TV2
+4hop3__668721_132409_146285_35031,4,"In the top five largest urban areas in the state where the performer of The Paramour Sessions was from, where does the place of death for Alexander Golitzen rank?",third-largest,4,0,1.0,1.0,3,repeated_query,What is the state where the performer of The Paramour Sessions was from? | What are the top five largest urban areas in the state where the performer of The Paramour Sessions was from? | What are the top five largest urban areas in the state where the performer of The Paramour Sessions was from?,"Title: ...To Be Loved
+""...To Be Loved"" is the first single from the band Papa Roach's fourth album, ""The Paramour Sessions"", and eighth released single in total. The song hit American radio stations on August 7, 2006. The song was played in full on Kerrang!
+
+Title: Alexander Golitzen
+Prince Alexander Golitzen (Golitsyn), (Moscow, February 28, 1908San Diego, July 26, 2005) was a Russian-born American production designer who oversaw art direction on more than 300 movies.
+
+Title: Oklahoma City
+Oklahoma City is the principal city of the eight-county Oklahoma City Metropolitan Statistical Area in Central Oklahoma and is the state's largest urbanized area. Based on population rank, the metropolitan area was the 42nd largest in the nation as of 2012.
+
+Title: You Were on My Mind
+It was originally performed by Fricker and her then husband - to - be Ian Tyson as the duo Ian & Sylvia and they recorded it for their 1964 album, Northern Journey. Witmark & Sons of New York City in 1965.
+
+Title: San Diego
+The urban area of San Diego extends beyond the administrative city limits and had a total population of 2,956,746, making it the third-largest urban area in the state, after that of the Los Angeles metropolitan area and San Francisco metropolitan area.
+
+Title: Papa Roach
+Papa Roach is an American rock band from Vacaville, California, formed in 1993. The original lineup consisted of lead vocalist Jacoby Shaddix, guitarist Jerry Horton, drummer Dave Buckner, bassist Will James, and trombonis",E3? E5?,,,TV2
+2hop__729651_631003,2,Who is Frances Freeling Broderip's sibling?,Tom Hood / Thomas Hood,"Her father's friend, Sir Francis Freeling",0,1.0,1.0,2,repeated_query,What are the siblings of Thomas Hood? | What are the siblings of Thomas Hood?,"Title: Heather O'Rourke
+Spielberg cast her as Carol Anne Freeling in the horror film Poltergeist (1982), where she had the movie's most recognizable line: ``They're here! ''She reprised the role in the second and third installments.
+
+Title: Andy Barclay
+Barclay (deceased father) Michael Norris (stepfather) Kyle (foster sister) Phil Simpson (deceased foster father) Joanne Simpson (deceased foster mother) Nationality American
+
+Title: Frances Freeling Broderip
+Broderip, second daughter of Thomas Hood, the poet, who died in 1845, by his wife, Jane Reynolds, who died in 1846, was born at Winchmore Hill, Middlesex, in 1830. She was named after her father's friend, Sir Francis Freeling, the secretary to the general post office.
+
+Title: Loekman Hakim
+Loekman is the third child of five siblings.
+
+Title: Esther Cleveland
+Esther Cleveland (September 9, 1893 – June 25, 1980) was the second child of Grover Cleveland, 22nd and 24th President of the United States, and his wife Frances Folsom Cleveland.
+
+Title: Tom Hood
+Tom Hood (19 January 1835 – 20 November 1874), was an English humorist and playwright, and son of the poet and author Thomas Hood. A prolific author, in 1865 he was appointed editor of the magazine ""Fun"". He founded ""Tom Hood's Comic Annual"" in 1867.
+
+Title: Liliana Mumy
+She currently voices Beth Tezuka, in the animated web series Bravest Warriors and Leni Loud in the Nickelodeon TV series The Loud House, and has been joined by her father on some episodes of both shows.
+
+Titl",E3? E5?,,,TV2
+3hop2__89854_92991_76291,3,When did the majority party in the House of Representatives gain control of the body which determines rules of the US House and US Senate?,January 2015,1929,0,1.0,1.0,2,repeated_query,What is the body that determines the rules of the US House and US Senate? | What is the body that determines the rules of the US House and US Senate?,"Title: United States House of Representatives
+Congress sets members' salaries; however, the Twenty - seventh Amendment to the United States Constitution prohibits a change in salary (but not COLA) from taking effect until after the next election of the whole House.
+
+Title: 44th United States Congress
+The Forty-fourth United States Congress was a meeting of the legislative branch of the United States federal government, consisting of the United States Senate and the United States House of Representatives.
+
+Title: Party leaders of the United States Senate
+The Constitution also calls for a President pro tempore to serve as the leader of the body when the President of the Senate (the Vice President) is absent. For these reasons, it is the Majority Leader who, in practice, manages the Senate. This is in contrast to the House of Representatives where the elected Speaker of the House has a great deal of discretionary power and generally presides over votes on bills.
+
+Title: 2014 United States Senate elections
+The Republicans regained the majority of the Senate in the 114th Congress, which started in January 2015; the Republicans had not controlled the Senate since January 2007.
+
+Title: Party leaders of the United States House of Representatives
+If the Minority Leader's party takes control of the House, and the party officers are all re-elected to their seats, the Minority Leader is usually the party's top choice for Speaker for the next Congress, while the Minority Whip is typically",E3? E5?,,,TV2
+4hop1__571599_49925_13759_736921,4,Where is the district that the person who wanted to reform and address Medardo Joseph Mazombwe's religion preached a sermon on Marian devotion before his death located?,Saxony-Anhalt,Wittenberg,0,0.75,0.0,1,answerable,,"Title: Mary, mother of Jesus
+His final thoughts on Marian devotion and veneration are preserved in a sermon preached at Wittenberg only a month before his death:
+
+Title: Medardo Joseph Mazombwe
+Medardo Joseph Mazombwe (24 September 1931 – 29 August 2013) was a Cardinal of the Catholic Church. He was the former Archbishop of the Roman Catholic Archdiocese of Lusaka (1996–2006) and Bishop of the Roman Catholic Diocese of Chipata (1970–1996).
+
+Title: Marian reforms
+The Marian reforms of 107 BC were a group of military reforms initiated by Gaius Marius, a statesman and general of the Roman Republic.
+
+Title: Radulphe
+Radulphe (also spelled Radulph, Rodolphe, etc.) was a French monk who, without permission from his superiors, left his monastery in France and travelled to the Rhine Valley during the Second Crusade (1147–49) where he preached ""that the Jews should be slain as the enemies of the Christian religion.""
+
+Title: Reformation
+Although there had been significant earlier attempts to reform the Catholic Church before Luther -- such as those of Jan Hus, Peter Waldo, and John Wycliffe -- Martin Luther is widely acknowledged to have started the Reformation with the Ninety - five Theses.
+
+Title: Pope Paul VI
+Paul VI was a Marian devotee, speaking repeatedly to Marian congresses and mariological meetings, visiting Marian shrines and issuing three Marian encyclicals.",E1? E2?,,,TV2
+2hop__62369_84616,2,"What did the singer of ""Moon River"" in the movie Breakfast at Tiffany win a Tony for?",for Best Performance by a Leading Actress in a Play in Ondine / leading role / star / leading actress / lead,"There is no information about the singer of ""Moon River"" winning a Tony award in the given documents",0.08,0.5,0.0,2,repeated_query,What is the name of the singer who performed 'Moon River' in the movie Breakfast at Tiffany's? | What is the name of the singer who performed 'Moon River' in the movie Breakfast at Tiffany's?,"Title: Breakfast at Tiffany's (song)
+``Breakfast at Tiffany's ''Single by Deep Blue Something from the album 11th Song and Home Released July 4, 1995 Format CD single, music cassette Recorded Genre Alternative rock, pop rock, jangle pop Length 4: 16 Label Interscope Songwriter (s) Todd Pipes Producer (s) David Castell Deep Blue Something singles chronology`` Breakfast at Tiffany's'' (1995) ``Halo ''(1996)`` Breakfast at Tiffany's'' (1995) ``Halo ''(1996)
+
+Title: Moon River
+``Moon River ''is a song composed by Henry Mancini with lyrics by Johnny Mercer. It was originally performed by Audrey Hepburn in the 1961 movie Breakfast at Tiffany's, winning an Academy Award for Best Original Song. The song also won the 1962 Grammy Awards for Record of the Year and Song of the Year.
+
+Title: Breakfast at Tiffany's (film)
+Breakfast at Tiffany's is a 1961 American romantic comedy film directed by Blake Edwards and written by George Axelrod, loosely based on Truman Capote's 1958 novella of the same name. Starring Audrey Hepburn and George Peppard, and featuring Patricia Neal, Buddy Ebsen, Martin Balsam, and Mickey Rooney, the film was initially released on October 5, 1961 by Paramount Pictures.",E1? E3? E6?,,,TV2
+3hop1__415141_42197_18397,3,"Where did the leader who argued that the country of citizenship of Vladimir Ageev had become an imperialist power, declare that he would intervene in the Korean conflict?",the Politburo / Politburo,Taiwan,0,1.0,1.0,2,repeated_query,Who is the leader that argued that the country of citizenship of Vladimir Ageev had become an imperialist power? | Who is the leader that argued that the country of citizenship of Vladimir Ageev had become an imperialist power?,"Title: Imperialism
+However, after Lenin's death, Joseph Stalin established 'socialism in one country' for the Soviet Union, creating the model for subsequent inward looking Stalinist states and purging the early Internationalist elements. With the beginning of the new era, the after Stalin period called the ""thaw"", in the late 1950s, the new political leader Nikita Khrushchev put even more pressure on the Soviet-American relations starting a new wave of anti-imperialist propaganda. In his speech on the UN conference in 1960, he announced the continuation of the war on imperialism, stating that soon the people of different countries will come together and overthrow their imperialist leaders. Although the Soviet Union declared itself anti-imperialist, critics argue that it exhibited tendencies common to historic empires. It has also been argued that the USSR practiced colonialism as did other imperial powers and was carrying on the old Russian tradition of expansion and control. Mao Zedong once argued that the Soviet Union had itself become an imperialist power while maintaining a socialist façade. Non Russian Marxists within the Russian Federation and later the USSR, like Sultan Galiev and Vasyl Shakhrai, considered the Soviet Regime a renewed version of the Russian imperialism and colonialism.
+
+Title: Korean War
+A major consideration was the possible Soviet reaction in the event that the US intervened. The Truman administration was fretful that a war in Korea was a diversiona",E3? E5?,,,TV2
+3hop1__506062_792411_51423,3,What is the name of the castle in the place of birth of the performer of When I Was a Boy?,Casa Loma,Stauffenberg,0,0.6666666666666666,0.0,3,repeated_query,Where was Jane Siberry born? | What is the birthplace of Jane Siberry? | What is the birthplace of Jane Siberry?,"Title: Katzenstein Castle
+It is located in a borough that shares its name with the castle in the Dischingen municipality of the Heidenheim district of Baden-Württemberg. The castle is open to visitors and contains several dining rooms as well as hotel rooms.
+
+Title: Claus von Stauffenberg
+He was born in the Stauffenberg castle of Jettingen between Ulm and Augsburg, in the eastern part of Swabia, at that time in the Kingdom of Bavaria, part of the German Empire.
+
+Title: Giovanni Cifolelli
+Giovanni Cifolelli was an Italian mandolin virtuoso and dramatic composer whose date and place of birth are unknown.
+
+Title: Mary's Boy Child
+It is widely performed as a Christmas carol.
+
+Title: Jesse Bennett
+Jesse Bennett (July 10, 1769 -- July 13, 1842) was the first American physician to perform a successful Caesarean section, which he performed on his own wife at the birth of their only child on January 14, 1794.
+
+Title: When I Was a Boy
+When I Was a Boy is a 1993 album by Jane Siberry. Internationally, it is her most famous album. In Siberry's native Canada, however, the album was commercially successful but not as big a hit as her 1985 album ""The Speckless Sky"".
+
+Title: Gavin Bradley
+Gavin Bradley is an award-winning Canadian singer-songwriter and producer based in Toronto who has worked with artists like Nelly Furtado, Tori Amos and Jane Siberry.
+
+Title: The Punisher (2004 film)
+The Punisher is a 2004 American action film based on the Marvel Comics character of the same name, starring ",E1? E3?,,,TV2
+3hop2__304722_796034_63959,3,When was the last time the sports team employing Winston Foster beat the 1894-95 FA Cup winner?,1 December 2010,There is no information about the 1894-95 FA Cup winner beating the team employing Winston Foster,0,1.0,1.0,4,repeated_query,"What year did the sports team employing Winston Foster win the FA Cup? | What year did Winston Foster play for Birmingham City, and which team did he play for after leaving Birmingham City? | What FA Cup winner from the 1894-95 season did the sports team employing Winston Foster beat? | What FA Cup winner from the 1894-95 season did the sports team employing Winston Foster beat?","Title: Winston Foster
+Born in South Yardley, Birmingham, Foster joined Birmingham City as a junior, making his first team debut at the age of 19 as a full back. For the next three seasons he played occasionally for the first team either at full back or as Trevor Smith's deputy at centre-half, most notably in the first leg of the 1961 Inter-Cities Fairs Cup Final against A.S. Roma. When Smith sustained the injury that resulted in him leaving the club, Foster took over at centre half and kept his place for another couple of seasons. He was used less frequently in his last two years at the club, and spent three months on loan at Crewe Alexandra before making a permanent move to Plymouth Argyle where he ended his Football League career. He went on to play for Chelmsford City and Bromsgrove Rovers, and spent one season as Bromsgrove's assistant manager.
+
+Title: Manchester City F.C.
+The club's most successful period was in the late 1960s and early 1970s, when they won the League Championship, FA Cup, League Cup and European Cup Winners' Cup under the management team of Joe Mercer and Malcolm Allison. After losing the 1981 FA Cup Final, the club went through a period of decline, culminating in relegation to the third tier of English football for the only time in their history in 1998.
+
+Title: FA Cup
+The final has never been contested by two teams from outside the top division and there have only been eight winners who weren't in the top flight: Notts County (1894); Tottenham Hotspur",E3? E5?,,,TV2
+3hop2__93066_88342_47738,3,When did the team that won the AL East in 2017 last play in the series of games that the MLB MVP award is given after?,the 2009 season,2012,0,0.3333333333333333,0.0,1,answerable,,"Title: Major League Baseball All-Star Game Most Valuable Player Award
+Mike Trout of the Los Angeles Angels of Anaheim became the first player ever to win the MVP award in back - to - back years in the 86 - year history of the MLB All - Star Game when he accomplished the feat in both 2014 and 2015. Alex Bregman of the Houston Astros is the most recent MLB All - Star Game MVP, winning the award in 2018. Only six players have won the MVP award in the only All - Star Game in which they appeared; LaMarr Hoyt, Bo Jackson, J.D.
+
+Title: 2017 American League Championship Series
+Their last ALCS appearance came in the 2012 American League Championship Series where they got swept by the Detroit Tigers. This is the sixth straight year in which an AL East team has made it to the ALCS.
+
+Title: Hart Memorial Trophy
+Barry Bonds is second, having won the MVP award seven times in the MLB.
+
+Title: 2017 World Series
+The 2017 World Series was the championship series of Major League Baseball's (MLB) 2017 season.
+
+Title: Miguel Cabrera
+Since his debut in 2003 he has been a two-time American League (AL) Most Valuable Player (MVP) award winner, a four-time AL batting champion, and an 11-time MLB All-Star.
+
+Title: World Series Most Valuable Player Award
+Willie Mays World Series MVP Award George Springer, 2017 World Series MVP Given for Annual Most Valuable Player of the World Series Country United States Presented by Major League Baseball History First award 1955 Most recent George Springer, 2017 Houst",E1? E2?,,,TV2
+3hop1__532517_214799_259594,3,What country has the border troops of the country of the literature of the country of Karl Maron citizenship?,GDR / German Democratic Republic / East Germany,Spain,0,0.6666666666666666,1.0,3,repeated_query,What country is the literature of Karl Maron from? | What country is the literature of Karl Maron referring to? | What country is the literature of Karl Maron referring to?,"Title: Karl Maron
+Karl Maron (27 April 1903 – 2 February 1975) was a German politician, who served as the interior minister of East Germany. He also assumed different posts in East Germany's government.
+
+Title: Literature of East Germany
+East German literature is the literature produced in East Germany from the time of the Soviet occupation in 1945 until the end of the communist government in 1990. As a result, the literature of the German Democratic Republic (East Germany) was for decades dismissed as nothing more than ""Boy meet Tractor literature"", but its study is now considered a legitimate field. Because of its language, the literature is more accessible to western scholars and is considered to be one of the most reliable, if not the most reliable, sources about East Germany.
+
+Title: Spain
+The African enclaves of Ceuta, Melilla, and Peñón de Vélez de la Gomera make Spain the only European country to have a physical border with an African country (Morocco).
+
+Title: Liechtenstein
+It is also the smallest country to border two countries.Economically, Liechtenstein has one of the highest gross domestic products per person in the world when adjusted for purchasing power parity.
+
+Title: North Korea
+To the north and northwest, the country is bordered by China and by Russia along the Amnok (known as the Yalu in Chinese) and Tumen rivers and to the south it is bordered by South Korea, with the heavily fortified Korean Demilitarized Zone (DMZ) separating the two.",E1? E3?,,,TV2
+2hop__38030_23241,2,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion dominant in the countries surrounding Armenia?",48.8 percent,49.3 percent,0.5,0.5,1.0,1,answerable,,"Title: Nigeria
+Nigeria is divided roughly in half between Christians, who live mostly in the southern part of the country, and Muslims in the northern part. A minority of the population practise religions indigenous to Nigeria, such as those native to Igbo and Yoruba peoples.
+
+Title: Armenians
+Today, with a population of 3.5 million, they not only constitute an overwhelming majority in Armenia, but also in the disputed region of Nagorno-Karabakh.
+
+Title: Nigeria
+According to a 2001 report from The World Factbook by CIA, about 50% of Nigeria's population is Muslim, 40% are Christians and 10% adhere to local religions. But in some recent report, the Christian population is now sightly larger than the Muslim population. An 18 December 2012 report on religion and public life by the Pew Research Center stated that in 2010, 49.3 percent of Nigeria's population was Christian, 48.8 percent was Muslim, and 1.9 percent were followers of indigenous and other religions, or unaffiliated. Additionally, the 2010s census of Association of Religion Data Archives has reported that 46.5 percent of the total population is Christian, slightly bigger than the Muslim population of 45.5 percent, and that 7.7 percent are members of other religious groups.
+
+Title: Myanmar
+According to Pew Research, 7% of the population identifies as Christian; 4% as Muslim; 1% follows traditional animistic beliefs; and 2% follow other religions, including Mahayana Buddhism, Hinduism, and East Asian religions.
+
+Title: ",E1? E2? E6?,,,TV2
+2hop__24697_578772,2,The name of the Chinese capitol Kanmu modeled his government after is an instance of what?,Chinese surname / surname,The Tang-style administrative system,0,0.5,0.0,1,answerable,,"Title: Heian period
+The Heian period was preceded by the Nara period and began in 794 A.D after the movement of the capital of Japan to Heian-kyō (present day Kyōto京都), by the 50th emperor, Emperor Kanmu. Kanmu first tried to move the capital to Nagaoka-kyō, but a series of disasters befell the city, prompting the emperor to relocate the capital a second time, to Heian.
+
+Title: Yuan dynasty
+Kublai's government after 1262 was a compromise between preserving Mongol interests in China and satisfying the demands of his Chinese subjects.
+
+Title: Alfred North Whitehead
+Another model is the FEELS model developed by Xie Bangxiu and deployed successfully in China.
+
+Title: Heian period
+When Emperor Kammu moved the capital to Heian-kyō (Kyōto), which remained the imperial capital for the next 1,000 years, he did so not only to strengthen imperial authority but also to improve his seat of government geopolitically. Kammu endeavoured to improve the Tang-style administrative system which was in use. Indeed, Kammu's avoidance of drastic reform decreased the intensity of political struggles, and he became recognized as one of Japan's most forceful emperors.
+
+Title: Edo period
+Whereas soldiers and clergy were at the bottom of the hierarchy in the Chinese model, in Japan, some members of these classes constituted the ruling elite.
+
+Title: Modern history
+The Mancus adopted the Confucian norms of traditional Chinese government in their rule of China proper.",E1? E2?,,,TV2
+4hop2__161602_474028_88460_63559,4,When was Burma's name changed to the country between the country that hosted the tournament and the country where A Don is from?,1235,1235 CE,0.667,0.75,1.0,1,answerable,,"Title: Cricket World Cup
+From the 1987 tournament onwards, hosting has been shared between countries under an unofficial rotation system, with fourteen ICC members having hosted at least one match in the tournament.
+
+Title: Names of Myanmar
+Ma Thanegi records that the first use of the name 'Mranma' for the country is to be found on a 3 feet (91 cm) high stone inscription dated 597 ME (Traditional Burmese calendar) or 1235 CE.
+
+Title: Geography of Myanmar
+Myanmar (also known as Burma) is the northwestern-most country of mainland Southeast Asia, bordering China, India, Bangladesh, Thailand and Laos.
+
+Title: Myanmar
+In English, the country is popularly known as either ""Burma"" or ""Myanmar"" i/ˈmjɑːnˌmɑːr/. Myanmar is considered to be the literary form of the name of the group, while Burma is derived from ""Bamar"", the colloquial form of the group's name. The name Burma has been in use in English since the 18th century.
+
+Title: A Don
+A Don is a village in south-eastern Laos near the border with Vietnam. It is located in Kaleum District in Sekong Province.",E1? E2? E6?,,,TV2
+4hop1__158877_53706_795904_580996,4,What shares a border with the city where the person who went to the state where Baskin-Robbins was founded during the gold rush works?,Rio Linda,"California shares a border with the state where Baskin-Robbins was founded during the gold rush, which is Nevada",0,0.25,0.0,3,repeated_query,In which state was the gold rush that Baskin-Robbins was founded during? | In which state was Baskin-Robbins founded during the gold rush? | In which state was Baskin-Robbins founded during the gold rush?,"Title: Baskin-Robbins Australia
+Baskin-Robbins Australia is a wholly owned and operated subsidiary of Dunkin' Brands, the parent company of Baskin-Robbins and Dunkin' Donuts. Baskin-Robbins is the global chain of ice cream parlors founded by Burt Baskin and Irv Robbins in 1945. There are now more than 6,700 Baskin-Robbins restaurants around the world.
+
+Title: Baskin-Robbins
+Baskin-Robbins is an American chain of ice cream and cake specialty shop restaurants. Based in Canton, Massachusetts, it was founded in 1945 by Burt Baskin and Irv Robbins in Glendale, California. It claims to be the world's largest chain of ice cream specialty stores, with 7,500 locations, including nearly 2,500 shops in the United States and over 5,000 in other countries as of December 28, 2013. Baskin-Robbins sells ice cream in nearly 50 countries.",E1? E3?,,,TV2
+2hop__816977_6455,2,The developer of Mozilla Sunbird created which browser?,Firefox / Firefox web browser / Mozilla Firefox,Mozilla Foundation,0.5,1.0,1.0,1,answerable,,"Title: Mozilla Messaging
+Its main focus was developing Mozilla Thunderbird, the e-mail client developed by the Mozilla Foundation.
+
+Title: Instantbird
+Instantbird is a cross-platform instant messaging client based on Mozilla's XULRunner and the open-source library ""libpurple"" used in Pidgin.
+
+Title: Web browser
+In 1998, Netscape launched what was to become the Mozilla Foundation in an attempt to produce a competitive browser using the open source software model.
+
+Title: Mozilla Sunbird
+Mozilla Sunbird is a discontinued free and open-source, cross-platform calendar application that was developed by the Mozilla Foundation, Sun Microsystems and many volunteers. Mozilla Sunbird was described as ""... a cross platform standalone calendar application based on Mozilla's XUL user interface language."" Announced in July 2003, Sunbird was a standalone version of the Mozilla Calendar Project.
+
+Title: Mozilla Corporation
+The Mozilla Corporation (stylized as moz://a) is a wholly owned subsidiary of the Mozilla Foundation that coordinates and integrates the development of Internet-related applications such as the Firefox web browser, SeaMonkey Internet suite, and the Mozilla Thunderbird email client by a global community of open-source developers, some of whom are employed by the corporation itself.
+
+Title: Yandex Browser
+Yandex Browser (Яндекс.Браузер in Russian) is a freeware web browser developed by the Russian web search corporation Yandex that uses the Blink web browser engine and is ba",E6?,,,TV2
+2hop__826864_17335,2,When did the owner of Bucephalus die?,323 BC,326 BC,0.5,0.5,0.0,1,answerable,,"Title: Dice
+Opposite sides of a modern die traditionally add up to seven, implying that the 1, 2 and 3 faces share a vertex.
+
+Title: Alexandria Bucephalous
+Alexandria Bucephalous (also variously known as Alexandria Bucephalus, Alexandria Bucephala, Bucephala, or Bucephalia), was a city founded by Alexander the Great in memory of his beloved horse Bucephalus. Founded in May 326 BC, the town was located on the Hydaspes (Jhelum River), east of the Indus River. Bucephalus had died after the Battle of the Hydaspes in 326 BC. The garrison was settled with Greek and Iranian veterans and Pauravas locals. It had large dockyards, suggesting it was intended as a center of commerce.
+
+Title: BTR-4
+The BTR-4 ""Bucephalus"" (BTR; / Bronetransporter, literally Armoured Transporter) is an amphibious 8x8 wheeled armoured personnel carrier (APC) designed in Ukraine by the Kharkiv Morozov Machine Building Design Bureau (SOE KMDB) as a private venture.",E1? E2? E6?,,,TV2
+3hop1__652852_2053_5289,3,"What UK label was purchased by the company that, along with the distributor of The Cube, and ABC, is the other major New York-based broadcaster?",Oriole Records. / Oriole Records,Epic,0,1.0,0.0,1,answerable,,"Title: Sony Music
+EMI continued to distribute Epic and Okeh label material on the Columbia label in the UK until the distribution deal with EMI expired in 1968 when CBS took over distribution.
+
+Title: New York City
+The three major American broadcast networks are all headquartered in New York: ABC, CBS, and NBC. The City of New York operates a public broadcast service, NYCTV, that has produced several original Emmy Award-winning shows covering music and culture in city neighborhoods and city government.
+
+Title: The Cube (film)
+The Cube is an hour-long teleplay that aired on NBC's weekly anthology television show ""NBC Experiment in Television"" in 1969.
+
+Title: NHL on ABC
+The NHL on ABC is the branding formerly used for broadcasts of National Hockey League (NHL) games televised on the American Broadcasting Company (ABC) in the United States.
+
+Title: New York Giants Radio Network
+The New York Giants Radio Network is a broadcast radio network based in New York City, the official radio broadcaster of the New York Giants. The network's radio broadcasts are currently flagshipped at WFAN, a station owned by CBS Radio.",E1? E5?,,,TV2
+2hop__632870_22402,2,How many students attend where Andre Dreiding is employed?,"nearly 25,000 / University of Zurich","25,000",0.667,1.0,1.0,2,answerable,What university is Andre Dreiding employed at in Zurich?,"Title: Switzerland
+The biggest university in Switzerland is the University of Zurich with nearly 25,000 students.
+
+Title: André Dreiding
+André S. Dreiding (22 June 1919 in Zürich – 24 December 2013 in Herrliberg near Zurich) was a Swiss chemist. He finished his high school studies in Zürich and then studied at Columbia University in New York where he was awarded BS and MS degrees. After two years as research assistant at Hoffmann-La Roche, he continued postgraduate studies at University of Michigan in Ann Arbor under professor Werner Emmanuel Bachmann, and was awarded his Ph.D. in 1947. He remained at the university until 1949 as Rackham and Lloyd Postdoctoral Fellow. From 1949 to 1954, Dreiding was assistant professor at Wayne University, Detroit Institute of Cancer Research. He also temporarily took over Bachmann's teaching and research duties at the University of Michigan after Bachmann's death in 1951, and held them until 1952. In 1954, Dreiding turned to Switzerland and University of Zurich, where he became professor, and stayed until his retirement in 1987, after which he has been emeritus professor.
+
+Title: Boston
+The Boston Public Schools enrolls 57,000 students attending 145 schools, including the renowned Boston Latin Academy, John D.",E6?,,,TV2
+2hop__358270_108549,2,Who wrote the TV Series containing the Finale episodes?,Alfred Gough / Miles Millar,"Al Septien and Turi Meyer, Kelly Souders and Brian Peterson",0,0.5,0.0,1,answerable,,"Title: The Finale (Seinfeld)
+``The Finale ''is the two - part series finale of the American sitcom Seinfeld. They are the 179th and 180th episodes of the show and the 23rd and 24th episodes of the ninth season. It aired on NBC May 14, 1998 to an audience of 76 million viewers. Its initial running time was 1 hour and 15 minutes.
+
+Title: Finale (Smallville)
+""Finale"" is the title of the two-episode series finale of the superhero television series ""Smallville"". The episodes are the 21st and 22nd of the 10th season, and the 216th and 217th episodes overall. The finale originally aired on The CW in the United States on May 13, 2011. The first half was written by Al Septien and Turi Meyer, and directed by Kevin G. Fair, and the second half was written by Kelly Souders and Brian Peterson, and directed by Greg Beeman.",E1? E2?,,,TV2
+2hop__61714_53995,2,When do Pam and Pam's spouse on The Office end up together?,"during the highly anticipated, hour long episode, ``Niagara ''","In Season 6, Jim and Pam are married in the season's 4th and 5th episodes (hour long)",0.174,1.0,0.0,1,answerable,,"Title: Pam Beesly
+The ``will they or wo n't they ''tension between Jim and Pam is a strong storyline in the early episodes of The Office, encompassing much of Seasons 1 to 3. In Season 6, Jim and Pam are married in the season's 4th and 5th episodes (hour long), a feat considered noteworthy by many television critics, as bringing together the two lead love interests in a television series is often thought to be a risky venture.
+
+Title: Pam Beesly
+The two break up during`` Double Date'', an episode that ends with Pam slapping Michael in response to his actions.
+
+Title: The Delivery (The Office)
+Pam's breastfeeding does not go well, and though a male lactation consultant (Lee Kirk, Jenna Fischer's husband, and at that time Jenna's fiance) is summoned to provide apparently successful coaching, Cecelia still fails to ``latch ''properly. Against the advice of the nurse, Jim and Pam opt to have Cecelia spend the night with them instead of in the nursery, and they are kept up long hours tending to her. A sleep - deprived Pam accidentally nurses a baby that belongs to a new mom (Melissa Rauch) in the same hospital room.
+
+Title: Take Your Daughter to Work Day (The Office)
+Pam Beesly (Jenna Fischer) is determined to befriend one child by the end of the day. Pam watches, clearly endeared to Jim's way with kids.
+
+Title: Pam Beesly
+Jim and Pam appeared to have ended all communication after Jim transfers to the Stamford branch (aside from an episode in which Jim accidentally calls Pam at th",E1? E5? E6?,,,TV2
+2hop__682872_516436,2,What field does the author of Parallel Worlds work in?,physic / Physic,Theoretical physicist,0,1.0,0.0,2,answerable,What is the author of Parallel Worlds?,"Title: Michael Lambert (snowboarder)
+Michael competes in the Alpine disciplines, Parallel GS and Parallel Slalom.
+
+Title: Physics of the Future
+Physics of the Future: How Science Will Shape Human Destiny and Our Daily Lives by the Year 2100 is a 2011 book by theoretical physicist Michio Kaku, author of ""Hyperspace"" and ""Physics of the Impossible"". He interviews notable scientists about their fields of research and lays out his vision of coming developments in medicine, computing, artificial intelligence, nanotechnology, and energy production.
+
+Title: José Antunes Sobrinho
+Published in 2008, The World In Grey: Dom Bosco's Prophecy, by author Ryan J.
+
+Title: Parallel Worlds (book)
+Parallel Worlds: A Journey Through Creation, Higher Dimensions, and the Future of the Cosmos is a popular science book by Michio Kaku first published in 2004.
+
+Title: Fictional universe of Harry Potter
+Rowling's Harry Potter series of fantasy novels comprises two distinct societies: the Wizarding World and the Muggle world. The term ``Wizarding World ''refers to the global wizard community that lives hidden in parallel with the Muggle world; the different terms refer to different communities within the same area rather than separate planets or worlds.
+
+Title: John Burroughs Medal
+The ""John Burroughs Medal"" , named for nature writer John Burroughs (1837–1921), is awarded each year in April by the John Burroughs Association to the author of a book that the association has judged to be distinguished in t",E1? E5?,,,TV2
+3hop2__304722_372858_63959,3,When was the last time Gary Rowett's team beat the 1894-95 FA Cup winner?,1 December 2010,There is no information about the 1894-95 FA Cup winner in the given documents,0,0.6666666666666666,0.0,4,repeated_query,"What team did Gary Rowett manage last, before being sacked in January 2019? | What team did Gary Rowett manage in 2017? | What team did Gary Rowett manage in 2017-18? | What team did Gary Rowett manage in 2017-18?","Title: Gary Rowett
+As a player, he was a defender, and played in the Premier League for Everton, Derby County, Leicester City and Charlton Athletic. He also played in the Football League for Cambridge United, Blackpool, Birmingham City and Burton Albion. In May 2009 he was appointed assistant manager to Paul Peschisolido at Burton, and took over as manager in 2012. He was appointed the manager of Birmingham City in October 2014 and served until December 2016. He became Derby County manager in March 2017. Rowett spent 14 months at Derby before joining Stoke City in May 2018. However, after failing to mount a promotion challenge he was sacked in January 2019.
+
+Title: List of Chelsea F.C. managers
+Name Nat Tenure Honours Ted Drake England 1952 -- 1961 1955 First Division 1955 FA Charity Shield Tommy Docherty Scotland 1961 -- 1967 1965 Football League Cup Dave Sexton England 1967 -- 1974 1970 FA Cup 1971 European Cup Winners' Cup John Neal England 1981 -- 1985 1984 Second Division John Hollins England 1985 -- 1988 1986 Full Members Cup Bobby Campbell England 1988 -- 1991 1989 Second Division 1990 Full Members Cup Ruud Gullit Netherlands 1996 -- 1998 1997 FA Cup Gianluca Vialli Italy 1998 -- 2000 1998 Football League Cup 1998 UEFA Cup Winners' Cup 1998 UEFA Super Cup 2000 FA Cup 2000 FA Charity Shield José Mourinho Portugal 2004 -- 2007 2013 -- 2015 2005 Football League Cup 2005 Premier League 2005 FA Community Shield 2006 Premier League 2007 Football League Cup 2007 FA Cup 2015 F",E1? E3?,,,TV2
+2hop__814671_82341,2,In what region of Florida is WMOP located?,in Northern Florida / Northern Florida,"Gainesville-Ocala, Florida area",0.4,0.5,0.0,1,answerable,,"Title: WMOP
+WMOP is a commercial radio station in Ocala, Florida, broadcasting to the Gainesville-Ocala, Florida area on 900 AM. WMOP is the FOX Sports Radio affiliate for Ocala; additionally, it produces local content which is also broadcast on Gainesville station WGGG, owned by the same company and co-marketed together with WMOP as ""Florida Sports Talk Radio"". WMOP originally signed on in 1953. The current sports format began in 1996.
+
+Title: WGGG
+WGGG is the NBC Sports Radio affiliate for Gainesville; additionally, it broadcasts local content provided by Ocala station WMOP, owned by the same company and co-marketed together with WGGG as ""Florida Sports Talk"".",E1? E2? E6?,,,TV2
+2hop__398344_85513,2,When is the next episode of the series that Steven the Sword Fighter is a part of being released?,TBD,2018,0,1.0,1.0,2,repeated_query,What is the name of the series that Steven the Sword Fighter is a part of? | What is the name of the series that Steven the Sword Fighter is a part of?,"Title: The Dauphin (Star Trek: The Next Generation)
+``The Dauphin ''is the tenth episode of the second season of the American science fiction television series Star Trek: The Next Generation, the 36th episode overall.
+
+Title: The Man in the High Castle (TV series)
+A second season of ten episodes premiered in December 2016, with a third season announced a few weeks later to be released in 2018.
+
+Title: Friday (franchise)
+A short - lived animated series based on the films debuted in 2007 on MTV2 and lasted 8 episodes.
+
+Title: Big Giant Swords
+Big Giant Swords is an American television series that premiered on January 13, 2015 on the Discovery Channel.
+
+Title: Steven the Sword Fighter
+""Steven the Sword Fighter"" is the sixteenth episode of the first season of the American animated television series ""Steven Universe"". It is written by Joe Johnston and Jeff Liu.
+
+Title: Super Chinese Fighter EX
+It is part of the ""Super Chinese"" series and is the final ""Fighter"" game in the series.
+
+Title: List of Steven Universe episodes
+153 25 ``Legs From Here to Homeworld ''Kat Morris (supervising), Liz Artinian (art) Amber Cragg, Hilary Florido and Tom Herpich 2018 (2018) TBA TBD",E3? E5?,,,TV2
+3hop1__354480_834494_34109,3,What is the administrative territorial entity that contains the location of Eric Marcus Municipal Airport PBS station?,KUAT-TV 6 / KUAT-TV,"Pima County, Arizona, United States",0,0.6666666666666666,1.0,2,repeated_query,What is the location of Eric Marcus Municipal Airport? | What is the location of Eric Marcus Municipal Airport?,"Title: Cando Municipal Airport
+Cando Municipal Airport is a public airport located one mile (1.6 km) west of the central business district of Cando, North Dakota, in Towner County, North Dakota, United States.
+
+Title: LaBelle Municipal Airport
+The airport is publicly owned.
+
+Title: Boston
+Nearby general aviation airports are Beverly Municipal Airport to the north, Hanscom Field to the west, and Norwood Memorial Airport to the south.
+
+Title: Minsk Region
+Its administrative center is Minsk, although it is a separate administrative territorial entity of Belarus.
+
+Title: Tucson, Arizona
+KUAT-TV 6 is a PBS affiliate run by the University of Arizona (as is sister station KUAS 27).
+
+Title: Eric Marcus Municipal Airport
+Eric Marcus Municipal Airport is a county-owned, public-use airport in Pima County, Arizona, United States. It is located north of the central business district of Ajo and is about southwest of Phoenix. The airport was renamed on February 11, 2006; it was formerly known as Ajo Municipal Airport.
+
+Title: Fremont Municipal Airport (Michigan)
+Fremont Municipal Airport is a city-owned public-use airport located three nautical miles (6 km) southwest of the central business district of Fremont, a city in Newaygo County, Michigan, United States.",E1? E3?,,,TV2
+3hop1__401538_132457_51423,3,What is the name of the castle in the city where the performer of We Sweat Blood formed?,Casa Loma,There is no information about a castle in the city where the performer of We Sweat Blood formed,0,0.3333333333333333,0.0,2,answerable,What city is the Japanese heavy metal band Blood Stain Child from?,"Title: Blood Stain Child
+Blood Stain Child (stylised as BLOOD STAIN CHILD) is a Japanese heavy metal band from the city of Osaka. The band's musical style combines melodic death metal with electronic and trance. The band formed under the name ""Visionquest"" (stylised as ""VISIONQUEST"") in 1999, but changed their name to Blood Stain Child in 2000.
+
+Title: We Sweat Blood
+We Sweat Blood is the second album by Canadian rock band Danko Jones. The album was re-released on April 19, 2005 in the United States with two additional tracks from the 2002 album ""Born a Lion"", ""Lovercall"" and ""Sound of Love"".
+
+Title: Live and Improvised
+Live and Improvised is a two compact disc live album by the band Blood, Sweat & Tears, that was originally released in 1976 as a live album entitled ""In Concert"" by Columbia Records in Europe and Japan.
+
+Title: Jerry Weiss
+Jerry Weiss (born May 1, 1946 in New York City) is an American trumpet and flugelhorn player, best known as a founding member of the jazz fusion band Blood, Sweat & Tears.
+
+Title: David Clayton-Thomas
+David Clayton - Thomas (born David Henry Thomsett; 13 September 1941) is a Grammy Award - winning Canadian musician, singer and songwriter, best known as the lead vocalist of the American band Blood, Sweat & Tears.
+
+Title: The Collection (1993 Blood, Sweat & Tears album)
+The Collection is a compilation album by the band Blood, Sweat & Tears released by Castle Communications in the United Kingdom in 1993. This compilation contains songs from all",E1? E2?,,,TV2
+3hop1__398232_326948_78782,3,Who was the British general in the battle named after the birth city of the person who recorded Mother-in-Law?,General Edward Pakenham / Edward Pakenham,"Ernie K-Doe was born in New Orleans, Louisiana. The battle named after the birth city of the person who recorded Mother-in-Law is the Battle",0,0.6666666666666666,0.0,2,answerable,What is the birth city of Ernie K-Doe?,"Title: Battle of the Saintes
+The Battle of the Saintes (known to the French as the Bataille de la Dominique), or Battle of Dominica, was an important naval battle in the Caribbean between the British and the French that took place 9 April 1782 – 12 April 1782, during the American Revolutionary War.
+
+Title: Mother-in-Law (song)
+""Mother-in-Law"" is a 1961 song recorded by Ernie K-Doe. The song was written and produced by Allen Toussaint, who also played the piano solo. It was issued by Minit Records.
+
+Title: Panos Kolokotronis
+He was born on the island of Zakynthos in 1800, while his father was serving there as a Major in the British Infantry.
+
+Title: Mother-in-Law Lounge
+The Mother-in-Law Lounge is a live music venue, pub and a shrine in New Orleans, Louisiana dedicated to the memory of rhythm and blues singer, Ernie K-Doe. It is at the downtown river corner of Claiborne Avenue and Columbus Street in the 7th Ward of New Orleans. The exterior of the building is decorated with colorful murals depicting K-Doe and other prominent figures in New Orleans music, especially people who collaborated with K-Doe.
+
+Title: Battle of Porto Praya
+The Battle of Porto Praya was a naval battle that took place during the American Revolutionary War on 16 April 1781 between a British squadron under Commodore George Johnstone and a French squadron under the Bailli de Suffren.
+
+Title: British nationality law
+lex soli: By birth in the UK or a qualified British Overseas Territory to a parent who is a Br",E1? E2?,,,TV2
+2hop__752214_639679,2,Who is the spouse of the author of Queen of the Elephants?,Clio Goldsmith,This question cannot be answered based on the given documents,0,0.5,0.0,2,repeated_query,What is the author of the book 'Queen of the Elephants'? | What is the author of the book 'Queen of the Elephants'?,"Title: Daenerys Targaryen
+Daenerys Targaryen A Song of Ice and Fire character Game of Thrones character Emilia Clarke as Daenerys Targaryen in the television adaptation Game of Thrones First appearance Novel: A Game of Thrones (1996) Television: ``Winter Is Coming ''(2011) Video game:`` The Sword in the Darkness'' (2015) Created by George R.R. Martin Portrayed by Emilia Clarke (Game of Thrones) Voiced by Emilia Clarke (video game) Information Aliases Daenerys Stormborn Dany Khaleesi Mhysa The Silver Queen Silver Lady Dragonmother The Dragon Queen The Queen Across the Water Gender Female Title Queen of the Andals, the Rhoynar and the First Men (claimant) Protector of the Realm (claimant) Queen of Meereen Khaleesi of the Great Grass Sea Mother of Dragons The Unburnt Breaker of Chains Lady of Dragonstone Family House Targaryen Spouse (s) Drogo Hizdahr zo Loraq Significant other (s) Daario Naharis Jon Snow (TV series) Children Rhaego (stillborn) Relatives Aerys II Targaryen (father) Rhaella Targaryen (mother) Rhaegar Targaryen (brother) Viserys Targaryen (brother) Rhaenys Targaryen (niece) Aegon Targaryen (nephew) Jon Snow (nephew; TV series) Kingdom The Crownlands
+
+Title: Diane Kunz
+Diane Bernstein Kunz (born November 9, 1952 in Queens, New York) is an American author, historian, and lawyer from Durham, North Carolina, and executive director of a not-for-profit adoption advocacy group, the Center for Adoption Policy.
+
+Title: Dumbo
+BULLET::::- Verna Felton as Elephant Matriarch, ",E1? E3?,,,TV2
+3hop1__307152_400692_51423,3,What is the name of the castle in the city where the performer of Fall was born?,Casa Loma,There is no information about the castle in the city where Serena Ryder was born,0,0.6666666666666666,0.0,4,repeated_query,"Where was the performer of Fall born? | What is the name of the city where Serena Ryder, the performer of Fall, was born? | What is the birthplace of the performer of the song Fall? | What is the birthplace of the performer of the song Fall?","Title: Beauty and the Beast (2017 film)
+In Rococo - era France, an enchantress disguised as an old beggar woman arrives at a castle during a ball and offers the host, a coldhearted prince, a rose for shelter.
+
+Title: Ben Castle
+Ben Castle (born 1973) is a British jazz musician, the younger son of television presenter and entertainer Roy Castle (1932–1994) and his wife Fiona (born 1940). He placed first in the Jazz category of the 2003 International Songwriting Competition with his song ""The Heckler"".
+
+Title: The Punisher (2004 film)
+The Punisher is a 2004 American action film based on the Marvel Comics character of the same name, starring Thomas Jane as the antihero Frank Castle / The Punisher and John Travolta as Howard Saint, a money launderer who orders the death of Castle's entire family.
+
+Title: Sekou Lumumba
+Sekou Lumumba is a Canadian musician, based in Toronto, who has been drummer for such artists and groups as The Illegal Jazz Poets, Thornley, Edwin & the Pressure, Goodbye Glory, Ivana Santilli, Kardinal Offishall, Serena Ryder, 24-7 Spyz and Bedouin Soundclash.
+
+Title: Pidhirtsi Castle
+Pidhirtsi Castle (; ) is a residential castle-fortress located in the village of Pidhirtsi in Lviv Oblast (province) western Ukraine, located eighty kilometers east of Lviv. The castle was then part of the Kingdom of Poland and it is regarded as the most valuable of palace-garden complexes in the eastern borderlands (Kresy Wschodnie) of the former Polish-Lithuanian Commonwealth.
+
+Tit",E1? E3?,,,TV2
+2hop__10620_79092,2,"The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",lava samples have been dated at 341 to 335 million years old,There is no information about a volcano named after a legendary king from Historia Regum Britanniae,0,0.5,0.0,3,repeated_query,What is the name of the volcano named after the legendary King Porrex II? | What is the name of the volcano named after the legendary King featured in Historia Regum Britanniae? | What is the name of the volcano named after the legendary King featured in Historia Regum Britanniae?,"Title: Catellus
+Catellus () was a legendary king of the Britons, as recounted in Geoffrey of Monmouth's work ""Historia Regum Britanniae"". In some versions of the ""Brut y Brenhinedd"", a series of Welsh versions of Geoffrey's ""Historia"", Catellus is succeeded by his son Coel, who is then succeeded by his own son Porrex II.
+
+Title: Porrex II
+Porrex II was a legendary king of the Britons as recounted in Geoffrey of Monmouth's ""Historia Regum Britanniae"". His father was King Millus and he was succeeded by his son, Cherin.
+
+Title: Mount Hood
+The last eruptive period took place around 220 to 170 years ago, when dacitic lava domes, pyroclastic flows and mudflows were produced without major explosive eruptions. This period includes the last major eruption of 1781 to 1782 with a slightly more recent episode ending shortly before the arrival of the explorers Lewis and Clark in 1805.
+
+Title: Peredurus
+Peredurus () is a legendary king of the Britons in Geoffrey of Monmouth's pseudohistorical chronicle ""Historia Regum Britanniae"".
+
+Title: Cherin
+Cherin was a legendary king of the Britons as recounted in Geoffrey of Monmouth's ""Historia Regum Britanniae"". His father was King Porrex II and he was succeeded by his three sons in turn, Fulgenius, Edadus, and Andragius.
+
+Title: Middle Ages
+1155) composed his Historia Regum Britanniae, a collection of stories and legends about Arthur.
+
+Title: Pharaoh Dome
+It last erupted during the Pleistocene epoch.
+
+Title: Volcano
+Scientists usually consider a ",E1? E3?,,,TV2
+3hop2__326964_789654_7713,3,How long had Mao Yushi's birthplace been the capitol city of Yaxing Coach's headquarters location?,about 400 years,0 years,0.4,0.6666666666666666,0.0,2,repeated_query,What is the birthplace of Mao Yushi? | What is the birthplace of Mao Yushi?,"Title: Yaxing Coach
+Yaxing Coach (Yangzhou Yaxing Motor Coach Co., Ltd) is a bus manufacturer based in Yangzhou, Jiangsu, China. It is a subsidiary of Jiangsu Yaxing that was founded in 1998. Buses are produced under the ""Yaxing"", ""Yangtse（Yangzlv）"", and more recently Asiastar brands.
+
+Title: Mao Yuanxin
+Born on 14 February 1941 in Dihua (now Urumqi), Mao Yuanxin is the son of Mao Zemin, a younger brother of Mao Zedong. Mao Zemin had joined the Communist Party in 1922 and was executed by a warlord in 1943. Sheng Shicai, governor of Xinjiang, had been aligned to the Chinese Communist Party and had at first welcomed Mao Zemin, but switched allegiance after Germany invaded the Soviet Union. Mao Yuanxin's mother was also arrested, and Yuanxin was born in jail. After Mao Yuanxin's mother remarried, he was brought up as part of his uncle's family.
+
+Title: Cultural Revolution
+Launched by Mao Zedong, then Chairman of the Communist Party of China, its stated goal was to preserve Chinese Communism by purging remnants of capitalist and traditional elements from Chinese society, and to re-impose Mao Zedong Thought (known outside China simply as Maoism) as the dominant ideology within the Party.
+
+Title: Mao Yushi
+Mao Yushi (; born 14 January 1929 in Nanjing, Jiangsu) is a Chinese economist. Mao graduated from Shanghai Jiao Tong University in 1950 and was labeled a 'rightist' in 1958. In 1986 Mao was a visiting scholar at Harvard University and in 1990 Mao was a senior lecturer at Queensla",E1? E3? E6?,,,TV2
+2hop__179322_83289,2,"Who stars in the video ""One Last Time"" by the performer of Baby I?",Matt Bennett,Matt Bennett and Elizabeth Gillies,0.571,1.0,1.0,1,answerable,,"Title: One Last Time (Ariana Grande song)
+The music video was filmed in early January 2015 and it also stars Matt Bennett, who was also Grande's co-star from the Nickelodeon sitcom Victorious. Max Landis also confirmed that one of the voices of the news reporters in the beginning of the video was actress Elizabeth Gillies, who also co-starred in Victorious with Grande and Bennett. Gillies previously appeared Grande's music video for her single ``Right There ''(2013). The lyric video for`` One Last Time'' was released on Grande's official Vevo on February 6, 2015, at the same time it was announced that the music video was finished. On February 12, 2015, three days before the release of the music video, Grande released a teaser of the music video via Instagram. The music video was visually presented as a found footage, similar to Landis' previous work Chronicle. The ``One Last Time ''music video was released on February 15, 2015 on Vevo. It surpassed 100 million views on June 8, making it Grande's sixth Vevo - certified music video after`` Love Me Harder''.
+
+Title: Baby I
+""Baby I"" is a song recorded by American singer Ariana Grande for her debut studio album ""Yours Truly"" (2013).",E6?,,,TV2
+2hop__847433_11402,2,"According to the organization that creates census county division, what is the total area in square miles?",17.037 square miles,21,0,1.0,1.0,3,repeated_query,What is the name of the organization that creates census county division? | What is the organization that creates census county division? | What is the organization that creates census county division?,"Title: San Diego
+The city had a population of 1,307,402 according to the 2010 census, distributed over a land area of 372.1 square miles (963.7 km2).
+
+Title: Atlantic City, New Jersey
+According to the United States Census Bureau, the city had a total area of 17.037 square miles (44.125 km2), including 10.747 square miles (27.835 km2) of land and 6.290 square miles (16.290 km2) of water (36.92%).
+
+Title: Makit County
+Makit County is a county in the Xinjiang Uyghur Autonomous Region and is under the administration of the Kashgar Prefecture. According to the 2002 census, it has a population of 220,000.
+
+Title: Kansas City, Missouri
+Sitting on Missouri's western border, with Downtown near the confluence of the Kansas and Missouri rivers, the modern city encompasses some 319.03 square miles (826.3 km), making it the 23rd largest city by total area in the United States. Along with Independence, it serves as one of the two county seats for Jackson County.
+
+Title: Paris
+According to the same census, three departments bordering Paris, Hauts-de-Seine, Seine-Saint-Denis and Val-de-Marne, had population densities of over ten thousand people per square kilometre, ranking among the ten most densely populated areas of the EU.
+
+Title: Columbia, South Carolina
+All belong to the Ultisol soil order.According to the United States Census Bureau, the city has a total area of 134.9 square miles (349.5 km2), of which 132.2 square miles (342.4 km2) is land and 2.7 square miles (7.0 km2) is water (2.0",E3? E5?,,,TV2
+3hop1__857_846_7798,3,What was the overwhelming ethnic majority in the city where the Yongle emperor greeted the person to whom the edict was addressed?,Han nationality,Han Chinese,0.5,0.3333333333333333,0.0,3,answerable,Where did the Yongle emperor greet the Karmapa? | Where did the Yongle emperor greet Deshin Shekpa?,"Title: Sino-Tibetan relations during the Ming dynasty
+During his travels beginning in 1403, Deshin Shekpa was induced by further exhortations by the Ming court to visit Nanjing by April 10, 1407. Norbu writes that the Yongle Emperor, following the tradition of Mongol emperors and their reverence for the Sakya lamas, showed an enormous amount of deference towards Deshin Shekpa. The Yongle Emperor came out of the palace in Nanjing to greet the Karmapa and did not require him to kowtow like a tributary vassal. According to Karma Thinley, the emperor gave the Karmapa the place of honor at his left, and on a higher throne than his own.
+
+Title: History of the Ming dynasty
+The Yongle Emperor commissioned some 165,000 workers to dredge the canal bed in western Shandong and built a series of fifteen canal locks.
+
+Title: Sino-Tibetan relations during the Ming dynasty
+Shih-Shan Henry Tsai writes that the Yongle Emperor sent his eunuch Yang Sanbao into Tibet in 1413 to gain the allegiance of various Tibetan princes, while the Yongle Emperor paid a small fortune in return gifts for tributes in order to maintain the loyalty of neighboring vassal states such as Nepal and Tibet.
+
+Title: Sino-Tibetan relations during the Ming dynasty
+1398–1402), the Yongle Emperor was aided by the Buddhist monk Yao Guangxiao, and like his father, the Hongwu Emperor, the Yongle Emperor was ""well-disposed towards Buddhism"", claims Rossabi. On March 10, 1403, the Yongle Emperor invited Deshin Shekpa, 5th Karmapa",E1? E2? E6?,,,TV2
+2hop__16844_42173,2,When was the ruler that was dissolved after the Indian Rebellion of 1857 established?,1599,10 May 1857,0,0.5,0.0,1,answerable,,"Title: History of India
+The remnants of the Mughal dynasty were finally defeated during the Indian Rebellion of 1857, also called the 1857 War of Independence, and the remains of the empire were formally taken over by the British while the Government of India Act 1858 let the British Crown assume direct control of India in the form of the new British Raj.
+
+Title: British Raj
+This system of governance was instituted on 28 June 1858, when, after the Indian Rebellion of 1857, the rule of the British East India Company was transferred to the Crown in the person of Queen Victoria (who, in 1876, was proclaimed Empress of India).
+
+Title: Indian Rebellion of 1857
+The rebellion began on 10 May 1857 in the form of a mutiny of sepoys of the Company's army in the garrison town of Meerut, 40 miles northeast of Delhi (now Old Delhi). It then erupted into other mutinies and civilian rebellions, chiefly in the upper Gangetic plain and central India, though incidents of revolt also occurred farther north and east. The rebellion posed a considerable threat to British power in that region, and was contained only with the rebels' defeat in Gwalior on 20 June 1858. On 1 November 1858, the British granted amnesty to all rebels not involved in murder, though they did not declare the hostilities formally to have ended until 8 July 1859.
+
+Title: Indian Rebellion of 1857
+After the outbreak of the mutiny in Meerut, the rebels very quickly reached Delhi and declared its 81 - year - old Mughal ruler, Bah",E1? E2?,,,TV2
+3hop1__90327_73181_68042,3,When did the majority party in the body which approves members of the Cabinet gain control of the House?,the 2010 election,soon to be 600,0,0.3333333333333333,0.0,2,repeated_query,What is the name of the body that approves members of the Cabinet in the country being referred to in the question? | What is the name of the body that approves members of the Cabinet in the country being referred to in the question?,"Title: Prime Minister of Pakistan
+The Constitution of Pakistan vests the executive powers in the Prime Minister, who is responsible for appointing the Cabinet as well as running the executive branch, taking and authorising executive decisions, appointments and recommendations that require executive confirmation of the Prime Minister.
+
+Title: Canada
+In practice, their use of the executive powers is directed by the Cabinet, a committee of ministers of the Crown responsible to the elected House of Commons of Canada and chosen and headed by the prime minister (at present Justin Trudeau), the head of government.
+
+Title: Cabinet of the United States
+The heads of the executive departments and all other federal agency heads are nominated by the President and then presented to the Senate for confirmation or rejection by a simple majority (although before the use of the ``nuclear option ''during the 113th US Congress, they could have been blocked by filibuster, requiring cloture to be invoked by ​ ⁄ supermajority to further consideration). If approved, they receive their commission scroll, are sworn in and then begin their duties.
+
+Title: Greece
+The President of the Republic formally appoints the Prime Minister and, on his recommendation, appoints and dismisses the other members of the Cabinet.
+
+Title: Parliament
+The House of Commons is composed of 650 (soon to be 600) members who are directly elected by British citizens to represent single - member constituencies. The leader of a Part",E1? E3?,,,TV2
+4hop1__76111_624859_355213_203322,4,What county shares a border with the county where the singer of Hungry Eyes from the movie Dirty Dancing was born?,Cabarrus County,Cuyahoga,0,0.5,0.0,1,answerable,,"Title: Oak Lawn, Illinois
+It shares borders with the city in two areas, but is surrounded mostly by other suburbs.
+
+Title: The Definitive Collection (Eric Carmen album)
+It also contains his versions of two major hits which he wrote for Shaun Cassidy, two popular songs from the movie ""Dirty Dancing"", and his greatest hit, ""All By Myself"".
+
+Title: Norman Langen
+Norman Langen (born 7 March 1985 in Bardenberg, Germany) is a German singer and a participant in season 8 of Deutschland sucht den Superstar who finished in 7th place.
+
+Title: Hungry Eyes
+``Hungry Eyes ''is a song performed by American artist Eric Carmen, a former member of the band Raspberries, and was featured in the film Dirty Dancing. The song was recorded at Beachwood Studios in Beachwood, Ohio in 1987.`` Hungry Eyes'' peaked at # 4 on the Billboard Hot 100 chart and # 3 on the Cash Box Top 100 in 1988. The power ballad was not released commercially in the UK, but it managed to peak at # 82 in January 1988, having charted purely on import sales.
+
+Title: She's Like the Wind
+""She's Like the Wind"" is a 1987 power ballad from the film ""Dirty Dancing"", performed by Patrick Swayze.",E1? E2?,,,TV2
+2hop__203985_524737,2,In what league did Jose Miranda's team compete?,United Soccer League / Southwest Independent Soccer League / USISL / SISL / United Soccer Leagues / USL,"USISL Select League, USISL D-3 Pro League, Southwest Independent Soccer League",0.533,0.5,1.0,1,answerable,,"Title: Jose Miranda (soccer)
+In 1989, Miranda joined the Tucson Amigos for the 1989–90 Southwest Independent Soccer League. He earned Rookie of the Year honors with the Amigos. Miranda graduated from Sunnyside High School. He then transferred to Sangamon State for the 1992 and 1993 seasons. In 1996, Miranda played for the New Mexico Chiles in the USISL Select League. In 1997, he moved to the Arizona Sahuaros of the USISL D-3 Pro League. He broke his leg during the season. He returned to playing in 2000 with the Tucson Fireballs.",E1? E2? E6?,,,TV2
+4hop1__860115_798482_131926_90707,4,Where does the body of water by the city that shares a border with Elizabeth Berg's birthplace and Ohio River meet?,"at the city of Cairo, Illinois","Lake Ontario and the Ohio River meet at the city of Cairo, Illinois",0.625,0.5,1.0,2,repeated_query,What city shares a border with Elizabeth Berg's birthplace? | What city shares a border with Elizabeth Berg's birthplace?,"Title: Lake Ontario
+It is surrounded on the north, west, and southwest by the Canadian province of Ontario, and on the south and east by the American state of New York, whose water boundaries meet in the middle of the lake.
+
+Title: Ohio River
+The river then follows a roughly southwest and then west - northwest course until Cincinnati, before bending to a west - southwest course for most of its length. The course forms the northern borders of West Virginia and Kentucky; and the southern borders of Ohio, Indiana and Illinois, until it joins the Mississippi River at the city of Cairo, Illinois.
+
+Title: Geography of the United States
+The United States shares land borders with Canada (to the north) and Mexico (to the south), and a territorial water border with Russia in the northwest, and two territorial water borders in the southeast between Florida and Cuba, and Florida and the Bahamas.
+
+Title: Water supply and sanitation in South Africa
+Cape Town receives its drinking water from an extensive system of rivers and dams, including the Berg River Dam.
+
+Title: Elizabeth Berg (author)
+Berg was born in Saint Paul, Minnesota, USA, and lived in Boston prior to her residence in Chicago. She studied English at the University of Minnesota, but later ended up with a nursing degree. Her writing career started when she won an essay contest in ""Parents"" magazine. Since her debut novel in 1993, her novels have sold in large numbers and have received several awards and nominations, even though s",E1? E3? E6?,,,TV2
+2hop__61714_80069,2,When does Pam and the person Pam marries on The Office get together?,in the fourth season,The fourth season,0.8,1.0,1.0,1,answerable,,"Title: Take Your Daughter to Work Day (The Office)
+Pam Beesly (Jenna Fischer) is determined to befriend one child by the end of the day. Pam watches, clearly endeared to Jim's way with kids.
+
+Title: Pam Beesly
+Jim and Pam marry early in the season, at Niagara Falls, during the highly anticipated, hour long episode, ``Niagara ''.
+
+Title: Pam Beesly
+Pamela Morgan Halpert (née Beesly) is a fictional character on the U.S. television sitcom The Office, played by Jenna Fischer. Her character is shy, growing assertive but amiable, and artistically inclined, and shares romantic interest with Jim Halpert, whom she begins dating in the fourth season and marries and starts a family with as the series continues.
+
+Title: The Office (American TV series)
+Jim and Pam marry and have a baby named Cecelia Marie Halpert.
+
+Title: Pam Beesly
+The ``will they or wo n't they ''tension between Jim and Pam is a strong storyline in the early episodes of The Office, encompassing much of Seasons 1 to 3. In Season 6, Jim and Pam are married in the season's 4th and 5th episodes (hour long), a feat considered noteworthy by many television critics, as bringing together the two lead love interests in a television series is often thought to be a risky venture.
+
+Title: Finale (The Office)
+Pam Halpert (Jenna Fischer) is pressed with questions about why she did not allow Jim to follow his dream after he has paid her so many romantic gestures.
+
+Title: The Delivery (The Office)
+Pam's breastfeeding does not go well, ",E6?,,,TV2
+2hop__47257_43786,2,Where is the base of the newspaper saying if you find yourself in a hole stop digging?,"Washington, D.C. / Washington / D.C. / District of Columbia",The Bankers Magazine,0,1.0,1.0,1,answerable,,"Title: Law of holes
+The adage has been attributed to a number of sources. It appeared in print on page six of The Washington Post dated October 25, 1911, in the form: ``Nor would a wise man, seeing that he was in a hole, go to work and blindly dig it deeper... ''In The Bankers Magazine, it was published in 1964 as:`` Let me tell you about the law of holes: If you find yourself in a hole, stop digging.''
+
+Title: Dirac hole theory
+Dirac hole theory is a theory in quantum mechanics, named after English theoretical physicist Paul Dirac.
+
+Title: The Washington Post
+It is the largest newspaper published in Washington, D.C., the capital city of the United States, and has a particular emphasis on national politics.
+
+Title: The Lego Movie
+When he investigates, Emmet falls into a hole and finds the Piece of Resistance.
+
+Title: Digging for Fire
+Johnson and DeWitt play a married couple who find a gun and a bone in the backyard of a house they are staying in.
+
+Title: Hank Voight
+In ``Start Digging '', Hank is offered a meritorious promotion to Lieutenant by Commander Emma Crowley (Barbara Eve Harris) and the CPD brass as part of the new Chicago Police Superintendent's reorganization of the department that includes getting officers like him off the streets.",E5?,,,TV2
+2hop__648648_173389,2,The city which contains Broadhurst Park shares a border with what town?,Middleton,Moston,0,0.5,0.0,3,repeated_query,What is the name of the city where Broadhurst Park is located? | What city is Broadhurst Park located in? | What city is Broadhurst Park located in?,"Title: Oak Lawn, Illinois
+It shares borders with the city in two areas, but is surrounded mostly by other suburbs.
+
+Title: Ahuntsic Park
+Ahuntsic Park () is an urban park in Montreal, Quebec, Canada. It is located in the borough of Ahuntsic-Cartierville, and is bordered by Henri Bourassa Boulevard to the north, Saint Hubert Street to the east, Lajeunesse Street to the west and Fleury Street to the south.
+
+Title: Broadhurst Park
+Broadhurst Park is a football ground in Moston, Manchester, England. It is the home of F.C. United of Manchester and Moston Juniors F.C. The ground was known by its project name, Moston Community Stadium, before being changed at a members' meeting in 2014.",E1? E3?,,,TV2
+2hop__242938_18803,2,What did M. King Hubbert's employer announce it was in the process of doing in April 2010?,trying to find a potential buyer for all of its operations in Finland / FIN / fi / Finland,Shell announced that the corporation is in process of trying to find a potential buyer for all of its operations in Finland and is doing similar market research concerning Swedish operations,0.585,1.0,1.0,1,answerable,,"Title: Jack Hubbert
+Jack Hubbert (19 March 1916 – 5 August 1990) was an Australian rules footballer who played with Essendon in the Victorian Football League (VFL).
+
+Title: M. King Hubbert
+Marion King Hubbert (October 5, 1903 – October 11, 1989) was an American geologist and geophysicist. He worked at the Shell research lab in Houston, Texas. He made several important contributions to geology, geophysics, and petroleum geology, most notably the Hubbert curve and Hubbert peak theory (a basic component of peak oil), with important political ramifications. He was often referred to as ""M. King Hubbert"" or ""King Hubbert"".
+
+Title: Royal Dutch Shell
+On April 2010 Shell announced that the corporation is in process of trying to find a potential buyer for all of its operations in Finland and is doing similar market research concerning Swedish operations.",E6?,,,TV2
+3hop1__694534_160088_49779,3,Who is the host of Who Wants to be a Millionaire in the country that MacGruder and Loud's creator is from?,Chris Harrison,Jeremy Clarkson,0,0.6666666666666666,1.0,1,answerable,,"Title: Who Wants to Be a Millionaire?
+Who Wants to Be a Millionaire? (informally Millionaire) is an international television game show franchise of British origin, created by David Briggs, Mike Whitehill and Steven Knight.
+
+Title: Chris Harrison
+He has also served as the host of the syndicated version of Who Wants to Be a Millionaire? since 2015.
+
+Title: MacGruder and Loud
+This was one of the few failures from Aaron Spelling's production company in its history, since it was picked by ABC to debut right after the Super Bowl in 1985 and was heavily promoted during the game.
+
+Title: Who Wants to Be a Millionaire? (British game show)
+Titlecard for the 2018, 20th Anniversary series of Who Wants to be a Millionaire Created by David Briggs Steve Knight Mike Whitehill Presented by Chris Tarrant (1998 -- 2014) Jeremy Clarkson (2018 -) Theme music composer Keith Strachan Matthew Strachan Nick Magnus (2007 -- 2014) Country of origin United Kingdom Original language (s) English No. of series 31 No. of episodes 599 (as of 11 May 2018) Production Producer (s) David Briggs Location (s) Elstree Studios (1998 -- 2014) MediaCityUK (2018 -) Running time 30 -- 75 minutes Production company (s) Celador (1998 -- 2007) 2waytraffic (2007 -- 10) Victory Television (2011 -- 14) Stellify Media (2018 -) Distributor Sony Pictures Television Release Original network ITV Picture format 4: 3 (1998 -- 99) 16: 9 (1999 -- 2014, 2018 -) Original release Original series: 4 September 1998 (1998 - 09 - 04) -- 11 F",E1? E2?,,,TV2
+3hop1__831499_228453_10972,3,When did the city where the headquarters of Barton Premium Blend's manufacturer is located elect its first black mayor?,1970s,1973,0,0.6666666666666666,1.0,2,repeated_query,What is the location of the headquarters of Barton Premium Blend's manufacturer? | What is the location of the headquarters of Barton Premium Blend's manufacturer?,"Title: Fredrick Barton
+Fredrick Barton (aka, Rick Barton) is an American novelist and well-known New Orleans film critic.
+
+Title: Hardin Bigelow
+Hardin Bigelow (1809 in Michigan Territory – November 27, 1850 in San Francisco, California) was the first elected mayor of the city of Sacramento, California, which was known then as ""Sacramento City."" Bigelow's efforts to construct Sacramento's first levees won him enough support to become mayor in Sacramento's first mayoral elections in February 1850.
+
+Title: Detroit
+In 1973, the city elected its first black mayor, Coleman Young.
+
+Title: Barton Premium Blend
+Barton Premium is a Kentucky Blended whiskey produced in Bardstown, Kentucky by the Sazerac Company at its Barton 1792 Distillery. It is sold in glass in 16 oz pint bottles, glass 750ml bottles, glass 1-liter bottles and plastic 1.75L bottles.
+
+Title: John J. Barton
+Barton (June 23, 1906 – May 4, 2004) served one term as mayor of Indianapolis. During his time in office, plans were made for the construction of the Indiana Convention Center.
+
+Title: Barton Government
+The Barton Government was the first federal Executive Government of the Commonwealth of Australia. It was led by Prime Minister Sir Edmund Barton, from 1 January 1901 until 24 September 1903, when Barton resigned to become one of the three founding judges of the High Court of Australia.
+
+Title: Black people
+New Orleans elected its first black mayor in the 1970s.",E1? E3?,,,TV2
+2hop__147260_623159,2,What territorial entity does the town where John the Hairy lived belong to?,Yaroslavl Oblast,Rostov,0,1.0,1.0,5,repeated_query,"What town is associated with John the Hairy? | What town is associated with John the Merciful of Rostov, a holy fool of the Russian Orthodox Church in the second half of the 16th century? | What is the location of John the Hairy's residence or the town where he lived? | What is the town where John the Hairy lived? | What is the town where John the Hairy lived?","Title: John the Hairy
+Blessed John the Hairy (, also known as John the Merciful of Rostov) was a holy fool (Yurodivy), of the Russian Orthodox Church in the second half of the 16th century. He endured a great many trials in his lifetime. ""He did not have a permanent shelter, and at times took his rest at the house of his spiritual Father, a priest at the church of the All-Holy, or with one of the aged widows.""
+
+Title: Kiri Territory
+The headquarters is the town of Kiri.
+
+Title: Polemon II of Pontus
+Archelaus died in 17, whereupon Polemon II and his mother moved back to Pontus. From 17 until 38, Polemon II lived as a private citizen in Pontus and assisted his mother in the administration of their realm.
+
+Title: Rostov
+Rostov () is a town in Yaroslavl Oblast, Russia, one of the oldest in the country and a tourist center of the Golden Ring. It is located on the shores of Lake Nero, northeast of Moscow. Population:
+
+Title: The Hairy Ape (film)
+The Hairy Ape is a 1944 American drama film based upon the play of the same name by Eugene O'Neill. It was directed by Alfred Santell and adapted by Robert Hardy Andrews and Decla Dunning. The film stars William Bendix, Susan Hayward, John Loder, Dorothy Comingore, Roman Bohnen, Tom Fadden and Alan Napier. The film was released on July 2, 1944, by United Artists.
+
+Title: Minsk Region
+Its administrative center is Minsk, although it is a separate administrative territorial entity of Belarus.
+
+Title: Saulkrasti Municipality
+The municipality wa",E3? E5?,,,TV2
+2hop__748615_123956,2,On what date did Battle of the birth place of Marzuki Alie end?,15 February 1942,There is no information about the Battle of the birth place of Marzuki Alie in the given documents,0,0.5,0.0,2,repeated_query,What is the birthplace of Marzuki Alie? | What is the birthplace of Marzuki Alie?,"Title: Battle of Leuven (1831)
+The battle took place on 12 August and officially ended on 13 August 1831.
+
+Title: Battle of Badr
+Date 13 March 624 CE / 17 Ramadan, 2 AH Location At the wells of Badr, 70 mi (110 km) southwest of Medina Result Decisive Muslim victory Belligerents Muslims of Medina Quraish of Mecca Commanders and leaders Muhammad Hamza ibn Abd al - Muttalib Ali ibn Abi Talib Abu - Bakr Umar ibn Al - Khattab Abu Jahl ⱶ Utba ibn Rabi'ah ⱶ Umayyah ibn Khalaf ⱶ Hind al - Hunnud Strength 313 infantry and cavalry: 2 horses and 70 camels 950 infantry and cavalry: 100 horses and 170 camels Casualties and losses 14 killed 70 killed, 70 prisoners
+
+Title: Battle of Savenay
+The Battle of Savenay took place on 23 December 1793, and marks the end of the Virée de Galerne operational phase of the first war in the Vendée after the French Revolution.
+
+Title: Battle of Río Salado
+The Battle of Río Salado, also known as the Battle of Tarifa (30 October 1340) was a battle of the armies of King Afonso IV of Portugal and King Alfonso XI of Castile against those of sultan Abu al-Hasan 'Ali of the Marinid dynasty and Yusuf I of Granada.
+
+Title: Battle of New Orleans
+The Battle of New Orleans was fought on Sunday, January 8, 1815, between the British Army under Major General Sir Edward Pakenham, and the United States Army under Brevet Major General Andrew Jackson. It took place approximately 5 miles (8.0 kilometres) south of the city of New Orleans, close to the present - day town of Cha",E1? E3?,,,TV2
+3hop2__158279_71753_70784,3,What region is directly north of where Israel and the final destination of export crops is?,Kingdom of Saudi Arabia / sa / Saudi Arabia,Lebanon,0,0.6666666666666666,0.0,2,repeated_query,What is the final destination of export crops from Israel? | What is the final destination of export crops from Israel?,"Title: Israel
+Israel (/ ˈɪzreɪəl /; Hebrew: יִשְׂרָאֵל ‎, Arabic: إِسْرَائِيل ‎), officially the State of Israel (Hebrew: מְדִינַת יִשְׂרָאֵל ‎, Arabic: دَوْلَة إِسْرَائِيل ‎), is a country in the Middle East, on the southeastern shore of the Mediterranean Sea and the northern shore of the Red Sea. It has land borders with Lebanon to the north, Syria to the northeast, Jordan on the east, the Palestinian territories of the West Bank and Gaza Strip to the east and west, respectively, and Egypt to the southwest. The country contains geographically diverse features within its relatively small area. Israel's economy and technology center is Tel Aviv, while its seat of government and proclaimed capital is Jerusalem, although the state's sovereignty over East Jerusalem is not recognised internationally. The population of Israel was estimated in 2017 to be 8,777,580 people, of whom 74.7% were Jewish, 20.8% Arab and 4.5% others.
+
+Title: Route 888 (Israel)
+Route 888 is a north-south regional highway in northern Israel.
+
+Title: Cotton
+For example, improper cropping and irrigation practices have led to desertification in areas of Uzbekistan, where cotton is a major export.
+
+Title: Gazit
+Gazit () is a kibbutz in northern Israel.
+
+Title: Shiraz
+Many of these export crops passed through Shiraz on their way to the Persian Gulf.",E1? E3?,,,TV2
+3hop1__671542_651917_47686,3,Where do greyhound buses leave from in the city where the performer of Darlings was born?,Toronto Coach Terminal,"Center City Philadelphia, at the Philadelphia Greyhound Terminal, located at 1001 Filbert Street",0.133,0.6666666666666666,0.0,4,repeated_query,"Where was Kevin Drew, the performer of Darlings, born? | Where was Kevin Drew born? | Where was the performer of Darlings born? | Where was the performer of Darlings born?","Title: Darlings (Kevin Drew album)
+Darlings is the second solo album by Broken Social Scene co-founder Kevin Drew. It was released on March 18, 2014.
+
+Title: Philadelphia
+Philadelphia is also a major hub for Greyhound Lines, which operates 24-hour service to points east of the Mississippi River. Most of Greyhound's services in Philadelphia operate to/from the Philadelphia Greyhound Terminal, located at 1001 Filbert Street in Center City Philadelphia. Besides Greyhound, six other bus operators provide service to the Center City Greyhound terminal: Bieber Tourways, Capitol Trailways, Martz Trailways, Peter Pan Bus Lines, Susquehanna Trailways, and the bus division for New Jersey Transit.
+
+Title: Kevin Drew
+Kevin Drew (born September 9, 1976) is a Canadian musician and songwriter who, together with Brendan Canning, founded the expansive Toronto baroque-pop collective Broken Social Scene. He was also part of the lesser-known KC Accidental, which consisted of Drew and Charles Spearin, another current member of Broken Social Scene.
+
+Title: José Antunes Sobrinho
+Because of the growth of Brasília (and corresponding growth in the bus fleet), today the interstate buses leave from the older interstate station (called Rodoferroviária), located at the western end of the Eixo Monumental.
+
+Title: Brian Darling
+Brian Darling (born 1965) is the president and founder of the firm Liberty Government Affairs. He was Senior Communications Director and Counsel for Senator Rand Paul (R-KY) and a for",E1? E3? E6?,,,TV2
+3hop1__315504_629431_64412,3,When did the place where Mater et Magistra's author died become its own country?,11 February 1929,There is no information about the place where Mater et Magistra's author died becoming its own country,0,0.6666666666666666,0.0,2,repeated_query,"Where did Pope John XXIII, the author of Mater et magistra, die? | Where did Pope John XXIII, the author of Mater et Magistra, die?","Title: Magistra Hersend
+Magistra Hersend, also called Hersend or Magistra Hersend Physica (""floruit"" 1249–1259, Paris) was a French female surgeon who accompanied King Louis IX of France on the Seventh Crusade in 1249.
+
+Title: Canonization of Pope John XXIII and Pope John Paul II
+Pope John XXIII (25 November 1881 – 3 June 1963) and Pope John Paul II (18 May 1920 – 2 April 2005) reigned as popes of the Roman Catholic Church and the sovereigns of Vatican City (respectively from 1958 to 1963 and 1978 to 2005).
+
+Title: Mater et magistra
+Mater et magistra is the encyclical written by Pope John XXIII on the topic of ""Christianity and Social Progress"". It was promulgated on 15 May 1961. The title means ""mother and teacher"", referring to the role of the church. It describes a necessity to work towards authentic community in order to promote human dignity. It taught that the state must sometimes intervene in matters of health care, education, and housing.",E1? E3?,,,TV2
+3hop1__604991_339990_15538,3,When did the state that Frozen Run is located in reinstate the death penalty?,1984,There is no information about the state of Pennsylvania reinstating the death penalty in the given documents,0,0.6666666666666666,1.0,2,repeated_query,What state is Frozen Run located in? | What state is Frozen Run located in?,"Title: Frozen Run
+Frozen Run is a tributary of Hemlock Creek in Columbia County, Pennsylvania, in the United States. It is approximately long and flows through Hemlock Township. The watershed of the stream has an area of . The stream flows through Frosty Valley and is also near a fault. It is designated as a coldwater fishery. Parts of the watershed are impaired due to siltation. The stream has several unnamed tributaries.
+
+Title: Capital punishment in the United States
+Other states with long histories of no death penalty include Wisconsin (the only state with only one execution), Rhode Island (although later reintroduced, it was unused and abolished again), Maine, North Dakota, Minnesota, West Virginia, Iowa, and Vermont. The District of Columbia has also abolished the death penalty; it was last used in 1957. Oregon abolished the death penalty through an overwhelming majority in a 1964 public referendum but reinstated it in a 1984 joint death penalty/life imprisonment referendum by an even higher margin after a similar 1978 referendum succeeded but was not implemented due to judicial rulings.",E1? E3?,,,TV2
+2hop__83489_747874,2,Who is the brother of the player who has won the most bbc sports personality of the year awards?,Jamie Murray,"Damon Hill's brother is the Formula One driver Damon Hill, and Damon Hill has won the BBC Sports Personality of the Year Award twice",0,0.5,0.0,4,repeated_query,How many BBC Sports Personality of the Year awards has the player who has won the most awards won? | What is the list of all the winners of the BBC Sports Personality of the Year Award? | What are the names of all the players who have won the BBC Sports Personality of the Year award more than once? | What are the names of all the players who have won the BBC Sports Personality of the Year award more than once?,"Title: BBC Sports Personality of the Year Award
+Sports Personality of the Year was created by Paul Fox, who thought of the idea while he was editor of the magazine show Sportsview. The first award ceremony took place in 1954 as part of Sportsview, and was presented by Peter Dimmock. Approximately 14,500 votes were cast, and Christopher Chataway beat Roger Bannister to win the inaugural BBC Sportsview's Personality of the Year Award.
+
+Title: BBC Sports Personality of the Year Award
+The BBC Sports Personality of the Year Award is the main award of the BBC Sports Personality of the Year ceremony, which takes place each December. The winner is the sportsperson, judged by a public vote, to have achieved the most that year. The most recent award winner is athlete Sir Mo Farah, who won in 2017.
+
+Title: BBC Sports Personality of the Year Award
+Four people have won the award more than once: tennis player Andy Murray is the only person to have won the first place award three times (in addition to the Young Sports Personality and Team awards), while boxer Henry Cooper and Formula One drivers Nigel Mansell and Damon Hill have each won twice. Snooker player Steve Davis has finished in the top three a record five times. Jessica Ennis - Hill holds the record for most podiums without a win; having finished four times in the top three, after failing the make the shortlist for the 2016 award, having announced her retirement from athletics beforehand, Ennis - Hill is statistically the most succ",E1? E3?,,,TV2
+2hop__9930_21567,2,Who introduced a system of musical notation used in the region that has no mention in the 14th century?,John Kukuzelis,Hampartsoum Limondjian,0,0.5,1.0,1,answerable,,"Title: Hampartsoum Limondjian
+As the dominant notation for Turkish and Armenian music, the Hamparsum notation was instrumental in the transcription and survival of thousands of pieces of music, and was surpassed only in modern times in its use for Turkish classical music. The notation system is still in use by the Armenian Apostolic Church.
+
+Title: C (musical note)
+Middle C (the fourth C key from left on a standard 88 - key piano keyboard) is designated C in scientific pitch notation, the most commonly recognized in auditory science, while both C and the Helmholtz designation c 'are used in musical studies.
+
+Title: Classical music
+It is in this time that the notation of music on a staff and other elements of musical notation began to take shape.
+
+Title: Classical music
+The key characteristic of classical music that distinguishes it from popular music and folk music is that the repertoire tends to be written down in musical notation, creating a musical part or score. Musical notation enables 2000s-era performers to sing a choral work from the 1300s Renaissance era or a 1700s Baroque concerto with many of the features of the music (the melodies, lyrics, forms, and rhythms) being reproduced.
+
+Title: Anno Domini
+In 1422, Portugal became the last Western European country to switch to the system begun by Dionysius.
+
+Title: Late Middle Ages
+Prominent reformer of Orthodox Church music from the first half of 14th century was John Kukuzelis; he also introduced a system of notation wide",E1? E2?,,,TV2
+2hop__70584_198548,2,Who is the spouse of the person who played the sergeant major in We Were Soldiers?,Katharine Ross,This question cannot be answered based on the given documents,0,0.5,0.0,1,answerable,,"Title: Basil L. Plumley
+Plumley was a prominent and central figure in the 1992 book We Were Soldiers Once... and Young by Lt.
+
+Title: Sergeant major
+These were field officers, third in command of their regiments (after their colonels and lieutenant colonels), with a role similar to the older, army - level sergeant majors (although obviously on a smaller scale). Over time, the term sergeant was dropped from both titles, giving rise to the modern ranks of major and major general.
+
+Title: The Army Show
+The plot follows an army sergeant, played by David Anthony Higgins, who must take charge of a group of soldiers at Fort Bendix, Florida, while hiding his profitable schemes from his higher class officers.
+
+Title: Sam Elliott
+Plumley in We Were Soldiers (2002) and Marvel Comics characters Thunderbolt Ross in Hulk (2003) and The Caretaker in Ghost Rider (2007).
+
+Title: Ryan Hurst
+Ryan Douglas Hurst (born June 19, 1976) is an American actor, best known for his roles as Gerry Bertier in Disney's Remember the Titans, Tom Clark in Taken, Opie Winston in the FX network drama series Sons of Anarchy, as Sergeant Ernie Savage in We Were Soldiers, and as Chick in Bates Motel.",E1? E2?,,,TV2
+2hop__81825_49084,2,Who plays the character that took the sword out of the stone in once upon a time?,Liam Thomas Garrigan / Liam Garrigan,The question does not match any information in the provided documents,0,0.5,0.0,5,repeated_query,"What is the name of the TV show in which the character took the sword out of the stone? | What is the name of the TV show or movie that features the character who takes the sword out of the stone? | What is the name of the TV show that features a character who takes a sword out of a stone? | What is the name of the TV show or movie that features a character pulling a sword out of a stone, and what is the name of the actor who plays that character? | What is the name of the TV show or movie that features a character pulling a sword out of a stone, and what is the name of the actor who plays that character?","Title: Conan the Barbarian (1982 film)
+Schwarzenegger performed most of his own stunts, and two types of swords, costing $10,000 each, were forged for his character.
+
+Title: Shawn Swords
+Jeffrey Shawn Swords (born December 27, 1973 in Ottawa, Ontario) is a Canadian basketball player. He played for Canada at the 2000 Summer Olympics.
+
+Title: A Crown of Swords
+A Crown of Swords is a fantasy novel by American author Robert Jordan, the seventh book of ""The Wheel of Time"".
+
+Title: Excalibur
+In Robert de Boron's Merlin, the first tale to mention the ``sword in the stone ''motif, Arthur obtained the British throne by pulling a sword from an anvil sitting atop a stone that appeared in a churchyard on Christmas Eve. This sword is thought by many to be the famous Excalibur, and its identity is made explicit in the later Prose Merlin, part of the Lancelot - Grail cycle. They both quote the line from Thomas Malory in the 15th century; ``Whoso Pulleth Out This Sword of this Stone and Anvil, is Rightwise King Born of all England ''. The challenge of drawing a sword from a stone also appears in the Arthurian legends of Galahad, whose achievement of the task indicates that he is destined to find the Holy Grail,
+
+Title: Grand Army of the Republic Hall (Johnstown, Pennsylvania)
+The front facade features two carved stone insets with a cannon and crossed sword motif.
+
+Title: The Silver Sword
+The Silver Sword is a novel by Ian Serraillier, a children's classic, first published in the UK in 1956 b",E1? E3?,,,TV2
+2hop__640262_122868,2,What university did the author of 1967: The Last Good Year attend?,University of British Columbia / The University of British Columbia,There is no information about the author of 1967: The Last Good Year attending a university,0.235,0.5,0.0,2,repeated_query,What is the author of the book '1967: The Last Good Year'? | What is the author of the book '1967: The Last Good Year'?,"Title: 1967: The Last Good Year
+1967: The Last Good Year is the original title of a book written by Canadian author Pierre Berton. When it appeared in paperback, the title was changed to 1967: Canada's Turning Point. The book describes events of 1967 in Canada which was the Canadian Centennial.
+
+Title: Cindy Marano
+She attended Northwestern University for two years. She went on to George Mason University where she graduated in 1972 with a degree in English.
+
+Title: One (Harry Nilsson song)
+``One ''Single by Harry Nilsson from the album Aerial Ballet B - side`` Sister Marie'' Released 1968 Recorded 1967 Genre Chamber pop Label RCA Songwriter (s) Harry Nilsson Producer (s) Rick Jarrard Harry Nilsson singles chronology ``Good Old Desk ''(1967)`` One'' (1968) ``Everybody's Talkin '''(1968)`` Good Old Desk'' (1967) ``One ''(1968)`` Everybody's Talkin''' (1968)
+
+Title: It Must Be Him (song)
+The song was published in 1967.
+
+Title: Curtis Bill Pepper
+Curtis Bill Pepper (August 30, 1917 – April 4, 2014) was an American journalist and author. Of his seven books, the last work, ""Leonardo"", was a biographical novel of Leonardo da Vinci.
+
+Title: Margaret Blair Young
+Margaret Blair Young (born 1955) is an American author, filmmaker, and writing instructor who taught for thirty years at Brigham Young University.
+
+Title: National Film Award for Best Male Playback Singer
+National Film Award for Best Male Playback Singer National award for contributions to Indian Cinema Awarded for Best Male P",E1? E3? E6?,,,TV2
+2hop__40485_40501,2,How many refugees emigrated to the European country where Huguenots felt a kinship for emigration?,"75,000 to 100,000","75,000 to 100,000 people",0.857,1.0,1.0,4,repeated_query,"Which European country is mentioned as having received the largest group of Huguenot refugees, and also as a country where Huguenots felt a kinship for emigration? | What European country received the largest group of Huguenot refugees after the revocation of the Edict of Nantes? | Which European country is referred to as the 'wealthy and Calvinist Dutch Republic' that led the opposition to Louis XIV and received the largest group of Huguenot refugees? | Which European country is referred to as the 'wealthy and Calvinist Dutch Republic' that led the opposition to Louis XIV and received the largest group of Huguenot refugees?","Title: Huguenots
+After the revocation of the Edict of Nantes, the Dutch Republic received the largest group of Huguenot refugees, an estimated total of 75,000 to 100,000 people. This was a huge influx as the entire population of the Dutch Republic amounted to ca. 2 million at that time. Around 1700, it is estimated that nearly 25% of the Amsterdam population was Huguenot.[citation needed] In 1705, Amsterdam and the area of West Frisia were the first areas to provide full citizens rights to Huguenot immigrants, followed by the Dutch Republic in 1715.
+
+Title: Huguenots
+One of the most prominent Huguenot refugees in the Netherlands was Pierre Bayle. Some Huguenot descendants in the Netherlands may be noted by French family names, although they typically use Dutch given names. Due to the Huguenots' early ties with the leadership of the Dutch Revolt and their own participation, some of the Dutch patriciate are of part-Huguenot descent.
+
+Title: Huguenots
+Prince Louis de Condé, along with his sons Daniel and Osias,[citation needed] arranged with Count Ludwig von Nassau-Saarbrücken to establish a Huguenot community in present-day Saarland in 1604. Some members of this community emigrated to the United States in the 1890s.
+
+Title: Huguenots
+The house derives its name from a weaving school which was moved there in the last years of the 19th century, reviving an earlier use.) Others refugees practised the variety of occupations necessary to sustain the community as distinct from the ind",E3? E6?,,,TV2
+2hop__80834_148696,2,What is the position of the first Viceroy of the British Empire in India?,Governor-General of India / Viceroy of India,The post of Secretary of State for India was created in 1858 when the East India Company's rule in Bengal ended,0.182,0.5,1.0,1,answerable,,"Title: Secretary of State for India
+The post was created in 1858 when the East India Company's rule in Bengal ended and India except for the Princely States was brought under the direct administration of the government in London, beginning the official colonial period under the British Empire.
+
+Title: Gandhi–Irwin Pact
+The Gandhi Irwin Pact was a political agreement signed by Mahatma Gandhi and the then Viceroy of India, Lord Irwin on 5 March 1931 before the second Round Table Conference in London.
+
+Title: Rashtrapati Niwas
+It was formerly the residence of the British Viceroy of India.
+
+Title: New Delhi
+Calcutta had become the epicenter of the nationalist movements since the late nineteenth century led to the Partition of Bengal by then Viceroy of British India Lord Curzon.
+
+Title: New Delhi
+The new capital was inaugurated on 13 February 1931, by India's Viceroy Lord Irwin.
+
+Title: Rashtrapati Bhavan
+When Chakravarti Rajagopalachari assumed the office as the first Indian - born Governor General of India and became the occupant of this building he preferred to stay in a few rooms which is now the family wing of the President and converted the then Viceroy's apartments into the Guest Wing where visiting heads of state stay while in India.
+
+Title: Governor-General of India
+Viceroy and Governor - General of India Standard of the Governor - General Louis Mountbatten, the last Viceroy of India & the first governor - general during the dominion period Style His Excellency Residence ",E1? E2? E6?,,,TV2

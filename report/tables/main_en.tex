@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{MuSiQue} & \multicolumn{3}{c}{2WikiMQA} & \multicolumn{3}{c}{HotpotQA} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & EM & F1 & Ratio & EM & F1 & Ratio & EM & F1 & Ratio \\
+\midrule
+Oracle & 51.60 & 61.95$^\dagger$ & 0.137 & 60.20 & 69.79$^\dagger$ & 0.395 & – & – & – \\
+\midrule
+Raw & 29.00 & 39.18 & 1.000 & 43.00 & 53.29 & 1.000 & – & – & – \\
+Single-pass & 22.60 & 31.78$^\dagger$ & 0.132 & 37.80 & 43.09$^\dagger$ & 0.181 & – & – & – \\
+LLMLingua-2 & 15.20 & 24.10$^\dagger$ & 0.181 & 30.60 & 39.00$^\dagger$ & 0.207 & – & – & – \\
+LongLLMLingua & 23.20 & 34.12$^\dagger$ & 0.197 & – & – & – & – & – & – \\
+IterCOMP & 26.00 & 36.98 & 0.183 & 42.60 & 49.71 & 0.217 & 45.20 & 60.07 & 0.138 \\
+IterCOMP+ (ours) & 34.60 & \textbf{46.14}$^\dagger$ & 0.247 & 48.80 & \textbf{59.21}$^\dagger$ & 0.396 & 52.00 & \textbf{67.59} & 0.234 \\
+\bottomrule
+\end{tabular}
+\caption{Provisional results on complete 500-question cohorts. EM and F1 are percentages. Ratio is the fraction of original context tokens retained, estimated by regex. $^\dagger$: a paired bootstrap 95\% interval for the F1 difference from Raw excludes zero.}
+\label{tab:main}
+\end{table*}

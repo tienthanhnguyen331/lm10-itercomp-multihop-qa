@@ -1,11 +1,11 @@
 % Owner: TV4 (S1.21). <= 0.5 column + Figure 1 (real 2-hop MuSiQue example; styling coordinated with TV2).
 \section{Problem Description}
-In multi-hop question answering (MHQA) with long contexts, each instance consists of a natural-language question $q$, a set of candidate documents $D=\{d_1,\dots,d_n\}$ ($n=10$ in HotpotQA/2WikiMultiHopQA/ViMQA and $n=20$ in MuSiQue), and a set of gold answers $A$ (canonical answer and aliases).
-Only a small subset of sentences in $D$ contains the supporting evidence; the remainder are distractors that inflate inference cost and degrade reader accuracy.
+In multi-hop question answering, each instance contains a question $q$, candidate documents $D=\{d_1,\dots,d_n\}$, and a set $A$ of accepted answers including aliases. Our samples have up to 20 documents in MuSiQue and up to 10 in HotpotQA, 2WikiMultiHopQA, and ViMQA.
+A few sentences provide the supporting facts. Distractors increase input length and can make it harder for the reader to identify those facts.
 
 A prompt compressor $C$ maps $(q, D)$ to a shorter context $D' = C(q, D)$, which is then passed to a fixed reader LLM $R$ to produce a predicted answer $\hat{a} = R(q, D')$.
 The objective is to maximise answer quality---measured by Exact Match (EM) and token-level F1 against $A$---while minimising the token compression ratio $\mathrm{Ratio} = |D'| / |D|$.
-Unlike single-hop QA, multi-hop reasoning creates a lexical gap: evidence for later hops often shares no terms with $q$ and can only be identified after resolving intermediate bridge entities from earlier hops (Figure~\ref{fig:example}).
+Evidence for later hops may share few words with $q$. Identifying a bridge entity can reveal which sentence to retrieve next (Figure~\ref{fig:example}).
 Single-pass compressors that score sentences solely against $q$ therefore risk discarding downstream evidence.
 
 \begin{figure}[t]
@@ -23,6 +23,6 @@ Single-pass compressors that score sentences solely against $q$ therefore risk d
   \draw[arr] (e1) -- (e2);
   \draw[arr] (e2) -- (a);
 \end{tikzpicture}
-\caption{A real 2-hop MuSiQue example (\texttt{2hop\_\_822965\_165304}). Hop-2 evidence shares no content words with $q$ and can only be retrieved via the bridge entities (\underline{Bernard Braden}, \underline{Barbara Kelly}) uncovered in Hop~1.}
+\caption{In MuSiQue question \texttt{2hop\_\_822965\_165304}, the actors' names connect the film to the sentence naming their daughter.}
 \label{fig:example}
 \end{figure}

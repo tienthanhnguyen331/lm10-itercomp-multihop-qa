@@ -7,4 +7,28 @@ TODO(TV1): judge and reader prompts (\texttt{prompts/answerability\_en.txt}, \te
 TODO(TV2): one ViMQA example, e.g.\ \emph{Câu hỏi: Ai là đạo diễn của bộ phim \ldots?}
 
 \section{Error Examples}
-TODO(TV4)
+\label{app:error-examples}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Code & Primary error & $n$ & Share \\
+\midrule
+E1 & Missing evidence & 2 & 4\% \\
+E2 & Premature stopping & 11 & 22\% \\
+E3 & Repeated or off-topic query & 14 & 28\% \\
+E4 & Iteration limit & 1 & 2\% \\
+E5 & Reader inference & 9 & 18\% \\
+E6 & Answer format & 6 & 12\% \\
+E7 & Ambiguous item or reference & 7 & 14\% \\
+\bottomrule
+\end{tabular}
+\caption{Preliminary AI-assisted labels for 50 of 80 sampled MuSiQue IterCOMP EM failures. Each example has one primary code. Human review and the second annotation pass are pending.}
+\label{tab:error-codes}
+\end{table}
+\paragraph{Repeated follow-up (E3).} In \texttt{2hop\_\_543050\_245420}, the question asks which city borders the area containing Bella Vista High School. IterCOMP retrieves Fair Oaks, then repeats the school-location query. IterCOMP+ asks ``What city is Fair Oaks located in?'' and adds seven sentences, including one identifying Citrus Heights as its northern neighbor.
+
+\paragraph{Reader inference (E5).} In \texttt{4hop3\_\_668721\_\allowbreak132409\_\allowbreak146285\_\allowbreak35031}, the question asks how the urban area where Alexander Golitzen died ranks in California. The retained context identifies San Diego and explicitly ranks its urban area third. The reader answers fourth.
+
+\paragraph{Answer format (E6).} In \texttt{2hop\_\_461639\_83837}, the reader names ``Luke Bryan and Karen Fairchild'' as the performers of \emph{Home Alone Tonight}. The question already identifies Luke Bryan via another song and asks only for his duet partner, Karen Fairchild. Including both names causes the EM failure.
