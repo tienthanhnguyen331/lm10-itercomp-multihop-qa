@@ -108,3 +108,34 @@ Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/itercomp`
 | `outputs/musique/abl_iter3` | 500 | -0.68 | [-1.55, +0.09] | 0.0876 | không |
 
 IterCOMP+ minus disabled answerability stop (paired F1 on 500 IDs, 10,000 resamples): +0.06 [-2.95, +3.08], p = 0.9896.
+
+## LS-35 · 2Wiki controls & itercomp_no_judge (all 3 EN) · 2026-12-26
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/abl_k65`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +8.76 | [+4.85, +12.75] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/abl_k70`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +7.26 | [+3.30, +11.26] | 0.0006 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_no_judge` | 500 | +10.09 | [+6.02, +14.17] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/itercomp_no_judge` | 500 | +8.34 | [+5.38, +11.44] | 0.0000 | có |
+
+IterCOMP+ minus disabled answerability stop (paired F1 on 500 IDs, 10,000 resamples):
+- MuSiQue: +0.06 [-2.95, +3.08], p = 0.9896 (not significant)
+- 2WikiMultiHopQA: -0.59 [-3.78, +2.57], p = 0.7024 (not significant)
+- HotpotQA: -0.83 [-3.07, +1.44], p = 0.4594 (not significant)

@@ -66,6 +66,10 @@ Khi tắt kiểm tra đủ bằng chứng, hệ thống vẫn gọi LLM để si
 | 22/12 | TV1 | hotpotqa | itercomp_plus (bản thử đầu) | 46.20 | 60.29 | 0.200 | 1.23 |
 | 23/12 | TV1 | 2wiki | abl_k80 | 42.60 | 50.75 | 0.267 | 1.53 |
 | 23/12 | TV1 | 2wiki | abl_k75 | 46.20 | 54.19 | 0.321 | 1.55 |
+| 25/12 | TV1 | 2wiki | abl_k70 | 44.60 | 51.95 | 0.373 | 1.54 |
+| 25/12 | TV1 | 2wiki | abl_k65 | 42.40 | 50.45 | 0.431 | 1.56 |
+| 25/12 | TV1 | 2wiki | itercomp_no_judge | 50.00 | 59.80 | 0.392 | 4.57 |
+| 25/12 | TV1 | hotpotqa | itercomp_no_judge | 52.00 | 68.42 | 0.247 | 4.44 |
 
 ## Tiếng Việt (ViMQA hoặc phương án B)
 
