@@ -1,0 +1,17 @@
+You are judging whether the information below is enough to answer a multi-hop question.
+
+Question: {question}
+
+Information:
+{evidence}
+
+Previous follow-up questions:
+{previous_questions}
+
+Decide if the Information, with no outside knowledge, is enough to answer the Question. Count it as enough if it states the answer directly, or if the answer can be worked out by combining several of its statements.
+- If it is enough, set "answer" to "answerable" and leave "follow_up_question" empty.
+- If it is not enough, set "answer" to "unanswerable" and write ONE specific follow-up question that asks for the single most important missing piece of information.
+- Do not repeat the Question or any Previous follow-up questions; ask about a different entity, step, or supporting detail.
+
+Respond with JSON only, without any other text:
+{"answer": "answerable or unanswerable", "follow_up_question": "..."}
