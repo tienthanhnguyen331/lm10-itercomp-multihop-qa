@@ -1,11 +1,14 @@
-% Owner: TV1 (S2.3). 0.75 column. Motivation -> problem -> IterCOMP -> contributions (itemize at the end).
+% Owner: TV1 (S2.3). 0.75 column. Draft of 26/12/2026; every number comes from outputs/ at commit bab95ee.
+% Last bullet: keep it only if the ViMQA runs (S2.5) are complete at the freeze.
 \section{Introduction}
-TODO(TV1): Motivation (long contexts, multi-hop QA, cost of prompting LLMs) ...
+Multi-hop questions combine facts from several documents. Sending every candidate document to a large language model is costly, and distractors can mislead it. Prompt compression shortens the context first, but most methods never revisit what they dropped \citep{jiang-etal-2023-llmlingua,pan-etal-2024-llmlingua}. This is risky because evidence for a later hop may share few words with the question. IterCOMP \citep{yun2026itercomp} works in rounds instead. It keeps high-scoring sentences, asks an LLM judge whether they are enough to answer, and searches again with a follow-up question if they are not.
+
+We re-implement IterCOMP and find that this loop often ends too early. The judge accepts the evidence in 48\% of MuSiQue, 76\% of 2WikiMultiHopQA, and 86\% of HotpotQA runs, yet only about half of these runs hold all gold evidence. Almost all other runs end because the judge repeats a question that it has already asked.
 
 Our contributions are:
 \begin{itemize}
-  \item a training-free re-implementation of IterCOMP evaluated on MuSiQue, 2WikiMultiHopQA and HotpotQA against five baselines;
-  \item an extension to Vietnamese multi-hop QA (ViMQA);
-  \item \itercompplus{}, which keeps neighbouring sentences and conditions later iterations on the original question;
-  \item an analysis by number of hops and a manual error analysis.
+  \item a re-implementation of IterCOMP, compared with four baselines and an oracle on three English datasets;
+  \item \itercompplus{}, which changes only the judge prompt and gains 7.5--9.5 F1 points over IterCOMP. It also beats the best IterCOMP threshold that we tried on each dataset by 4.5--5.4 points;
+  \item evidence on where this gain comes from. A simpler control drops the judge's verdict, asks a new question each round, and scores within 0.9 F1 points of \itercompplus{} on every dataset. Continuing the search therefore seems to matter more than a stricter verdict;
+  \item an evaluation on Vietnamese questions from ViMQA, with analyses by hop count and error type.
 \end{itemize}
