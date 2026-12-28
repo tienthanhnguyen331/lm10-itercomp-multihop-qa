@@ -60,3 +60,11 @@ Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
 | `outputs/2wiki/itercomp_plus_v2` | 500 | +9.50 | [+5.43, +13.53] | 0.0000 | có |
 | `outputs/2wiki/abl_k80` | 500 | +1.04 | [-1.92, +4.08] | 0.5008 | không |
 | `outputs/2wiki/abl_k75` | 500 | +4.48 | [+0.97, +8.03] | 0.0104 | có |
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/vimqa/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/vimqa/itercomp` | 300 | +0.49 | [-4.48, +5.51] | 0.8462 | không |
+| `outputs/vimqa/itercomp_plus_v2` | 300 | +3.42 | [-1.24, +8.22] | 0.1566 | không |
+| `outputs/vimqa/llmlingua2` | 300 | -27.05 | [-32.87, -21.27] | 0.0000 | có |
+
