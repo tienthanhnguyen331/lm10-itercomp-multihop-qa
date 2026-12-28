@@ -70,6 +70,12 @@ Khi tắt kiểm tra đủ bằng chứng, hệ thống vẫn gọi LLM để si
 | 25/12 | TV1 | 2wiki | abl_k65 | 42.40 | 50.45 | 0.431 | 1.56 |
 | 25/12 | TV1 | 2wiki | itercomp_no_judge | 50.00 | 59.80 | 0.392 | 4.57 |
 | 25/12 | TV1 | hotpotqa | itercomp_no_judge | 52.00 | 68.42 | 0.247 | 4.44 |
+| 26/12 | TV1 | musique | itercomp_history | 28.80 | 38.54 | 0.198 | 2.48 |
+| 26/12 | TV1 | musique | itercomp_no_judge_nohistory | 34.40 | 43.08 | 0.230 | 3.42 |
+| 26/12 | TV1 | hotpotqa | itercomp_history | 46.80 | 61.79 | 0.147 | 1.41 |
+| 26/12 | TV1 | hotpotqa | itercomp_no_judge_nohistory | 51.00 | 66.56 | 0.207 | 3.11 |
+| 26/12 | TV1 | 2wiki | itercomp_history | 45.20 | 52.97 | 0.237 | 1.74 |
+| 26/12 | TV1 | 2wiki | itercomp_no_judge_nohistory | 48.20 | 57.17 | 0.330 | 3.14 |
 
 ## Tiếng Việt (ViMQA hoặc phương án B)
 

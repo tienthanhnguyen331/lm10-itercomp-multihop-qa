@@ -2,21 +2,22 @@
 % Tables are generated: python scripts/make_tables.py, then copy outputs/tables/*.tex into report/tables/.
 \section{Results and Analysis}
 \IfFileExists{tables/main_en.tex}{\input{tables/main_en}}{}
-% Draft based on the full-size runs available on 2026-12-26. Refresh the
+% Draft based on the full-size runs available on 2026-12-28 (commit 8fcc44d + PR #7). Refresh the
 % tables and claims after the results freeze. Missing runs are left blank.
-\paragraph{Main results.} IterCOMP+ gains 9.16, 7.52, and 9.50 F1 points over IterCOMP on MuSiQue, HotpotQA, and 2WikiMultiHopQA, respectively (paired $p<0.001$ for each). It also exceeds Raw by 6.96 points on MuSiQue and 5.92 on 2Wiki. On MuSiQue, IterCOMP trails Raw by 2.20 points (95\% CI $[-6.36,1.84]$) and leads LongLLMLingua by 2.86 ($[-1.36,6.93]$). Both intervals include zero. Moving from IterCOMP to IterCOMP+ raises MuSiQue evidence recall from 0.748 to 0.882 and answer-in-context from 0.610 to 0.802.
+\paragraph{Main results.} \itercompplus{} gains 9.16, 7.52, and 9.50 F1 points over IterCOMP on MuSiQue, HotpotQA, and 2WikiMultiHopQA, respectively (paired $p<0.001$ for each). It also exceeds Raw by 6.96 points on MuSiQue and 5.92 on 2Wiki. On MuSiQue, IterCOMP trails Raw by 2.20 points (95\% CI $[-6.36,1.84]$) and leads LongLLMLingua by 2.86 ($[-1.36,6.93]$). Both intervals include zero. Moving from IterCOMP to \itercompplus{} raises MuSiQue evidence recall from 0.748 to 0.882 and answer-in-context from 0.610 to 0.802.
 
-\paragraph{Token budget and inference cost.} Against IterCOMP controls that retained slightly more context, IterCOMP+ gains 6.70 F1 points on MuSiQue ($k=85$, 95\% CI $[3.31,10.04]$), 4.49 on HotpotQA ($k=80$, $[1.58,7.48]$), and 8.76 on 2WikiMultiHopQA ($k=65$, $[4.85,12.75]$, ratio 0.431 vs.\ 0.396). IterCOMP+ makes 4.46--4.85 LLM calls per question across the English datasets, compared with 2.27--3.21 for IterCOMP. On HotpotQA, wall-clock time increases from 0.69 to 2.01 seconds per question with 16 workers. The context ratio measures the reader input and excludes the additional judge prompts.
+\paragraph{Token budget and inference cost.} Against IterCOMP controls that retained slightly more context, \itercompplus{} gains 6.70 F1 points on MuSiQue ($k=85$, 95\% CI $[3.31,10.04]$), 4.49 on HotpotQA ($k=80$, $[1.58,7.48]$), and 8.76 on 2WikiMultiHopQA ($k=65$, $[4.85,12.75]$, ratio 0.431 vs.\ 0.396). \itercompplus{} makes 4.46--4.85 LLM calls per question across the English datasets, compared with 2.27--3.21 for IterCOMP. On HotpotQA, wall-clock time increases from 0.69 to 2.01 seconds per question with 16 workers. The context ratio measures the reader input and excludes the additional judge prompts.
 \IfFileExists{figs/f1_vs_ratio_musique.png}{
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/f1_vs_ratio_musique.png}
-\caption{MuSiQue F1 versus context retained on 500 questions. IterCOMP+ retains 24.7\% of the context and exceeds Raw by 6.96 points. Ratios use provisional token counts.}
+\caption{MuSiQue F1 versus context retained on 500 questions. \itercompplus{} retains 24.7\% of the context and exceeds Raw by 6.96 points. Ratios use provisional token counts.}
 \label{fig:tradeoff}
 \end{figure}}{}
 
-\paragraph{Ablation.} On MuSiQue, semantic scoring alone reaches 40.34 F1 and lexical scoring alone reaches 31.39 at nearly identical reader ratios (0.179). Allowing two rounds raises F1 from 31.75 to 36.10. Disabling the answerability stop raises base IterCOMP from 36.98 to 46.08 F1 on MuSiQue (paired 95\% CI $[5.98,12.25]$), from 60.07 to 68.42 on HotpotQA ($[5.38,11.44]$), and from 49.71 to 59.80 on 2Wiki ($[6.02,14.17]$). On MuSiQue, this increases reader context from 18.3\% to 25.8\% and LLM calls from 3.21 to 4.73 per question, while repeated queries still end 187 of 500 runs early. Across all three English datasets, IterCOMP+ and disabling the stop achieve statistically indistinguishable F1 (paired differences $+0.06$ on MuSiQue, $-0.83$ on HotpotQA, and $-0.59$ on 2Wiki; all $p>0.45$) at comparable context ratios and call budgets, indicating that preventing premature stopping is the primary driver of IterCOMP+'s gains.
+\paragraph{Ablation.} Table~\ref{tab:ablation} isolates scoring, threshold, and round-budget choices on MuSiQue. Semantic scoring alone ($\lambda=1$) reaches 40.34 F1 ($+3.36$, $p=0.033$) whereas lexical scoring alone ($\lambda=0$) drops to 31.39 ($-5.59$, $p<0.001$) at the same reader ratio (0.179), confirming that dense retrieval carries multi-hop bridge matching. Loosening the threshold from $k=95$ to $k=80$ raises F1 from 29.53 to 40.79 while tripling retained context (0.098 to 0.329). Allowing a second round lifts F1 from 31.75 ($T=1$, matching Single-pass at 31.78) to 36.10, after which base IterCOMP plateaus ($T=3$: 36.29; $T=5$: 36.98) because early stops cut off later rounds. Adding neighbor sentences ($\pm 1$) or repeating the original query in follow-ups changes F1 by $-1.73$ to $+0.29$ (all $p>0.08$). In contrast, dropping the answerability stop with question history lifts MuSiQue F1 to 46.08 ($+9.10$, 95\% CI $[5.98,12.25]$; 187 of 500 runs still end on a repeated query).
 \IfFileExists{tables/ablation.tex}{\input{tables/ablation}}{}
+\IfFileExists{sections/6_results_controls.tex}{\input{sections/6_results_controls}}{}
 \begin{table}[t]
 \centering
 \footnotesize
@@ -33,10 +34,10 @@ MuSiQue & 2 & 282 & 42.13 & 40.19 & 50.54 \\
  & 4 & 112 & 58.26 & 56.30 & 69.85 \\
 \bottomrule
 \end{tabular}
-\caption{F1 by hop count. The last column shows IterCOMP+. Each row uses identical question IDs across methods.}
+\caption{F1 by hop count. The last column shows \itercompplus{}. Each row uses identical question IDs across methods.}
 \label{tab:hops}
 \end{table}
-\paragraph{Hop count.} On MuSiQue, IterCOMP+ gains about ten F1 points over IterCOMP on two- and three-hop questions (Table~\ref{tab:hops}). Its four-hop gain is uncertain ($+3.12$, 95\% CI $[-3.92,10.78]$). On four-hop 2Wiki questions, the gain is larger ($+13.54$, $[3.46,23.91]$). These exploratory intervals do not test differences between groups.
+\paragraph{Hop count.} On MuSiQue, \itercompplus{} gains about ten F1 points over IterCOMP on two- and three-hop questions (Table~\ref{tab:hops}). Its four-hop gain is uncertain ($+3.12$, 95\% CI $[-3.92,10.78]$). On four-hop 2Wiki questions, the gain is larger ($+13.54$, $[3.46,23.91]$). These exploratory intervals do not test differences between groups.
 \paragraph{Vietnamese.} TODO(TV2)
 \IfFileExists{tables/vimqa.tex}{\input{tables/vimqa}}{}
-\paragraph{Error analysis.} Repeated or misdirected follow-ups (14) and premature stopping (11) account for half of the first 50 AI-assisted labels on sampled MuSiQue IterCOMP EM failures. In one case, IterCOMP repeatedly sought a school's location and returned Fair Oaks. IterCOMP+ used Fair Oaks in its next query, recovered the sentence naming its northern neighbor and correctly answered Citrus Heights. Appendix~\ref{app:error-examples} gives the preliminary distribution and examples. Agreement on the 20 shared cases awaits independent annotation.
+\paragraph{Error analysis.} Repeated or misdirected follow-ups (14) and premature stopping (11) account for half of the first 50 AI-assisted labels on sampled MuSiQue IterCOMP EM failures. In one case, IterCOMP repeatedly sought a school's location and returned Fair Oaks. \itercompplus{} used Fair Oaks in its next query, recovered the sentence naming its northern neighbor and correctly answered Citrus Heights. Appendix~\ref{app:error-examples} gives the preliminary distribution and examples. Agreement on the 20 shared cases awaits independent annotation.
