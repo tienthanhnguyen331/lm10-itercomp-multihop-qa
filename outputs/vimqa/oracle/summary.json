@@ -1,0 +1,15 @@
+{
+  "dataset": "vimqa",
+  "method": "oracle",
+  "base": "oracle",
+  "n": 300,
+  "EM": 53.333333333333336,
+  "F1": 72.94089999645897,
+  "Ratio": 0.1817931104573721,
+  "tokens": 232.53333333333333,
+  "EvRecall": 1.0,
+  "AnsInCtx": 0.6633333333333333,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 2.5185833333333334
+}
