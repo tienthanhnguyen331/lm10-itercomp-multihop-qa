@@ -120,6 +120,28 @@ methods:
     percentile: auto
     max_iter: 5
     use_answerability: false
+  # --- Đối chứng 2x2 (26/12): {dừng theo judge: có / không} x {LLM được xem câu hỏi phụ đã hỏi: có / không} ---
+  #   itercomp = (có, không)                      itercomp_history = (có, có)
+  #   itercomp_no_judge_nohistory = (không, không)   itercomp_no_judge = (không, có)
+  # Chỉ để phân tích, KHÔNG dùng để chọn hay chỉnh phương pháp; mỗi lượt chạy 1 lần, kết quả thế nào cũng báo cáo.
+  # Cách đọc, chốt trước khi chạy (từng bộ, chênh lệch F1, paired bootstrap 10.000 lần, KTC 95% chứa 0 = chưa có bằng chứng):
+  #   (1) no_judge_nohistory - itercomp : riêng việc bỏ dừng sớm, đối chiếu Table 5 của bài báo (MuSiQue 27.36 -> 23.63)
+  #   (2) history - itercomp            : riêng việc cho xem câu hỏi cũ
+  #   (3) no_judge - history - no_judge_nohistory + itercomp : hai thay đổi có cần đi cùng nhau không
+  itercomp_history:
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: true
+    judge_prompt: prompts/answerability_en_paper_history.txt
+  itercomp_no_judge_nohistory:
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: false
+    judge_prompt: prompts/followup_only_en_nohistory.txt
   llmlingua2:
     model_name: microsoft/llmlingua-2-xlm-roberta-large-meetingbank
     rate: 0.2                # số tạm. Đặt theo D14 cho từng bộ: --set methods.llmlingua2.rate=<Ratio IterCOMP>

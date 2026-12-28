@@ -1,0 +1,15 @@
+{
+  "dataset": "hotpotqa",
+  "method": "itercomp_no_judge_nohistory",
+  "base": "itercomp",
+  "n": 500,
+  "EM": 51.0,
+  "F1": 66.55880916730965,
+  "Ratio": 0.20687650993488352,
+  "tokens": 238.27,
+  "EvRecall": 0.8666095238095238,
+  "AnsInCtx": 0.8,
+  "llm_calls": 4.014,
+  "iterations": 3.108,
+  "sec_per_q": 17.551358
+}

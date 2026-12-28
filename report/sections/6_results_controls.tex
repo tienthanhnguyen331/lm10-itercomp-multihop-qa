@@ -1,0 +1,28 @@
+% Owner: TV1. Results of the 2x2 controls (configs/default.yaml, 26/12). Used in 6_results.tex, right after the Ablation paragraph:
+%   \input{sections/6_results_controls}
+% Source: outputs/<dataset>/{itercomp,itercomp_history,itercomp_no_judge_nohistory,itercomp_no_judge,itercomp_plus_v2}; paired bootstrap, 10,000 resamples, seed 42.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llccc}
+\toprule
+Verdict & History & MuSiQue & HotpotQA & 2Wiki \\
+\midrule
+yes & no & 36.98 (.183) & 60.07 (.138) & 49.71 (.217) \\
+yes & yes & 38.54 (.198) & 61.79$^\dagger$ (.147) & 52.97$^\dagger$ (.237) \\
+no & no & 43.08$^\dagger$ (.230) & 66.56$^\dagger$ (.207) & 57.17$^\dagger$ (.330) \\
+no & yes & 46.08$^\dagger$ (.258) & 68.42$^\dagger$ (.247) & 59.80$^\dagger$ (.392) \\
+\midrule
+\multicolumn{2}{l}{\itercompplus{}} & 46.14$^\dagger$ (.247) & 67.59$^\dagger$ (.234) & 59.21$^\dagger$ (.396) \\
+\bottomrule
+\end{tabular}
+\caption{F1 (ratio) with and without the judge's verdict and the list of its previous questions. The first row is IterCOMP. $^\dagger$: F1 differs from IterCOMP (paired bootstrap, $p<0.05$).}
+\label{tab:controls}
+\end{table}
+
+\paragraph{Verdict and question history.} Dropping the verdict alone raises F1 by 6.10 points on MuSiQue (95\% CI $[2.92,9.39]$), 6.49 on HotpotQA ($[3.83,9.25]$), and 7.46 on 2Wiki ($[3.59,11.19]$; Table~\ref{tab:controls}). \citet{yun2026itercomp} report the opposite on MuSiQue, where removing the judgment lowered F1 from 27.36 to 23.63. They do not describe the prompt of that variant, so we cannot say what causes the difference. Extra context explains only part of our gain: the control also beats IterCOMP settings that keep more context on MuSiQue ($k=85$, $+3.64$) and HotpotQA ($k=80$, $+3.47$), but its lead at a similar ratio on 2Wiki is not significant ($k=75$, $+2.98$).
+
+Listing the previous questions alone adds 1.56--3.26 points, which is not significant on MuSiQue. The two effects add up without a significant interaction on any dataset ($p>0.4$), and the control with both changes matches \itercompplus{} (all $p>0.45$).
+
+The verdict prompt also seems to produce worse questions. On MuSiQue, 71\% of the gain from dropping it comes from runs that IterCOMP ended on a repeated question. In one of them, the evidence already named the band Hawk Nelson, yet the judge asked for the band's name twice. Without the verdict, the LLM asked for the band's record label and the reader answered correctly.

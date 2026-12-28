@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "itercomp_history",
+  "base": "itercomp",
+  "n": 500,
+  "EM": 28.799999999999997,
+  "F1": 38.535969023979824,
+  "Ratio": 0.19836201121092167,
+  "tokens": 417.442,
+  "EvRecall": 0.776,
+  "AnsInCtx": 0.658,
+  "llm_calls": 3.478,
+  "iterations": 2.478,
+  "sec_per_q": 29.399074
+}
