@@ -1,0 +1,15 @@
+{
+  "dataset": "vimqa",
+  "method": "llmlingua2",
+  "base": "llmlingua2",
+  "n": 300,
+  "EM": 23.333333333333332,
+  "F1": 33.36829069524226,
+  "Ratio": 0.16176346654427257,
+  "tokens": 199.53666666666666,
+  "EvRecall": null,
+  "AnsInCtx": 0.24333333333333335,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 31.778346666666668
+}
