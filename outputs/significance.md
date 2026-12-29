@@ -139,3 +139,22 @@ IterCOMP+ minus disabled answerability stop (paired F1 on 500 IDs, 10,000 resamp
 - MuSiQue: +0.06 [-2.95, +3.08], p = 0.9896 (not significant)
 - 2WikiMultiHopQA: -0.59 [-3.78, +2.57], p = 0.7024 (not significant)
 - HotpotQA: -0.83 [-3.07, +1.44], p = 0.4594 (not significant)
+
+## S2.5 / LS-45 · ViMQA (300 IDs) · 2026-12-28–29
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/vimqa/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/vimqa/oracle` | 300 | +12.52 | [+8.06, +17.15] | 0.0000 | có |
+| `outputs/vimqa/single_pass` | 300 | -2.61 | [-7.84, +2.67] | 0.3296 | không |
+| `outputs/vimqa/llmlingua2` | 300 | -27.05 | [-32.87, -21.27] | 0.0000 | có |
+| `outputs/vimqa/itercomp` | 300 | +0.49 | [-4.48, +5.51] | 0.8462 | không |
+| `outputs/vimqa/itercomp_plus_v2` | 300 | +3.42 | [-1.24, +8.22] | 0.1566 | không |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/vimqa/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/vimqa/single_pass` | 300 | -3.10 | [-5.68, -0.68] | 0.0116 | có |
+| `outputs/vimqa/itercomp_plus_v2` | 300 | +2.93 | [+0.18, +5.76] | 0.0364 | có |

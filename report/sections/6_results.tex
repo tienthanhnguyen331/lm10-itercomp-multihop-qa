@@ -2,8 +2,8 @@
 % Tables are generated: python scripts/make_tables.py, then copy outputs/tables/*.tex into report/tables/.
 \section{Results and Analysis}
 \IfFileExists{tables/main_en.tex}{\input{tables/main_en}}{}
-% Draft based on the full-size runs available on 2026-12-28 (commit 8fcc44d + PR #7). Refresh the
-% tables and claims after the results freeze. Missing runs are left blank.
+% Draft based on the full-size runs available on 2026-12-29 (commit aeb8d9e + PR #7). Refresh the
+% tables and claims after any final freeze/recount. Missing runs are left blank.
 \paragraph{Main results.} \itercompplus{} gains 9.16, 7.52, and 9.50 F1 points over IterCOMP on MuSiQue, HotpotQA, and 2WikiMultiHopQA, respectively (paired $p<0.001$ for each). It also exceeds Raw by 6.96 points on MuSiQue and 5.92 on 2Wiki. On MuSiQue, IterCOMP trails Raw by 2.20 points (95\% CI $[-6.36,1.84]$) and leads LongLLMLingua by 2.86 ($[-1.36,6.93]$). Both intervals include zero. Moving from IterCOMP to \itercompplus{} raises MuSiQue evidence recall from 0.748 to 0.882 and answer-in-context from 0.610 to 0.802.
 
 \paragraph{Token budget and inference cost.} Against IterCOMP controls that retained slightly more context, \itercompplus{} gains 6.70 F1 points on MuSiQue ($k=85$, 95\% CI $[3.31,10.04]$), 4.49 on HotpotQA ($k=80$, $[1.58,7.48]$), and 8.76 on 2WikiMultiHopQA ($k=65$, $[4.85,12.75]$, ratio 0.431 vs.\ 0.396). \itercompplus{} makes 4.46--4.85 LLM calls per question across the English datasets, compared with 2.27--3.21 for IterCOMP. On HotpotQA, wall-clock time increases from 0.69 to 2.01 seconds per question with 16 workers. The context ratio measures the reader input and excludes the additional judge prompts.
@@ -38,6 +38,26 @@ MuSiQue & 2 & 282 & 42.13 & 40.19 & 50.54 \\
 \label{tab:hops}
 \end{table}
 \paragraph{Hop count.} On MuSiQue, \itercompplus{} gains about ten F1 points over IterCOMP on two- and three-hop questions (Table~\ref{tab:hops}). Its four-hop gain is uncertain ($+3.12$, 95\% CI $[-3.92,10.78]$). On four-hop 2Wiki questions, the gain is larger ($+13.54$, $[3.46,23.91]$). These exploratory intervals do not test differences between groups.
-\paragraph{Vietnamese.} TODO(TV2)
-\IfFileExists{tables/vimqa.tex}{\input{tables/vimqa}}{}
-\paragraph{Error analysis.} Repeated or misdirected follow-ups (14) and premature stopping (11) account for half of the first 50 AI-assisted labels on sampled MuSiQue IterCOMP EM failures. In one case, IterCOMP repeatedly sought a school's location and returned Fair Oaks. \itercompplus{} used Fair Oaks in its next query, recovered the sentence naming its northern neighbor and correctly answered Citrus Heights. Appendix~\ref{app:error-examples} gives the preliminary distribution and examples. Agreement on the 20 shared cases awaits independent annotation.
+
+\paragraph{Vietnamese.} Table~\ref{tab:vimqa} reports the six methods on the same 300 ViMQA questions.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & EM & F1 & Ratio & \# LLM calls \\
+\midrule
+Raw & 44.33 & 60.42 & 1.000 & 1.00 \\
+Oracle & 53.33 & 72.94 & 0.182 & 1.00 \\
+Single-pass & 40.33 & 57.81 & 0.129 & 1.00 \\
+LLMLingua-2 & 23.33 & 33.37 & 0.162 & 1.00 \\
+IterCOMP & 43.00 & 60.91 & 0.141 & 2.36 \\
+\itercompplus{} & 44.67 & 63.84 & 0.176 & 3.68 \\
+\bottomrule
+\end{tabular}
+\caption{Results on ViMQA (300 questions, reader: Qwen2.5-7B-Instruct). EM and F1 are percentages; Ratio is compressed tokens divided by original tokens; LLM calls are the mean per question.}
+\label{tab:vimqa}
+\end{table}
+Oracle has the highest F1 (72.94), but uses gold evidence and is not an ordinary inference baseline. At close compression ratios, Single-pass obtains 57.81 F1 at 0.129, while IterCOMP obtains 60.91 at 0.141 ($+3.10$ over Single-pass, $p=0.0116$) with 2.36 mean calls per question. \itercompplus{} reaches 63.84 F1 at a ratio of 0.176 with 3.68 calls per question ($+2.93$ over IterCOMP, $p=0.0364$). Against Raw, paired bootstrap finds no significant F1 difference for IterCOMP ($+0.49$, $p=0.8462$) or \itercompplus{} ($+3.42$, $p=0.1566$), while LLMLingua-2 is significantly lower ($-27.05$, $p<0.001$).
+
+\paragraph{Error analysis.} Two annotators independently labeled 50 sampled MuSiQue IterCOMP EM failures each (rows 1--50 and 31--80), achieving 70.0\% agreement (14/20; Cohen's $\kappa=0.610$) on the 20 overlapping items; four of the six disagreements reflect dataset/gold ambiguities (E7). Across the 80 pooled failures, repeated or misdirected follow-ups (E3: 27, 33.8\%) and premature stopping (E2: 16, 20.0\%) account for 53.8\% of all errors, followed by answer format mismatches (E6: 14, 17.5\%) and reader inference errors (E5: 13, 16.2\%). In one E3 case, IterCOMP repeatedly sought a school's location and returned Fair Oaks; \itercompplus{} used Fair Oaks in its next query, recovered the sentence naming its northern neighbor, and correctly answered Citrus Heights. Appendix~\ref{app:error-examples} gives the full 80-sample distribution and three representative examples.

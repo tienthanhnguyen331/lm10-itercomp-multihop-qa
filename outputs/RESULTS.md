@@ -81,4 +81,9 @@ Khi tắt kiểm tra đủ bằng chứng, hệ thống vẫn gọi LLM để si
 
 | Ngày | Người | Method | n | EM | F1 | Ratio | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
+| 28/12 | TV2 | raw | 300 | 44.33 | 60.42 | 1.000 | workers=16 |
+| 28/12 | TV2 | oracle | 300 | 53.33 | 72.94 | 0.182 | workers=16 |
+| 28/12 | TV2 | single_pass | 300 | 40.33 | 57.81 | 0.129 | workers=16 |
+| 28/12 | TV2 | llmlingua2 | 300 | 23.33 | 33.37 | 0.162 | rate=0.30; workers=16 |
+| 28/12 | TV2 | itercomp | 300 | 43.00 | 60.91 | 0.141 | workers=16 |
+| 28/12 | TV2 | itercomp_plus_v2 | 300 | 44.67 | 63.84 | 0.176 | workers=16; D21 |

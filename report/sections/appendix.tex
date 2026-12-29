@@ -4,7 +4,9 @@
 TODO(TV1): judge and reader prompts (\texttt{prompts/answerability\_en.txt}, \texttt{prompts/reader\_en.txt}).
 
 \section{Data Examples}
-TODO(TV2): one ViMQA example, e.g.\ \emph{Câu hỏi: Ai là đạo diễn của bộ phim \ldots?}
+\paragraph{ViMQA (Vietnamese).} \emph{Question:} Diego Maradona nhỏ tuổi hơn Rutherford B. Hayes phải không? \emph{Answer:} đúng. The supporting passages give Maradona's birth year as 1960 and Hayes's as 1822. This example comes from the ViMQA validation set \citep{le-etal-2022-vimqa}; the public dataset is available at \url{https://huggingface.co/datasets/nguyenlab/vimqa} under CC BY-NC-SA 4.0.
+
+\paragraph{MuSiQue (English).} \emph{Question:} What administrative territorial entity is the owner of Ciudad Deportiva located? \emph{Answer:} Tamaulipas. The supporting passages connect Ciudad Deportiva to Nuevo Laredo and identify Nuevo Laredo Municipality as part of Tamaulipas. This example is from MuSiQue-Ans \citep{trivedi-etal-2022-musique}; the dataset and its CC BY 4.0 license are available at \url{https://github.com/StonyBrookNLP/MuSiQue}.
 
 \section{Error Examples}
 \label{app:error-examples}
@@ -15,16 +17,16 @@ TODO(TV2): one ViMQA example, e.g.\ \emph{Câu hỏi: Ai là đạo diễn của
 \toprule
 Code & Primary error & $n$ & Share \\
 \midrule
-E1 & Missing evidence & 2 & 4\% \\
-E2 & Premature stopping & 11 & 22\% \\
-E3 & Repeated or off-topic query & 14 & 28\% \\
-E4 & Iteration limit & 1 & 2\% \\
-E5 & Reader inference & 9 & 18\% \\
-E6 & Answer format & 6 & 12\% \\
-E7 & Ambiguous item or reference & 7 & 14\% \\
+E1 & Missing evidence & 2 & 2.5\% \\
+E2 & Premature stopping & 16 & 20.0\% \\
+E3 & Repeated or off-topic query & 27 & 33.8\% \\
+E4 & Iteration limit & 1 & 1.2\% \\
+E5 & Reader inference & 13 & 16.2\% \\
+E6 & Answer format & 14 & 17.5\% \\
+E7 & Ambiguous item or reference & 7 & 8.8\% \\
 \bottomrule
 \end{tabular}
-\caption{Preliminary AI-assisted labels for 50 of 80 sampled MuSiQue IterCOMP EM failures. Each example has one primary code. Human review and the second annotation pass are pending.}
+\caption{Pooled primary error distribution across 80 sampled MuSiQue IterCOMP EM failures (TV4 rows 1--50; TV2 rows 31--80; 70.0\% raw agreement and Cohen's $\kappa=0.610$ on the 20 overlapping items, resolved with TV4's primary label).}
 \label{tab:error-codes}
 \end{table}
 \paragraph{Repeated follow-up (E3).} In \texttt{2hop\_\_543050\_245420}, the question asks which city borders the area containing Bella Vista High School. IterCOMP retrieves Fair Oaks, then repeats the school-location query. IterCOMP+ asks ``What city is Fair Oaks located in?'' and adds seven sentences, including one identifying Citrus Heights as its northern neighbor.
