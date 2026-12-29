@@ -6,6 +6,24 @@
 \paragraph{Ablation.} TODO(TV4)
 \IfFileExists{tables/ablation.tex}{\input{tables/ablation}}{}
 \paragraph{Effect of the number of hops.} TODO(TV4)
-\paragraph{Vietnamese.} TODO(TV2)
-\IfFileExists{tables/vimqa.tex}{\input{tables/vimqa}}{}
+\paragraph{Vietnamese.} Table~\ref{tab:vimqa} reports the six methods on the same 300 ViMQA questions.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & EM & F1 & Ratio & \# LLM calls \\
+\midrule
+Raw & 44.33 & 60.42 & 1.000 & 1.00 \\
+Oracle & 53.33 & 72.94 & 0.182 & 1.00 \\
+Single-pass & 40.33 & 57.81 & 0.129 & 1.00 \\
+LLMLingua-2 & 23.33 & 33.37 & 0.162 & 1.00 \\
+IterCOMP & 43.00 & 60.91 & 0.141 & 2.36 \\
+IterCOMP+ v2 & 44.67 & 63.84 & 0.176 & 3.68 \\
+\bottomrule
+\end{tabular}
+\caption{Results on ViMQA. EM and F1 are percentages; Ratio is compressed tokens divided by original tokens; LLM calls are the mean per question.}
+\label{tab:vimqa}
+\end{table}
+Oracle has the highest F1 (72.94), but uses gold evidence and is not an ordinary inference baseline. At close compression ratios, Single-pass obtains 57.81 F1 at 0.129, while IterCOMP obtains 60.91 at 0.141, with 2.36 rather than 1.00 mean calls per question. IterCOMP+ v2 reaches 63.84 F1 at a higher ratio of 0.176 and uses 3.68 calls per question. Against Raw, paired bootstrap finds no significant F1 difference for IterCOMP (+0.49, $p=0.8462$) or IterCOMP+ v2 (+3.42, $p=0.1566$), while LLMLingua-2 is significantly lower (-27.05, $p<0.001$).
 \paragraph{Error analysis.} TODO(TV4): error-type distribution over 80 samples, Cohen's $\kappa$ on 20 overlapping samples.
