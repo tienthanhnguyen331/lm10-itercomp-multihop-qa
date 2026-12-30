@@ -28,6 +28,7 @@ Mỗi lần chạy xong (đủ 500 mẫu, hoặc 300 với ViMQA) thêm 1 dòng.
 | 30/12 | TV3 | hotpotqa | single_pass | 500 | 43.60 | 57.79 | 0.128 | workers=16, wall 0.43 s/q |
 | 30/12 | TV3 | hotpotqa | llmlingua2 | 500 | 28.80 | 40.48 | 0.137 | rate=0.30 (D24), workers=16, wall 1.95 s/q |
 | 30/12 | TV3 | hotpotqa | longllmlingua | 500 | 35.20 | 50.58 | 0.144 | rate=0.12 (D24), pha 1 wall 2.73 s/q, pha 2 read_compressed 1m20s (0.16 s/q, workers=16) |
+| 30/12 | TV3 | musique | selective_context | 500 | 8.60 | 14.85 | 0.197 | reduce_ratio=0.85 (D25), workers=16, wall 2.01 s/q |
 
 Số đối chiếu từ bài báo (F1 / Ratio): IterCOMP 27.36/0.14 (MuSiQue), 39.69/0.37 (2Wiki), 51.78/0.19 (HotpotQA);
 Raw 19.92 / 36.75 / 43.63.
