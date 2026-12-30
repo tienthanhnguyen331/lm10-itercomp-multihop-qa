@@ -1,0 +1,15 @@
+{
+  "dataset": "musique",
+  "method": "selective_context",
+  "base": "selective_context",
+  "n": 500,
+  "EM": 8.6,
+  "F1": 14.853851135284302,
+  "Ratio": 0.19681163052971512,
+  "tokens": 405.34,
+  "EvRecall": null,
+  "AnsInCtx": 0.284,
+  "llm_calls": 1.0,
+  "iterations": null,
+  "sec_per_q": 31.666862000000002
+}
