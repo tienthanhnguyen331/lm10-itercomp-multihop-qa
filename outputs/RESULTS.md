@@ -18,6 +18,16 @@ Mỗi lần chạy xong (đủ 500 mẫu, hoặc 300 với ViMQA) thêm 1 dòng.
 | 23/12 | TV1 | musique | itercomp_plus_v2 | 500 | 34.60 | 46.14 | 0.247 | IterCOMP+ (D21); vòng TB 3.75; 4.75 lời gọi LLM; 3.14 giây/câu |
 | 23/12 | TV1 | hotpotqa | itercomp_plus_v2 | 500 | 52.00 | 67.59 | 0.234 | IterCOMP+ (D21); vòng TB 3.46; 4.46 lời gọi LLM; 2.01 giây/câu |
 | 23/12 | TV1 | 2wiki | itercomp_plus_v2 | 500 | 48.80 | 59.21 | 0.396 | IterCOMP+ (D21), k = 85; vòng TB 3.85; 4.85 lời gọi LLM; 2.21 giây/câu |
+| 23/12 | TV3 | 2wiki | raw | 500 | 43.00 | 53.29 | 1.000 | workers=16, wall 0.69 s/q |
+| 23/12 | TV3 | 2wiki | oracle | 500 | 60.20 | 69.79 | 0.395 | workers=16, wall 0.26 s/q |
+| 23/12 | TV3 | 2wiki | single_pass | 500 | 37.80 | 43.09 | 0.181 | workers=16, wall 0.38 s/q |
+| 23/12 | TV3 | 2wiki | llmlingua2 | 500 | 30.60 | 39.00 | 0.207 | rate=0.40 (D24), workers=16, wall 2.37 s/q |
+| 30/12 | TV3 | 2wiki | longllmlingua | 500 | 25.20 | 31.50 | 0.203 | rate=0.18 (D24), pha 1 wall 2.60 s/q, pha 2 read_compressed 1m27s (0.17 s/q, workers=16) |
+| 30/12 | TV3 | hotpotqa | raw | 500 | 52.20 | 68.63 | 1.000 | workers=16, wall 0.96 s/q |
+| 30/12 | TV3 | hotpotqa | oracle | 500 | 59.20 | 76.34 | 0.162 | workers=16, wall 0.15 s/q |
+| 30/12 | TV3 | hotpotqa | single_pass | 500 | 43.60 | 57.79 | 0.128 | workers=16, wall 0.43 s/q |
+| 30/12 | TV3 | hotpotqa | llmlingua2 | 500 | 28.80 | 40.48 | 0.137 | rate=0.30 (D24), workers=16, wall 1.95 s/q |
+| 30/12 | TV3 | hotpotqa | longllmlingua | 500 | 35.20 | 50.58 | 0.144 | rate=0.12 (D24), pha 1 wall 2.73 s/q, pha 2 read_compressed 1m20s (0.16 s/q, workers=16) |
 
 Số đối chiếu từ bài báo (F1 / Ratio): IterCOMP 27.36/0.14 (MuSiQue), 39.69/0.37 (2Wiki), 51.78/0.19 (HotpotQA);
 Raw 19.92 / 36.75 / 43.63.
