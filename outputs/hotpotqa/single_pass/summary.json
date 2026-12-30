@@ -1,0 +1,15 @@
+{
+  "dataset": "hotpotqa",
+  "method": "single_pass",
+  "base": "single_pass",
+  "n": 500,
+  "EM": 43.6,
+  "F1": 57.79427481787085,
+  "Ratio": 0.12801364176928123,
+  "tokens": 147.34,
+  "EvRecall": 0.7183047619047619,
+  "AnsInCtx": 0.626,
+  "llm_calls": 1.0,
+  "iterations": 1.0,
+  "sec_per_q": 6.788244
+}
