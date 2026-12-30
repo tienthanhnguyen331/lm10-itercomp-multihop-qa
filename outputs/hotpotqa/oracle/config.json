@@ -4,7 +4,7 @@
   "params": {},
   "dataset": "hotpotqa",
   "data_path": "data/processed/hotpotqa_dev500.jsonl",
-  "limit": 50,
+  "limit": null,
   "llm": {
     "type": "openai",
     "base_url": "http://localhost:8000/v1",
@@ -27,6 +27,8 @@
     "reader_en": "prompts/reader_en.txt",
     "reader_vi": "prompts/reader_vi.txt",
     "judge_en": "prompts/answerability_en_paper.txt",
-    "judge_vi": "prompts/answerability_vi_paper.txt"
+    "judge_vi": "prompts/answerability_vi_paper.txt",
+    "judge_followup_en": "prompts/followup_only_en.txt",
+    "judge_followup_vi": "prompts/followup_only_vi.txt"
   }
 }
