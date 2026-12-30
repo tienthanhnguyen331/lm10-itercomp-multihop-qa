@@ -1,0 +1,15 @@
+{
+  "dataset": "hotpotqa",
+  "method": "longllmlingua",
+  "base": "longllmlingua",
+  "n": 500,
+  "EM": null,
+  "F1": null,
+  "Ratio": 0.14388974760670512,
+  "tokens": 164.576,
+  "EvRecall": null,
+  "AnsInCtx": 0.344,
+  "llm_calls": 0.0,
+  "iterations": null,
+  "sec_per_q": 2.7248159999999997
+}
