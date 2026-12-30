@@ -2,14 +2,14 @@
   "dataset": "hotpotqa",
   "method": "raw",
   "base": "raw",
-  "n": 50,
-  "EM": 62.0,
-  "F1": 76.23174603174603,
+  "n": 500,
+  "EM": 52.2,
+  "F1": 68.62668355810743,
   "Ratio": 1.0,
-  "tokens": 1141.46,
+  "tokens": 1160.392,
   "EvRecall": 1.0,
-  "AnsInCtx": 0.94,
+  "AnsInCtx": 0.942,
   "llm_calls": 1.0,
   "iterations": null,
-  "sec_per_q": 16.93806
+  "sec_per_q": 15.197362
 }
