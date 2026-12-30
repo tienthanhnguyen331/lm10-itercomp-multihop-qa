@@ -1,6 +1,15 @@
 % Owner: TV3 (S1.17). <= 0.75 column, 4 groups of compression methods, position of IterCOMP.
 \section{Related Work}
-\paragraph{Token pruning by LM information.} TODO(TV3): Selective-Context, LLMLingua, LongLLMLingua.
-\paragraph{Learned token classification.} TODO(TV3): LLMLingua-2.
-\paragraph{Extractive and abstractive compressors for RAG.} TODO(TV3): RECOMP, EXIT, CompAct, R2C.
-\paragraph{Iterative, reasoning-aware compression.} TODO(TV3): IterCOMP and why we choose it.
+We focus on hard prompt compression, which retains model-agnostic discrete text rather than backbone-specific soft prompts.
+
+\paragraph{Token pruning by LM information.}
+Selective-Context \citep{li-etal-2023-compressing} drops low self-information lexical units using a small causal LM, while LLMLingua \citep{jiang-etal-2023-llmlingua} removes low-perplexity tokens under a coarse-to-fine budget controller. Because both are query-agnostic, they often discard question-critical entities. LongLLMLingua \citep{jiang-etal-2024-longllmlingua} adds query-conditioned perplexity and document reordering for long contexts, but still incurs auxiliary LM memory and latency overhead and scores only once against the initial question, missing implicit multi-hop bridges.
+
+\paragraph{Learned token classification.}
+LLMLingua-2 \citep{pan-etal-2024-llmlingua} replaces autoregressive perplexity with a small bidirectional encoder trained via data distillation for binary token classification. While fast and multilingual, its query-agnostic token-level pruning can fragment entities and omit reasoning clues required across hops.
+
+\paragraph{Extractive and abstractive compressors for RAG.}
+Query-focused RAG compressors train dedicated selection or summarization models: RECOMP \citep{xu-etal-2024-recomp} learns extractive and abstractive compressors, EXIT \citep{hwang-etal-2025-exit} performs context-aware sentence extraction, CompAct \citep{yoon-etal-2024-compact} actively compresses passages conditioned on previously kept text, and R2C \citep{choi-etal-2024-reading} scores chunks via Fusion-in-Decoder cross-attention. These methods require task-specific training, provide weak length control when abstractive, and rely on single-query matching that under-captures cross-document reasoning chains.
+
+\paragraph{Iterative, reasoning-aware compression.}
+IterCOMP \citep{yun2026itercomp} integrates multi-hop reasoning into a training-free, sentence-level loop combining dual semantic--lexical filtering, LLM answerability judgment, and targeted follow-up questions. We choose IterCOMP because it requires no compressor fine-tuning, explicitly models multi-hop evidence dependencies, and transfers directly to Vietnamese (ViMQA) via multilingual components. Extending its modular loop, \itercompplus{} strengthens answerability checking and exposes prior follow-up questions and unseen document titles to curb repetitive or premature stopping.
