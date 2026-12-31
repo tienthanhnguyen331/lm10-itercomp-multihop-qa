@@ -158,3 +158,61 @@ Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/vimqa/itercomp`
 | --- | --- | --- | --- | --- | --- |
 | `outputs/vimqa/single_pass` | 300 | -3.10 | [-5.68, -0.68] | 0.0116 | có |
 | `outputs/vimqa/itercomp_plus_v2` | 300 | +2.93 | [+0.18, +5.76] | 0.0364 | có |
+
+## LS-35 · Complete English baselines (HotpotQA, 2Wiki LongLLMLingua, MuSiQue Selective-Context) · 2026-12-31
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/oracle` | 500 | +7.72 | [+4.82, +10.64] | 0.0000 | có |
+| `outputs/hotpotqa/single_pass` | 500 | -10.83 | [-14.92, -6.80] | 0.0000 | có |
+| `outputs/hotpotqa/llmlingua2` | 500 | -28.14 | [-32.51, -23.85] | 0.0000 | có |
+| `outputs/hotpotqa/longllmlingua` | 500 | -18.05 | [-22.20, -13.82] | 0.0000 | có |
+| `outputs/hotpotqa/itercomp` | 500 | -8.56 | [-12.47, -4.78] | 0.0000 | có |
+| `outputs/hotpotqa/itercomp_plus_v2` | 500 | -1.04 | [-4.02, +1.95] | 0.4888 | không |
+| `outputs/hotpotqa/itercomp_no_judge` | 500 | -0.21 | [-3.26, +2.82] | 0.8962 | không |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/single_pass` | 500 | -2.28 | [-3.73, -0.89] | 0.0010 | có |
+| `outputs/hotpotqa/llmlingua2` | 500 | -19.59 | [-23.92, -15.10] | 0.0000 | có |
+| `outputs/hotpotqa/longllmlingua` | 500 | -9.49 | [-13.43, -5.47] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/hotpotqa/longllmlingua`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/hotpotqa/itercomp_plus_v2` | 500 | +17.01 | [+13.09, +20.92] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/longllmlingua` | 500 | -21.78 | [-26.35, -17.17] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/longllmlingua` | 500 | -18.21 | [-22.84, -13.65] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/2wiki/longllmlingua`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/2wiki/itercomp_plus_v2` | 500 | +27.71 | [+23.00, +32.50] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/raw`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/selective_context` | 500 | -24.33 | [-28.20, -20.48] | 0.0000 | có |
+
+Paired bootstrap (10000 lần), độ đo f1, gốc = `outputs/musique/itercomp`
+
+| So với gốc | n | Chênh lệch | KTC 95% | p | Có ý nghĩa (5%)? |
+| --- | --- | --- | --- | --- | --- |
+| `outputs/musique/selective_context` | 500 | -22.12 | [-26.14, -18.00] | 0.0000 | có |
