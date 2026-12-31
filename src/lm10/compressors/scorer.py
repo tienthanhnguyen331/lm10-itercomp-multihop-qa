@@ -98,9 +98,12 @@ class TfidfScorer(Scorer):
         return sem, lex
 
 
-def dual_scores(scorer: Scorer, query: str, segments: List[str], lam: float, cache_key: Optional[str] = None) -> List[float]:
+def dual_scores(scorer: Scorer, query: str, segments: List[str], lam: float, cache_key: Optional[str] = None,
+                normalize: bool = True) -> List[float]:
+    """S = λ·S_sem + (1−λ)·S_lex. normalize=False: cộng thẳng hai điểm gốc, đúng công thức viết trong bài báo (D27)."""
     sem, lex = scorer.scores(query, segments, cache_key=cache_key)
-    sem, lex = minmax(sem), minmax(lex)
+    if normalize:
+        sem, lex = minmax(sem), minmax(lex)
     return [lam * s + (1 - lam) * l for s, l in zip(sem, lex)]
 
 

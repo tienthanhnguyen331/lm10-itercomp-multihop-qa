@@ -15,6 +15,10 @@ Cờ cho ablation / IterCOMP+:
   query_mode="concat"     -> truy vấn = câu hỏi gốc + câu hỏi phụ (IterCOMP+ b)
   novelty=rho (> 0)       -> từ vòng 2, chỉ lấy ceil(rho * m1) câu CHƯA chọn có điểm cao nhất theo câu hỏi phụ
                              (m1 = số câu neo ở vòng 1) thay cho ngưỡng phân vị trên mọi câu (IterCOMP+ v2, D19)
+Cờ kiểm tra cài đặt lại (D27), mặc định là lựa chọn của nhóm:
+  normalize=False         -> bỏ min-max, cộng thẳng hai điểm gốc như công thức trong bài báo (D4)
+  score_with_title=False  -> chấm điểm riêng câu, không ghép tiêu đề tài liệu (D5)
+  inclusive=True          -> giữ câu có điểm >= phân vị k thay vì > (D6)
 
 Chỗ trống dùng được trong prompt judge: {question} {evidence} {previous_questions} (các câu hỏi phụ đã hỏi)
 và {candidate_titles} (tiêu đề các đoạn chưa có câu nào được chọn) — D19.
@@ -30,7 +34,7 @@ from ..data.schema import flatten_segments
 from ..llm import LLMClient
 from ..utils import fill, load_text
 from .base import CompressionResult, Compressor, render_context
-from .baselines import expand, segment_texts, select_by_percentile
+from .baselines import cache_key, expand, segment_texts, select_by_percentile
 from .scorer import Scorer, dual_scores
 
 UNANSWERABLE = {
@@ -101,6 +105,8 @@ class IterCOMP(Compressor):
         score_with_title: bool = True,
         judge_max_tokens: int = 160,
         novelty: float = 0.0,
+        normalize: bool = True,
+        inclusive: bool = False,
     ):
         assert query_mode in ("followup", "concat")
         assert novelty >= 0
@@ -112,6 +118,7 @@ class IterCOMP(Compressor):
         self.score_with_title = score_with_title
         self.judge_max_tokens = judge_max_tokens
         self.novelty = novelty
+        self.normalize, self.inclusive = normalize, inclusive
 
     def compress(self, sample) -> CompressionResult:
         question = sample["question"]
@@ -124,13 +131,14 @@ class IterCOMP(Compressor):
         trace, calls, stop = [], 0, "max_iter"
         judge_answer = None
         m_anchor = 0  # số câu neo ở vòng 1 (chỉ dùng khi novelty > 0)
+        key = cache_key(sample, self.score_with_title)
 
         for it in range(1, self.max_iter + 1):
-            scores = dual_scores(self.scorer, query, texts, self.lam, cache_key=sample["id"])
+            scores = dual_scores(self.scorer, query, texts, self.lam, cache_key=key, normalize=self.normalize)
             if self.novelty > 0 and it > 1:
                 picked = top_unselected(scores, selected, max(1, math.ceil(self.novelty * m_anchor)))
             else:
-                picked = select_by_percentile(scores, self.q)
+                picked = select_by_percentile(scores, self.q, self.inclusive)
                 if it == 1:
                     m_anchor = len(picked)
             new = expand(picked, segs, self.expand_neighbors) - selected

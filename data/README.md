@@ -19,13 +19,16 @@ python scripts/prepare_data.py --dataset hotpotqa --input data/raw/hotpot_dev_di
 python scripts/prepare_data.py --dataset 2wiki    --input data/raw/2wiki/dev.json --n 500
 python scripts/prepare_data.py --dataset musique  --input data/raw/musique_ans_v1.0_dev.jsonl --n 500
 python scripts/prepare_data.py --dataset vimqa    --hf nguyenlab/vimqa --hf-split validation --n 300
-python scripts/data_stats.py data/processed/*.jsonl > docs/data_stats.md
+# Cả 1.003 câu ViMQA (D27), kèm kiểm tra 300 câu cũ không đổi
+python scripts/prepare_data.py --dataset vimqa    --hf nguyenlab/vimqa --n 0 --output data/processed/vimqa_dev_full.jsonl --check-against data/processed/vimqa_dev300.jsonl
+python scripts/data_stats.py data/processed/*_dev500.jsonl data/processed/vimqa_dev_full.jsonl > docs/data_stats.md
 ```
 
 Kết quả: `data/processed/<dataset>_dev<n>.jsonl` + `<...>.ids.txt`. Schema xem `src/lm10/data/schema.py`.
 
 ## Lưu ý ViMQA
 
+- Không phải câu nào cũng nhiều bước: trong 300 câu đầu có 110 câu chỉ cần một đoạn văn. `hops` là số đoạn văn vàng của từng câu; trường `type` gốc luôn ghi `bridge` nên không dùng để phân loại.
 - ViMQA gồm cả câu hỏi yes/no và câu hỏi cần đáp án thông tin tự do. Với câu hỏi dạng "... phải không?", prompt `reader_vi.txt` yêu cầu trả lời `đúng` / `không`; các câu hỏi khác cần trả lời ngắn gọn theo bằng chứng, không ép mọi đáp án thành hai từ này.
 - Dataset có thêm config `gold_only` (chỉ giữ đoạn vàng) — dùng được thay cho phương pháp Oracle khi kiểm tra.
 - Giấy phép phi thương mại (NC): dùng cho đồ án được, phải trích dẫn Le et al., LREC 2022.

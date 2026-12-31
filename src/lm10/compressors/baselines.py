@@ -53,9 +53,15 @@ def expand(selected: Set[int], segs, k: int) -> Set[int]:
     return out
 
 
-def select_by_percentile(scores: List[float], q: float) -> Set[int]:
+def cache_key(sample: dict, with_title: bool) -> str:
+    """Khoá cache của scorer: cùng một mẫu nhưng có / không ghép tiêu đề là hai bộ văn bản khác nhau."""
+    return f"{sample['id']}|{'title' if with_title else 'plain'}"
+
+
+def select_by_percentile(scores: List[float], q: float, inclusive: bool = False) -> Set[int]:
+    """Câu có điểm > phân vị q (D6). inclusive=True: lấy >= như bất đẳng thức trong bài báo (D27)."""
     thr = percentile(scores, q)
-    chosen = {i for i, v in enumerate(scores) if v > thr}
+    chosen = {i for i, v in enumerate(scores) if (v >= thr if inclusive else v > thr)}
     if not chosen:  # nhiều điểm bằng nhau -> lấy >=
         chosen = {i for i, v in enumerate(scores) if v >= thr}
     return chosen
@@ -65,14 +71,16 @@ class SinglePassCompressor(Compressor):
     name = "single_pass"
 
     def __init__(self, scorer: Scorer, lam: float = 0.6, percentile: float = 90, expand_neighbors: int = 0,
-                 score_with_title: bool = True):
+                 score_with_title: bool = True, normalize: bool = True, inclusive: bool = False):
         self.scorer, self.lam, self.q = scorer, lam, percentile
         self.expand_neighbors, self.score_with_title = expand_neighbors, score_with_title
+        self.normalize, self.inclusive = normalize, inclusive
 
     def compress(self, sample):
         segs = flatten_segments(sample)
         texts = segment_texts(segs, self.score_with_title)
-        scores = dual_scores(self.scorer, sample["question"], texts, self.lam, cache_key=sample["id"])
-        chosen = expand(select_by_percentile(scores, self.q), segs, self.expand_neighbors)
+        scores = dual_scores(self.scorer, sample["question"], texts, self.lam,
+                             cache_key=cache_key(sample, self.score_with_title), normalize=self.normalize)
+        chosen = expand(select_by_percentile(scores, self.q, self.inclusive), segs, self.expand_neighbors)
         kept = sorted((segs[i][0], segs[i][1]) for i in chosen)
         return CompressionResult(text=render_context(sample, kept), kept=kept, info={"iterations": 1})

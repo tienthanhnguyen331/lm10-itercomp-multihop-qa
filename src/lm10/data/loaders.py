@@ -57,8 +57,10 @@ def _hotpot_like(path: str, dataset: str, lang: str) -> List[dict]:
                     "is_supporting": title in sf_titles,
                 }
             )
-        if dataset == "2wiki":
-            hops = len(sf_titles) or None  # 2 với comparison/inference/compositional, 4 với bridge_comparison
+        if dataset in ("2wiki", "vimqa"):
+            # 2Wiki: 2 với comparison/inference/compositional, 4 với bridge_comparison.
+            # ViMQA: khoảng 1/3 số câu chỉ cần MỘT đoạn văn, không phải câu nào cũng nhiều bước (D27).
+            hops = len(sf_titles) or None
         else:
             hops = 2
         out.append(

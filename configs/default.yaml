@@ -6,7 +6,7 @@ data:
   musique: data/processed/musique_dev500.jsonl
   2wiki: data/processed/2wiki_dev500.jsonl
   hotpotqa: data/processed/hotpotqa_dev500.jsonl
-  vimqa: data/processed/vimqa_dev300.jsonl
+  vimqa: data/processed/vimqa_dev_full.jsonl   # D27: đủ split validation; 300 câu đầu tiên vẫn ở vimqa_dev300.ids.txt
   tiny: tests/fixtures/tiny.jsonl          # 3 mẫu tự tạo để chạy thử
 
 # Reader (và judge nếu judge_llm: null). Endpoint OpenAI-compatible: vLLM / Ollama / API.
@@ -134,14 +134,41 @@ methods:
     percentile: auto
     max_iter: 5
     use_answerability: true
-    judge_prompt: prompts/answerability_en_paper_history.txt
+    judge_prompt: "prompts/answerability_{lang}_paper_history.txt"
   itercomp_no_judge_nohistory:
     base: itercomp
     lam: 0.6
     percentile: auto
     max_iter: 5
     use_answerability: false
-    judge_prompt: prompts/followup_only_en_nohistory.txt
+    judge_prompt: "prompts/followup_only_{lang}_nohistory.txt"
+  # --- Kiểm tra cài đặt lại IterCOMP (D27, 31/12): những chỗ nhóm tự chọn vì bài báo không nói rõ ---
+  # Trả lời câu hỏi "có phải nhóm cài IterCOMP yếu đi rồi mới hơn được không?". Chỉ để kiểm tra, KHÔNG dùng để chọn cấu hình:
+  # bảng chính vẫn dùng itercomp và itercomp_plus_v2. Cách đọc đã chốt trước khi chạy: docs/decisions.md, D27.
+  itercomp_raw_scores:          # chỉ bỏ chuẩn hoá min-max (D4), mọi thứ khác giữ nguyên
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: true
+    normalize: false
+  itercomp_literal:             # đúng từng chữ của bài báo: không min-max, không ghép tiêu đề khi chấm điểm, ngưỡng >=
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    use_answerability: true
+    normalize: false
+    score_with_title: false
+    inclusive: true
+  itercomp_plus_v2_raw_scores:  # IterCOMP+ với cách chấm điểm của itercomp_raw_scores, để so hai bên cùng điều kiện
+    base: itercomp
+    lam: 0.6
+    percentile: auto
+    max_iter: 5
+    judge_max_tokens: 256
+    judge_prompt: "prompts/answerability_{lang}_titles.txt"
+    normalize: false
   llmlingua2:
     model_name: microsoft/llmlingua-2-xlm-roberta-large-meetingbank
     rate: 0.2                # số tạm. Đặt theo D14 cho từng bộ: --set methods.llmlingua2.rate=<Ratio IterCOMP>

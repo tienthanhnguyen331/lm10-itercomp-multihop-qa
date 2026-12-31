@@ -37,6 +37,9 @@ ABLATION = [
     ("abl_iter3", r"$T$=3"),
     ("itercomp_no_judge", "w/o answerability judge"),
     ("single_pass", "w/o iteration (Single-pass)"),
+    ("single_pass_matched", "Single-pass, tokens of IterCOMP+"),              # D27
+    ("itercomp_raw_scores", "w/o min-max normalization"),                     # D27
+    ("itercomp_literal", r"w/o min-max and titles, $\geq P_k$"),              # D27: đúng từng chữ của bài báo
     ("itercomp_plus_neighbors_only", r"+ neighbor sentences ($\pm$1)"),   # v1 (D21): kết quả âm
     ("itercomp_plus_concat_only", "+ question in every query"),
     ("itercomp_plus", "+ both"),

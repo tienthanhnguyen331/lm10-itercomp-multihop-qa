@@ -59,13 +59,14 @@ def _data_rows(path):
     return _read_any(path)
 
 
-def hub_download_raw(repo_id, split="validation", config=None):
+def hub_download_raw(repo_id, split="validation", config=None, exclude=()):
     """Dự phòng khi thư viện `datasets` không dùng được (vLLM ghim huggingface-hub khác phiên bản):
     lấy thẳng file dữ liệu của split bằng huggingface_hub rồi gộp thành 1 file JSONL trong data/raw/."""
     from huggingface_hub import HfApi, hf_hub_download
 
     files = HfApi().list_repo_files(repo_id, repo_type="dataset")
-    data_files = [f for f in files if f.lower().endswith((".parquet", ".jsonl", ".json"))]
+    data_files = [f for f in files if f.lower().endswith((".parquet", ".jsonl", ".json"))
+                  and not any(x in f.lower() for x in exclude)]  # exclude: file của config khác trong cùng dataset
     cands = []
     for key in (split, "valid", "dev"):
         cands = [f for f in data_files if key in os.path.basename(f).lower()]
