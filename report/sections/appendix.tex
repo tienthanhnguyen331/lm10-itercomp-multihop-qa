@@ -1,7 +1,114 @@
 % Owners: TV1 (prompts), TV2 (data examples), TV4 (detailed results, error examples).
 \section{Prompts}
 \label{app:prompts}
-TODO(TV1): judge and reader prompts (\texttt{prompts/answerability\_en.txt}, \texttt{prompts/reader\_en.txt}).
+These are the English prompts, with line breaks added to fit the column. The other two controls add or remove the list of previous questions. The Vietnamese prompts are translations, and all prompt files are in the released code.
+
+\paragraph{IterCOMP judge.}
+{\scriptsize
+\begin{verbatim}
+You are judging whether the information below is
+enough to answer a multi-hop question.
+
+Question: {question}
+
+Information:
+{evidence}
+
+Decide if the Information, with no outside
+knowledge, is enough to answer the Question. Count
+it as enough if it states the answer directly, or if
+the answer can be worked out by combining several of
+its statements.
+- If it is enough, set "answer" to "answerable" and
+  leave "follow_up_question" empty.
+- If it is not enough, set "answer" to
+  "unanswerable" and write ONE specific follow-up
+  question that asks for the single most important
+  missing piece of information.
+
+Respond with JSON only, without any other text:
+{"answer": "answerable or unanswerable",
+"follow_up_question": "..."}
+\end{verbatim}}
+
+\paragraph{\itercompplus{} judge.}
+{\scriptsize
+\begin{verbatim}
+You are checking whether the evidence below is
+sufficient to answer a multi-hop question.
+
+Question: {question}
+
+Evidence:
+{evidence}
+
+Titles of other documents that are available but not
+yet retrieved:
+{candidate_titles}
+
+Previous follow-up questions (already searched):
+{previous_questions}
+
+Instructions:
+- If the evidence is sufficient, put the short
+  answer in "answer" and leave "follow_up_question"
+  empty.
+- If it is not sufficient, set "answer" to
+  "unanswerable", describe what is missing in
+  "missing_information", and write ONE follow-up
+  question that would find the missing information.
+- The follow-up question must be different from
+  every previous follow-up question. If one of the
+  not-yet-retrieved documents probably holds the
+  missing information, name its title in the
+  follow-up question.
+
+Respond with JSON only, without any extra
+explanation:
+{"answer": "...", "missing_information": "...",
+"follow_up_question": "..."}
+\end{verbatim}}
+
+\paragraph{Control without the verdict, with question history.}
+{\scriptsize
+\begin{verbatim}
+You are helping gather supporting evidence to answer
+a multi-hop question.
+
+Question: {question}
+
+Information:
+{evidence}
+
+Previous follow-up questions:
+{previous_questions}
+
+Write ONE specific follow-up question to retrieve
+additional relevant information or verify
+intermediate facts needed to answer the Question.
+- Always produce a non-empty follow-up question,
+  even if the Information seems sufficient.
+- Do not repeat the Question or any Previous
+  follow-up questions; ask about a different entity,
+  step, or supporting detail.
+
+Respond with JSON only, without any other text:
+{"follow_up_question": "..."}
+\end{verbatim}}
+
+\paragraph{Reader (all methods).}
+{\scriptsize
+\begin{verbatim}
+Answer the question based on the given documents.
+Only give me the answer and do not output any other
+words.
+
+Documents:
+{context}
+
+Question: {question}
+Answer:
+\end{verbatim}}
 
 \section{Data Examples}
 \paragraph{ViMQA (Vietnamese).} \emph{Question:} Diego Maradona nhỏ tuổi hơn Rutherford B. Hayes phải không? \emph{Answer:} đúng. The supporting passages give Maradona's birth year as 1960 and Hayes's as 1822. This example comes from the ViMQA validation set \citep{le-etal-2022-vimqa}; the public dataset is available at \url{https://huggingface.co/datasets/nguyenlab/vimqa} under CC BY-NC-SA 4.0.
