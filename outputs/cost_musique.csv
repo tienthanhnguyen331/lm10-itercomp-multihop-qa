@@ -1,0 +1,13 @@
+dataset,method,n,llm_calls,reader_tokens,judge_tokens,total_tokens,vs_raw,same_context,tokenizer
+musique,raw,500,1.0,2455.7,0.0,2455.7,1.0,,meta-llama/Llama-3.1-8B-Instruct
+musique,single_pass,500,1.0,369.9,0.0,369.9,0.151,,meta-llama/Llama-3.1-8B-Instruct
+musique,llmlingua2,500,1.0,596.8,0.0,596.8,0.243,,meta-llama/Llama-3.1-8B-Instruct
+musique,longllmlingua,500,1.0,526.0,0.0,526.0,0.214,,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp,500,3.21,496.6,1323.4,1820.0,0.741,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_history,500,3.48,533.7,1654.7,2188.4,0.891,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_no_judge_nohistory,500,4.23,612.6,1902.7,2515.2,1.024,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_no_judge,500,4.73,680.3,2412.1,3092.4,1.259,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_plus_v2,500,4.75,652.4,3048.3,3700.7,1.507,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_raw_scores,500,3.13,490.3,1263.3,1753.7,0.714,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_literal,500,3.11,487.9,1253.4,1741.3,0.709,1.0,meta-llama/Llama-3.1-8B-Instruct
+musique,itercomp_plus_v2_raw_scores,500,4.76,652.8,3067.4,3720.2,1.515,1.0,meta-llama/Llama-3.1-8B-Instruct

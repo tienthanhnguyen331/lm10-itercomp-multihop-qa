@@ -1,0 +1,13 @@
+dataset,method,n,llm_calls,reader_tokens,judge_tokens,total_tokens,vs_raw,same_context,tokenizer
+2wiki,raw,500,1.0,1013.6,0.0,1013.6,1.0,,meta-llama/Llama-3.1-8B-Instruct
+2wiki,single_pass,500,1.0,222.0,0.0,222.0,0.219,,meta-llama/Llama-3.1-8B-Instruct
+2wiki,llmlingua2,500,1.0,302.8,0.0,302.8,0.299,,meta-llama/Llama-3.1-8B-Instruct
+2wiki,longllmlingua,500,1.0,237.7,0.0,237.7,0.235,,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp,500,2.54,257.8,585.5,843.3,0.832,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_history,500,2.74,280.2,780.4,1060.7,1.046,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_no_judge_nohistory,500,4.06,367.2,1160.7,1527.9,1.507,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_no_judge,500,4.84,423.8,1654.4,2078.2,2.05,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_plus_v2,500,4.85,430.8,2215.7,2646.5,2.611,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_raw_scores,500,2.53,255.4,579.9,835.4,0.824,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_literal,500,2.58,265.5,612.3,877.8,0.866,1.0,meta-llama/Llama-3.1-8B-Instruct
+2wiki,itercomp_plus_v2_raw_scores,500,4.8,423.0,2167.6,2590.7,2.556,1.0,meta-llama/Llama-3.1-8B-Instruct
