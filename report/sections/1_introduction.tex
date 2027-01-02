@@ -1,13 +1,11 @@
-% Owner: TV1 (S2.3). 0.75 column. Numbers checked against outputs/ at commit 70db13c.
+% Owner: TV1 (S2.3). Problem, motivation, goal, contributions. Numbers: outputs/ after the D27 runs.
 \section{Introduction}
-Multi-hop questions combine facts from several documents. Sending every candidate document to a large language model is costly, and distractors can mislead it. Prompt compression shortens the context first, but most methods never revisit what they dropped \citep{jiang-etal-2023-llmlingua,pan-etal-2024-llmlingua}. This is risky because evidence for a later hop may share few words with the question. IterCOMP \citep{yun-kim-2026-itercomp} works in rounds instead. It keeps high-scoring sentences, asks an LLM judge whether they are enough to answer, and searches again with a follow-up question if they are not.
+\input{sections/fig_example}
+Multi-hop questions combine facts from several documents. Giving every candidate document to an LLM is costly, and distractors can mislead it. Prompt compression shortens the context first, but most methods score it only once \citep{jiang-etal-2023-llmlingua,pan-etal-2024-llmlingua}. This is risky because evidence for a later hop may share few words with the question. IterCOMP \citep{yun-kim-2026-itercomp} therefore works in rounds. It keeps high-scoring sentences, asks an LLM judge whether they are enough to answer, and if not, searches again with a follow-up question.
 
-We re-implement IterCOMP and find that this loop often ends too early. The judge accepts the evidence in 48\% of MuSiQue, 76\% of 2WikiMultiHopQA, and 86\% of HotpotQA runs, yet only about half of these runs hold all gold evidence. Almost all other runs end because the judge repeats a question that it has already asked.
-
-Our contributions are:
+Our goal is to test whether this loop really helps, in English and Vietnamese, and to improve it. We find that it often ends too early. In English, the judge accepts the evidence in 48--86\% of the runs, yet only about half of the accepted contexts hold all gold evidence. Our contributions are:
 \begin{itemize}
-  \item a re-implementation of IterCOMP, compared with five baselines (Selective-Context on MuSiQue only) and an oracle on three English datasets;
-  \item \itercompplus{}, which changes only the judge prompt and gains 7.5--9.5 F1 points over IterCOMP. It also beats the best IterCOMP threshold that we tried on each dataset by 4.5--5.4 points;
-  \item an ablation that explains this gain. Dropping the judge's verdict adds 6.1--7.5 points on its own, the opposite of what the original paper reports on MuSiQue. Showing the judge its earlier questions adds 1.6--3.3 points. Together, the two changes match \itercompplus{};
-  \item an evaluation on Vietnamese questions from ViMQA, with analyses by hop count and error type.
+  \item a re-implementation of IterCOMP, compared with up to five baselines and an oracle on three English datasets and on Vietnamese ViMQA;
+  \item \itercompplus{}, which changes only the judge prompt and gains 7.5--9.5 F1 points over IterCOMP in English and 3.7 in Vietnamese;
+  \item an analysis of where the gain comes from, when extra rounds hurt, and what they cost.
 \end{itemize}

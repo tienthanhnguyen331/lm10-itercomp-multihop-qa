@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+ & \multicolumn{3}{c}{MuSiQue} & \multicolumn{3}{c}{2Wiki} & \multicolumn{3}{c}{HotpotQA} & \multicolumn{3}{c}{ViMQA} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Method & EM & F1 & Ratio & EM & F1 & Ratio & EM & F1 & Ratio & EM & F1 & Ratio \\
+\midrule
+Oracle & 51.60 & 61.95$^\dagger$ & .137 & 60.20 & 69.79$^\dagger$ & .393 & 59.20 & 76.34$^\dagger$ & .163 & 54.94 & 73.37$^\dagger$ & .180 \\
+\midrule
+Raw & 29.00 & 39.18 & 1.00 & 43.00 & 53.29 & 1.00 & 52.20 & \textbf{68.63} & 1.00 & 43.97 & 60.53 & 1.00 \\
+Single-pass & 22.60 & 31.78$^\dagger$ & .133 & 37.80 & 43.09$^\dagger$ & .186 & 43.60 & 57.79$^\dagger$ & .132 & 42.97 & 59.66 & .132 \\
+\quad same budget & 28.40 & 38.63 & .252 & 43.00 & 51.19 & .403 & 45.80 & 61.69$^\dagger$ & .243 & 46.16 & 63.06 & .178 \\
+Selective-Context & 8.60 & 14.85$^\dagger$ & .224 & – & – & – & – & – & – & – & – & – \\
+LLMLingua-2 & 15.20 & 24.10$^\dagger$ & .227 & 30.60 & 39.00$^\dagger$ & .272 & 28.80 & 40.48$^\dagger$ & .177 & 26.32 & 36.97$^\dagger$ & .209 \\
+LongLLMLingua & 23.20 & 34.12$^\dagger$ & .199 & 25.20 & 31.50$^\dagger$ & .205 & 35.20 & 50.58$^\dagger$ & .146 & – & – & – \\
+IterCOMP & 26.00 & 36.98 & .185 & 42.60 & 49.71 & .223 & 45.20 & 60.07$^\dagger$ & .142 & 44.87 & 61.81 & .144 \\
+\quad same budget & 28.60 & 39.44 & .260 & 42.40 & 50.45 & .435 & 47.20 & 63.09$^\dagger$ & .258 & 47.26 & 64.18$^\dagger$ & .202 \\
+\itercompplus{} (ours) & 34.60 & \textbf{46.14}$^\dagger$ & .249 & 48.80 & \textbf{59.21}$^\dagger$ & .403 & 52.00 & 67.59 & .239 & 48.16 & \textbf{65.53}$^\dagger$ & .178 \\
+\bottomrule
+\end{tabular}
+\caption{EM, F1 (\%), and Ratio. ``Same budget'' lowers $k$ until the method keeps at least as many tokens as \itercompplus{}. Bold: best F1 without gold evidence. $^\dagger$: F1 differs from Raw ($p<0.05$).}
+\label{tab:main}
+\end{table*}

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llcccc}
+\toprule
+Verdict & History & MuSiQue & 2Wiki & HotpotQA & ViMQA \\
+\midrule
+yes & no & 36.98 & 49.71 & 60.07 & 61.81 \\
+yes & yes & 38.54 & 52.97$^\dagger$ & 61.79$^\dagger$ & 62.63 \\
+no & no & 43.08$^\dagger$ & 57.17$^\dagger$ & 66.56$^\dagger$ & 66.26$^\dagger$ \\
+no & yes & 46.08$^\dagger$ & 59.80$^\dagger$ & 68.42$^\dagger$ & 67.38$^\dagger$ \\
+\midrule
+\multicolumn{2}{l}{\itercompplus{}} & 46.14$^\dagger$ & 59.21$^\dagger$ & 67.59$^\dagger$ & 65.53$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\caption{F1 with and without the verdict and question history (row 1: IterCOMP). $^\dagger$: differs from it ($p<0.05$).}
+\label{tab:controls}
+\end{table}

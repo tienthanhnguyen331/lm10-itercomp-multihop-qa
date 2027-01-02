@@ -110,14 +110,45 @@ Question: {question}
 Answer:
 \end{verbatim}}
 
-\section{Data Examples}
-\paragraph{ViMQA (Vietnamese).} \emph{Question:} Diego Maradona nhỏ tuổi hơn Rutherford B. Hayes phải không? \emph{Answer:} đúng. The supporting passages give Maradona's birth year as 1960 and Hayes's as 1822. This example comes from the ViMQA validation set \citep{le-etal-2022-vimqa}; the public dataset is available at \url{https://huggingface.co/datasets/nguyenlab/vimqa} under CC BY-NC-SA 4.0.
+\section{Setup Details}
+\label{app:setup}
+\paragraph{Inference.} Both LLMs run in FP16 on two Kaggle T4 GPUs (tensor parallelism 2, 16 concurrent workers). The output is limited to 32 tokens for the reader, 160 for the IterCOMP judge, and 256 for the \itercompplus{} judge. BGE-M3 runs in FP16 through FlagEmbedding.\footnote{\url{https://github.com/FlagOpen/FlagEmbedding}} Token counts use the tokenizers in Hugging Face Transformers \citep{wolf-etal-2020-transformers}. If no sentence lies above $P_k$, we keep the sentences that reach it. Stopping on a repeated question costs nothing under deterministic decoding, because the same query would lead to the same question again.
 
-\paragraph{MuSiQue (English).} \emph{Question:} What administrative territorial entity is the owner of Ciudad Deportiva located? \emph{Answer:} Tamaulipas. The supporting passages connect Ciudad Deportiva to Nuevo Laredo and identify Nuevo Laredo Municipality as part of Tamaulipas. This example is from MuSiQue-Ans \citep{trivedi-etal-2022-musique}; the dataset and its CC BY 4.0 license are available at \url{https://github.com/StonyBrookNLP/MuSiQue}.
+\paragraph{Baselines.} LLMLingua-2 uses \texttt{xlm-\allowbreak roberta-\allowbreak large-\allowbreak meetingbank}. It keeps fewer tokens than its target rate suggests, so we searched for the rates that match IterCOMP under a simple token count: 0.35 on MuSiQue, 0.40 on 2Wiki, and 0.30 on HotpotQA and ViMQA. LongLLMLingua uses \texttt{Llama-2-7b-hf} \citep{touvron-etal-2023-llama2} at rates 0.20, 0.18, and 0.12 on MuSiQue, 2Wiki, and HotpotQA. Selective-Context uses GPT-2 \citep{radford-etal-2019-language} at the phrase level and removes 85\% of the phrases. Counted with the reader's tokenizer, LLMLingua-2 keeps slightly more than IterCOMP (Table~\ref{tab:main}), which favors it. We run the released code of these methods.\footnote{\url{https://github.com/microsoft/LLMLingua} and \url{https://github.com/liyucheng09/Selective_Context}} LongLLMLingua is left out on ViMQA because its compressor is an English model, and Selective-Context runs only on MuSiQue.
+
+\paragraph{Scoring.} Before we compute EM and F1, we apply NFC and lowercasing and remove punctuation, English articles, and extra spaces. Yes/no answers need an exact match. One side effect is that ``3.5'' and ``35'' count as equal.
+
+\paragraph{Licenses.} HotpotQA is released under CC BY-SA 4.0, MuSiQue under CC BY 4.0, and ViMQA under CC BY-NC-SA 4.0. The 2Wiki repository declares Apache-2.0 but states no separate license for its data archive.
+
+\section{Data Examples}
+\paragraph{ViMQA (Vietnamese).} \emph{Question:} Diego Maradona nhỏ tuổi hơn Rutherford B. Hayes phải không? \emph{Answer:} đúng. The supporting passages give Maradona's birth year as 1960 and Hayes's as 1822. This example comes from the ViMQA validation set \citep{le-etal-2022-vimqa}; the public dataset is available at \url{https://huggingface.co/datasets/nguyenlab/vimqa}.
+
+\paragraph{MuSiQue (English).} \emph{Question:} What administrative territorial entity is the owner of Ciudad Deportiva located? \emph{Answer:} Tamaulipas. The supporting passages connect Ciudad Deportiva to Nuevo Laredo and identify Nuevo Laredo Municipality as part of Tamaulipas. This example is from MuSiQue-Ans \citep{trivedi-etal-2022-musique}, available at \url{https://github.com/StonyBrookNLP/MuSiQue}.
+
+\section{Detailed Results}
+\label{app:details}
+% Figure: python scripts/plot_tradeoff.py, then copy outputs/figs/f1_at_budget.png into report/figs/.
+% Called at the start of this section so that it tops the next page.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/f1_at_budget.png}
+\caption{F1 against the share of context tokens kept. Along a line, only $k$ changes. Vertical lines show the gap between \itercompplus{} and a single pass that keeps at least as many tokens, with its 95\% CI (paired bootstrap). All panels span 20 points.}
+\label{fig:budget}
+\end{figure*}
+\paragraph{Ablation on MuSiQue.} We fixed the design of \itercompplus{} before running the controls in Table~\ref{tab:controls}. Table~\ref{tab:ablation} adds single changes to $\lambda$, $k$, and $T$. Loosening $k$ from 95 to 80 raises the F1 of IterCOMP from 29.53 to 40.79 but triples the context. A second round adds 4.35 points, and further rounds add less than one. Semantic scores alone beat the dual score by 3.36 points ($p=0.03$, uncorrected), whereas the original paper finds them about equal. Our first variant of \itercompplus{} added the neighbors of each selected sentence, put the original question into every query, or did both. None of these helped.
+\input{tables/ablation}
+
+\paragraph{Hop count and cost.} Table~\ref{tab:hops} gives the scores by hop count and Table~\ref{tab:cost} the tokens read.
+\input{tables/hops}
+\input{tables/cost}
+
+\paragraph{Budgets and baselines.} In column order, the same-budget rows of Table~\ref{tab:main} use $k=80$, $64$, $80$, and $86$ for Single-pass and $k=85$, $65$, $80$, and $85$ for IterCOMP. Figure~\ref{fig:budget} shows how F1 changes with the context kept. In English, \itercompplus{} beats IterCOMP at every $k$ that we tried, by at least 4.49 points ($p<0.02$). LongLLMLingua is weakest on 2Wiki, where only 21\% of its outputs still contain the answer string (LLMLingua-2: 43\%).
 
 \section{Error Examples}
 \label{app:error-examples}
-\begin{table}[t]
+\paragraph{Procedure.} We drew 80 of the 370 MuSiQue questions with EM 0 under IterCOMP (seed 42). For each one, an annotator read the question, the accepted answers, the prediction, the follow-up questions, and the compressed context, with AI assistance, and chose the main cause. \textbf{E1}: gold evidence was filtered out. \textbf{E2}: the judge accepted incomplete evidence. \textbf{E3}: a follow-up question repeated an earlier one or asked about the wrong entity. \textbf{E4}: the loop reached $T=5$ without full evidence. \textbf{E5}: the evidence was complete but the answer was wrong. \textbf{E6}: the answer was right but in another form. \textbf{E7}: the question was ambiguous or the reference was wrong. The two annotators labeled the 20 shared items independently.
+
+\begin{table}[!ht]
 \centering
 \small
 \begin{tabular}{llrr}
@@ -133,11 +164,11 @@ E6 & Answer format & 14 & 17.5\% \\
 E7 & Ambiguous item or reference & 7 & 8.8\% \\
 \bottomrule
 \end{tabular}
-\caption{Pooled primary error distribution across 80 sampled MuSiQue IterCOMP EM failures (TV4 rows 1--50; TV2 rows 31--80; 70.0\% raw agreement and Cohen's $\kappa=0.610$ on the 20 overlapping items, resolved with TV4's primary label).}
+\caption{Pooled primary error distribution across 80 sampled MuSiQue IterCOMP EM failures (one annotator labeled items 1--50, the other items 31--80; 70.0\% raw agreement and Cohen's $\kappa=0.610$ on the 20 shared items, for which we use the first annotator's label).}
 \label{tab:error-codes}
 \end{table}
-\paragraph{Repeated follow-up (E3).} In \texttt{2hop\_\_543050\_245420}, the question asks which city borders the area containing Bella Vista High School. IterCOMP retrieves Fair Oaks, then repeats the school-location query. IterCOMP+ asks ``What city is Fair Oaks located in?'' and adds seven sentences, including one identifying Citrus Heights as its northern neighbor.
+\paragraph{Repeated follow-up (E3).} In \texttt{2hop\_\_\allowbreak543050\_\allowbreak245420}, the question asks which city borders the area containing Bella Vista High School. IterCOMP retrieves Fair Oaks, then repeats the school-location query. IterCOMP+ asks ``What city is Fair Oaks located in?'' and adds seven sentences, including one identifying Citrus Heights as its northern neighbor.
 
 \paragraph{Reader inference (E5).} In \texttt{4hop3\_\_668721\_\allowbreak132409\_\allowbreak146285\_\allowbreak35031}, the question asks how the urban area where Alexander Golitzen died ranks in California. The retained context identifies San Diego and explicitly ranks its urban area third. The reader answers fourth.
 
-\paragraph{Answer format (E6).} In \texttt{2hop\_\_461639\_83837}, the reader names ``Luke Bryan and Karen Fairchild'' as the performers of \emph{Home Alone Tonight}. The question already identifies Luke Bryan via another song and asks only for his duet partner, Karen Fairchild. Including both names causes the EM failure.
+\paragraph{Answer format (E6).} In \texttt{2hop\_\_\allowbreak461639\_\allowbreak83837}, the reader names ``Luke Bryan and Karen Fairchild'' as the performers of \emph{Home Alone Tonight}. The question already identifies Luke Bryan via another song and asks only for his duet partner, Karen Fairchild. Including both names causes the EM failure.

@@ -1,0 +1,17 @@
+% Figure 1 (TV4). Real MuSiQue question 2hop__822965_165304. Called in the introduction so that it appears at the top right of page 1.
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\footnotesize
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=left, text width=0.95\columnwidth, inner sep=3pt},
+  arr/.style={->, >=Stealth, thick}]
+  \node[box, fill=gray!8] (in) {\textbf{Input.} \emph{Question:} Who is the child of the actor who is a cast member of \emph{Love in Pawn}?\\ \emph{Documents:} 20 paragraphs, 2,122 tokens};
+  \node[box, below=5pt of in] (mid) {\textbf{Ideal compressed context} (83 tokens)\\ \emph{Love in Pawn} is a 1953 British comedy film [\dots] starring \underline{Bernard Braden} and \underline{Barbara Kelly}.\\ \emph{B-And-B} was a British sitcom starring \underline{Bernard Braden}, his wife \underline{Barbara Kelly} and their daughter \textbf{Kim Braden}.};
+  \node[box, fill=gray!8, below=5pt of mid] (out) {\textbf{Desired output:} Kim Braden};
+  \draw[arr] (in) -- (mid);
+  \draw[arr] (mid) -- (out);
+\end{tikzpicture}
+\caption{From MuSiQue \citep{trivedi-etal-2022-musique}. Given all paragraphs, our reader wrongly says Bernard Braden.}
+\label{fig:example}
+\end{figure}

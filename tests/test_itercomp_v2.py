@@ -192,6 +192,6 @@ def test_make_tables_uses_v2_and_tolerates_a_missing_baseline(tmp_path):
         Runner(cfg, m, "tiny", llm=MockLLM(smoke_responder), scorer=TfidfScorer()).run(
             "tests/fixtures/tiny.jsonl", str(tmp_path / "musique" / m), verbose=False)
     main_tex = mt.main_table(str(tmp_path), ["musique"], "raw", "c", "l")
-    assert main_tex.count("IterCOMP") == 2 and "IterCOMP+ (ours)" in main_tex
+    assert main_tex.count("IterCOMP") == 1 and r"\itercompplus{} (ours)" in main_tex
     abl = mt.ablation_table(str(tmp_path))
-    assert "+ both" in abl and "IterCOMP+ (ours)" in abl
+    assert "+ both" in abl and r"\itercompplus{}" in abl

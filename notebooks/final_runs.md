@@ -140,6 +140,7 @@ COMMANDS = [
     "python scripts/recount_tokens.py --tokenizer meta-llama/Llama-3.1-8B-Instruct outputs/musique/*/predictions.jsonl outputs/2wiki/*/predictions.jsonl outputs/hotpotqa/*/predictions.jsonl",
     "python scripts/recount_tokens.py --config configs/vi.yaml --tokenizer Qwen/Qwen2.5-7B-Instruct outputs/vimqa/*/predictions.jsonl",
     "python scripts/make_tables.py",
+    "python scripts/plot_tradeoff.py",
     "python scripts/final_checks.py --write",
     "python scripts/data_stats.py data/processed/musique_dev500.jsonl data/processed/2wiki_dev500.jsonl data/processed/hotpotqa_dev500.jsonl data/processed/vimqa_dev_full.jsonl",
 ]
@@ -157,4 +158,12 @@ COMMANDS = [
 | IterCOMP | 0.183 / 0.217 / 0.138 | 0.185 / 0.223 / 0.142 |
 | IterCOMP+ | 0.247 / 0.396 / 0.234 | 0.249 / 0.403 / 0.239 |
 
-Xong thì chép `outputs/tables/*.tex` vào `report/tables/` như mọi lần. Thành gắn tag: `git tag results-final && git push origin results-final`.
+Xong thì `git pull` về máy, chép bảng và hình vào báo cáo rồi dò lại các con số trong phần chữ:
+
+```
+cp outputs/tables/*.tex report/tables/
+cp outputs/figs/f1_at_budget.png report/figs/
+python scripts/check_report_numbers.py
+```
+
+Dòng nào báo `SAI` thì sửa con số đó trong `report/sections/`. Thành gắn tag: `git tag results-final && git push origin results-final`.

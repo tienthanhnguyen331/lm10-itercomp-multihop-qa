@@ -1,3 +1,3 @@
-% Owner: TV1 (S3.1). 0.25 column. Numbers from outputs/ at commit 70db13c.
+% Owner: TV1 (S3.1). 0.25 column. Updated 02/01/2027 after the D27 runs.
 \section{Summarization of the Proposed Method}
-\itercompplus{} keeps the scorer, thresholds, and loop of IterCOMP and rewrites only the judge prompt. The judge must write the answer before it may stop, must not repeat an earlier question, and sees the titles of unused documents. No training is needed. F1 rises over IterCOMP by 9.16 points on MuSiQue, 7.52 on HotpotQA, and 9.50 on 2Wiki (all $p<0.001$), and by 2.93 on ViMQA ($p=0.036$). The price is 3.7--4.9 LLM calls per question instead of 2.3--3.2. On the English datasets, a simpler prompt that asks only for the next question and lists the earlier ones matches it.
+\itercompplus{} keeps the scorer and the loop of IterCOMP and rewrites only the judge prompt. The judge must write the answer before it may stop, must not repeat a question, and sees the titles of unused documents. F1 rises by 7.52--9.50 points in English and 3.72 in Vietnamese, at 3.6--4.9 LLM calls per question instead of 2.3--3.2.

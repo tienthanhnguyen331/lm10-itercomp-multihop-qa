@@ -1,0 +1,22 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & MuSiQue & 2Wiki & HotpotQA & ViMQA \\
+\midrule
+Raw & 1.00 & 1.00 & 1.00 & 1.00 \\
+Single-pass & 0.15 & 0.22 & 0.16 & 0.18 \\
+LLMLingua-2 & 0.24 & 0.30 & 0.21 & 0.25 \\
+LongLLMLingua & 0.21 & 0.23 & 0.17 & – \\
+IterCOMP & 0.74 & 0.83 & 0.50 & 0.55 \\
++ history & 0.89 & 1.05 & 0.60 & 0.64 \\
+no verdict & 1.02 & 1.51 & 1.01 & 0.97 \\
+no verdict + history & 1.26 & 2.05 & 1.39 & 1.45 \\
+\itercompplus{} & 1.51 & 2.61 & 1.61 & 1.10 \\
+\bottomrule
+\end{tabular}
+\caption{All input tokens of the judge and the reader per question, relative to Raw, counted with the reader's tokenizer.}
+\label{tab:cost}
+\end{table}

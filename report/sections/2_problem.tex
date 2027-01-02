@@ -1,28 +1,9 @@
-% Owner: TV4 (S1.21). <= 0.5 column + Figure 1 (real 2-hop MuSiQue example; styling coordinated with TV2).
+% Owner: TV4 (S1.21). Statement, input/output, example, scope (required by the course). Figure 1 is in fig_example.tex. TV4 please review.
 \section{Problem Description}
-In multi-hop question answering, each instance contains a question $q$, candidate documents $D=\{d_1,\dots,d_n\}$, and a set $A$ of accepted answers including aliases. Our samples have up to 20 documents in MuSiQue and up to 10 in HotpotQA, 2WikiMultiHopQA, and ViMQA.
-A few sentences provide the supporting facts. Distractors increase input length and can make it harder for the reader to identify those facts.
+\paragraph{Problem statement.} A multi-hop question needs facts from several documents. An LLM that reads all candidate documents pays for every token and can be misled by irrelevant text. Prompt compression removes that text first. The goal is to keep the answers correct while the LLM reads less.
 
-A prompt compressor $C$ maps $(q, D)$ to a shorter context $D' = C(q, D)$, which is then passed to a fixed reader LLM $R$ to produce a predicted answer $\hat{a} = R(q, D')$.
-The objective is to maximise answer quality---measured by Exact Match (EM) and token-level F1 against $A$---while minimising the token compression ratio $\mathrm{Ratio} = |D'| / |D|$.
-Evidence for later hops may share few words with $q$. Identifying a bridge entity can reveal which sentence to retrieve next (Figure~\ref{fig:example}).
-Single-pass compressors that score sentences solely against $q$ therefore risk discarding downstream evidence.
+\paragraph{Input and output.} The input is a question $q$ and candidate documents $D=\{d_1,\dots,d_n\}$. A compressor $C$ outputs a shorter context $D'=C(q,D)$, from which a reader LLM $R$ outputs a short answer $\hat{a}=R(q,D')$. Constraints: $D'$ contains only text from $D$, $C$ never sees the answer or the gold evidence, and $R$ is the same for every compressor. We measure answers by exact match (EM) and token F1, and compression by $\mathrm{Ratio}=|D'|/|D|$.
 
-\begin{figure}[t]
-\centering
-\small
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=left, text width=0.92\columnwidth, inner sep=4pt},
-  arr/.style={->, >=Stealth, thick}
-]
-  \node[box] (q) {\textbf{Question $q$:} Who is the child of the actor who is a cast member of \emph{Love in Pawn}?};
-  \node[box, below=6pt of q] (e1) {\textbf{Hop 1} (\emph{Love in Pawn}): \emph{Love in Pawn} is a 1953 British comedy film directed by Charles Saunders and starring \underline{Bernard Braden} and \underline{Barbara Kelly}.};
-  \node[box, below=6pt of e1] (e2) {\textbf{Hop 2} (\emph{B-And-B}): \emph{B-And-B} was a British sitcom starring \underline{Bernard Braden}, his wife \underline{Barbara Kelly} and their daughter \textbf{Kim Braden}.};
-  \node[box, below=6pt of e2, draw=none, inner sep=2pt] (a) {\textbf{Answer $a$:} Kim Braden};
-  \draw[arr] (q) -- (e1);
-  \draw[arr] (e1) -- (e2);
-  \draw[arr] (e2) -- (a);
-\end{tikzpicture}
-\caption{In MuSiQue question \texttt{2hop\_\_822965\_165304}, the actors' names connect the film to the sentence naming their daughter.}
-\label{fig:example}
-\end{figure}
+\paragraph{Example.} In Figure~\ref{fig:example}, two of the 20 paragraphs suffice. The one that names the child does not mention the film, so matching on $q$ may miss it.
+
+\paragraph{Scope.} We cover short-answer questions in English and Vietnamese, and compressors that only delete text. Retrieval, unanswerable questions, long answers, and model training are out of scope.

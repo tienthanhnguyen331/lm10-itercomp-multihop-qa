@@ -1,0 +1,22 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Hops & $n$ & Raw & IterCOMP & \itercompplus{} \\
+\midrule
+MuSiQue & 2 & 282 & 42.13 & 40.19 & 50.54 \\
+ & 3 & 140 & 40.03 & 33.09 & 43.22 \\
+ & 4 & 78 & 26.99 & 32.36 & 35.48 \\
+\midrule
+2Wiki & 2 & 388 & 51.85 & 47.81 & 56.14 \\
+ & 4 & 112 & 58.26 & 56.30 & 69.85 \\
+\midrule
+ViMQA & 1 & 377 & 65.48 & 66.52 & 66.94 \\
+ & 2 & 626 & 57.54 & 58.97 & 64.68 \\
+\bottomrule
+\end{tabular}
+\caption{F1 by hop count. For ViMQA we count the gold passages of a question. All HotpotQA questions have two hops.}
+\label{tab:hops}
+\end{table}
