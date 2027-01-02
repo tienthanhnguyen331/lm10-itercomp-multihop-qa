@@ -1,0 +1,15 @@
+{
+  "dataset": "2wiki",
+  "method": "single_pass",
+  "base": "single_pass",
+  "n": 500,
+  "EM": 43.0,
+  "F1": 51.19145743145743,
+  "Ratio": 0.39928647585576416,
+  "tokens": 318.726,
+  "EvRecall": 0.7908,
+  "AnsInCtx": 0.666,
+  "llm_calls": 1.0,
+  "iterations": 1.0,
+  "sec_per_q": 6.42581
+}
