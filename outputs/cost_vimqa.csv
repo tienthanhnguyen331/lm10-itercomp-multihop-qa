@@ -1,0 +1,10 @@
+dataset,method,n,llm_calls,reader_tokens,judge_tokens,total_tokens,vs_raw,same_context,tokenizer
+vimqa,raw,1003,1.0,1630.1,0.0,1630.1,1.0,,Qwen/Qwen2.5-7B-Instruct
+vimqa,single_pass,1003,1.0,287.4,0.0,287.4,0.176,,Qwen/Qwen2.5-7B-Instruct
+vimqa,single_pass_matched,1003,1.0,359.6,0.0,359.6,0.221,,Qwen/Qwen2.5-7B-Instruct
+vimqa,llmlingua2,1003,1.0,407.8,0.0,407.8,0.25,,Qwen/Qwen2.5-7B-Instruct
+vimqa,itercomp,1003,2.37,307.5,581.1,888.6,0.545,1.0,Qwen/Qwen2.5-7B-Instruct
+vimqa,itercomp_history,1003,2.52,312.5,731.9,1044.4,0.641,1.0,Qwen/Qwen2.5-7B-Instruct
+vimqa,itercomp_no_judge_nohistory,1003,3.82,381.3,1199.1,1580.4,0.97,1.0,Qwen/Qwen2.5-7B-Instruct
+vimqa,itercomp_no_judge,1003,4.99,431.0,1935.3,2366.3,1.452,1.0,Qwen/Qwen2.5-7B-Instruct
+vimqa,itercomp_plus_v2,1003,3.6,363.7,1433.3,1797.0,1.102,1.0,Qwen/Qwen2.5-7B-Instruct
