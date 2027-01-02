@@ -9,7 +9,7 @@
     "judge_prompt": "prompts/answerability_vi_titles.txt"
   },
   "dataset": "vimqa",
-  "data_path": "data/processed/vimqa_dev300.jsonl",
+  "data_path": "data/processed/vimqa_dev_full.jsonl",
   "limit": null,
   "llm": {
     "type": "openai",
