@@ -1,0 +1,15 @@
+{
+  "dataset": "vimqa",
+  "method": "single_pass",
+  "base": "single_pass",
+  "n": 1003,
+  "EM": 46.16151545363908,
+  "F1": 63.063062706152664,
+  "Ratio": 0.1746604498803102,
+  "tokens": 215.16749750747758,
+  "EvRecall": 0.8933366566965769,
+  "AnsInCtx": 0.5982053838484547,
+  "llm_calls": 1.0,
+  "iterations": 1.0,
+  "sec_per_q": 5.655924227318046
+}
